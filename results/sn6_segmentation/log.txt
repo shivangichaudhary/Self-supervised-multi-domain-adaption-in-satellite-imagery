@@ -1,0 +1,26 @@
+
+##### 2026-11-17 05:51:12 attempt 1: experiments/sn6_segmentation.py --seeds 0 1 2
+[*] device=cuda train 1819 / test 455 patches; building pixels in test: 12.5%
+
+===== seed 0 =====
+  [train] optical model 843s
+  optical_in_domain 70.5 | source_only 0.0 | meanstd 0.0 | histmatch 0.0 | fda_0.01 3.4 | fda_0.05 2.0 | fda_0.10 1.1 | gen_published_test_time 0.0 | gen_full_seed0_test_time 0.2 | gen_full_seed1_test_time 0.0 | gen_full_seed2_test_time 0.1 | adabn 11.4
+  [train] train_stats 842s: IoU 13.1
+  [train] train_gen_published 844s: IoU 1.1
+  [train] sar_supervised 843s: IoU 43.9
+
+===== seed 1 =====
+  [train] optical model 834s
+  optical_in_domain 70.7 | source_only 0.0 | meanstd 0.3 | histmatch 0.0 | fda_0.01 2.4 | fda_0.05 0.6 | fda_0.10 0.0 | gen_published_test_time 0.0 | gen_full_seed0_test_time 0.1 | gen_full_seed1_test_time 0.1 | gen_full_seed2_test_time 0.5 | adabn 12.4
+  [train] train_stats 844s: IoU 1.3
+  [train] train_gen_published 843s: IoU 0.0
+  [train] sar_supervised 844s: IoU 43.9
+
+===== seed 2 =====
+  [train] optical model 834s
+  optical_in_domain 71.0 | source_only 0.0 | meanstd 0.0 | histmatch 0.0 | fda_0.01 5.0 | fda_0.05 2.8 | fda_0.10 1.0 | gen_published_test_time 0.0 | gen_full_seed0_test_time 0.0 | gen_full_seed1_test_time 0.1 | gen_full_seed2_test_time 0.0 | adabn 13.4
+  [train] train_stats 847s: IoU 4.4
+  [train] train_gen_published 842s: IoU 0.0
+  [train] sar_supervised 849s: IoU 43.8
+
+[*] saved results/sn6_segmentation\metrics.json

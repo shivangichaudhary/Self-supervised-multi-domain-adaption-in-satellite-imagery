@@ -1,0 +1,23 @@
+  100/2274 tiles
+  200/2274 tiles
+  300/2274 tiles
+  400/2274 tiles
+  500/2274 tiles
+  600/2274 tiles
+  700/2274 tiles
+  800/2274 tiles
+  900/2274 tiles
+  1000/2274 tiles
+  1100/2274 tiles
+  1200/2274 tiles
+  1300/2274 tiles
+  1400/2274 tiles
+  1500/2274 tiles
+  1600/2274 tiles
+  1700/2274 tiles
+  1800/2274 tiles
+  1900/2274 tiles
+  2000/2274 tiles
+  2100/2274 tiles
+  2200/2274 tiles
+[OK] {'patches_labeled': 2274, 'patches_without_geojson': 0, 'building_fraction_mean': 0.11409279748653255, 'building_fraction_median': 0.08270263671875, 'patches_with_no_building': 288}

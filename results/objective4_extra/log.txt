@@ -1,0 +1,268 @@
+
+##### 2026-11-17 01:31:23 attempt 1: experiments/objective4_extra.py --seeds 0 1 2 --epochs 40 --data_dir data/france_dataset_season
+[*] device=cuda seeds=[0, 1, 2] epochs=40 steps=75 data=data/france_dataset_season
+
+===== seed 0 =====
+      epoch 01/40  loss 2.9485
+      epoch 05/40  loss 2.1273
+      epoch 10/40  loss 1.9693
+      epoch 15/40  loss 1.8670
+      epoch 20/40  loss 1.7804
+      epoch 25/40  loss 1.7112
+      epoch 30/40  loss 1.6159
+      epoch 35/40  loss 1.5639
+      epoch 40/40  loss 1.5245
+  [train] source_only_s2 done in 852s
+  spot6: source_only 3.65 | meanstd 6.42 | histmatch 6.33 | gen_test_time 2.37 | fda_0.01 2.46 | fda_0.05 2.35 | fda_0.10 2.29 | adabn 6.32
+  sentinel1_sar: source_only 1.86 | meanstd 2.51 | histmatch 2.19 | gen_test_time 2.01 | fda_0.01 0.20 | fda_0.05 0.20 | fda_0.10 0.20 | adabn 3.85
+  [train] coral
+      epoch 01/40  loss 2.9928  coral 0.00006
+      epoch 05/40  loss 2.1328  coral 0.00001
+      epoch 10/40  loss 1.9628  coral 0.00000
+      epoch 15/40  loss 1.8744  coral 0.00000
+      epoch 20/40  loss 1.7817  coral 0.00000
+      epoch 25/40  loss 1.7144  coral 0.00000
+      epoch 30/40  loss 1.6381  coral 0.00000
+      epoch 35/40  loss 1.5633  coral 0.00000
+      epoch 40/40  loss 1.5360  coral 0.00000
+  [train] coral done in 1136s: spot6 3.80 | sentinel1_sar 2.10 | S2 2.60
+  [train] uda_x0.3
+      epoch 01/40  loss 2.9784
+      epoch 05/40  loss 2.1617
+      epoch 10/40  loss 1.9852
+      epoch 15/40  loss 1.8795
+      epoch 20/40  loss 1.8105
+      epoch 25/40  loss 1.7140
+      epoch 30/40  loss 1.6450
+      epoch 35/40  loss 1.5835
+      epoch 40/40  loss 1.5565
+  [train] uda_x0.3 done in 1476s: spot6 1.03 | sentinel1_sar 0.89 | S2 0.03
+  [train] uda_x3
+      epoch 01/40  loss 3.2364
+      epoch 05/40  loss 2.3743
+      epoch 10/40  loss 2.1093
+      epoch 15/40  loss 1.9587
+      epoch 20/40  loss 1.8712
+      epoch 25/40  loss 1.7632
+      epoch 30/40  loss 1.6919
+      epoch 35/40  loss 1.6302
+      epoch 40/40  loss 1.5968
+  [train] uda_x3 done in 1472s: spot6 3.51 | sentinel1_sar 1.32 | S2 0.37
+
+===== seed 1 =====
+      epoch 01/40  loss 3.2328
+      epoch 05/40  loss 2.1393
+      epoch 10/40  loss 1.9625
+      epoch 15/40  loss 1.8523
+      epoch 20/40  loss 1.7991
+      epoch 25/40  loss 1.7102
+      epoch 30/40  loss 1.6390
+      epoch 35/40  loss 1.5543
+      epoch 40/40  loss 1.5434
+  [train] source_only_s2 done in 823s
+  spot6: source_only 2.25 | meanstd 4.78 | histmatch 4.03 | gen_test_time 1.94 | fda_0.01 2.52 | fda_0.05 2.39 | fda_0.10 2.39 | adabn 5.56
+  sentinel1_sar: source_only 0.30 | meanstd 2.25 | histmatch 1.39 | gen_test_time 0.81 | fda_0.01 0.23 | fda_0.05 0.22 | fda_0.10 0.22 | adabn 2.65
+  [train] coral
+      epoch 01/40  loss 3.2732  coral 0.00007
+      epoch 05/40  loss 2.1551  coral 0.00001
+      epoch 10/40  loss 1.9662  coral 0.00000
+      epoch 15/40  loss 1.8751  coral 0.00000
+      epoch 20/40  loss 1.7934  coral 0.00000
+      epoch 25/40  loss 1.7287  coral 0.00000
+      epoch 30/40  loss 1.6499  coral 0.00000
+      epoch 35/40  loss 1.5639  coral 0.00000
+      epoch 40/40  loss 1.5404  coral 0.00000
+  [train] coral done in 1126s: spot6 3.19 | sentinel1_sar 2.29 | S2 0.58
+  [train] uda_x0.3
+      epoch 01/40  loss 3.2667
+      epoch 05/40  loss 2.1616
+      epoch 10/40  loss 1.9997
+      epoch 15/40  loss 1.8962
+      epoch 20/40  loss 1.8062
+      epoch 25/40  loss 1.7337
+      epoch 30/40  loss 1.6410
+      epoch 35/40  loss 1.5881
+      epoch 40/40  loss 1.5471
+  [train] uda_x0.3 done in 1476s: spot6 2.95 | sentinel1_sar 0.72 | S2 1.97
+  [train] uda_x3
+      epoch 01/40  loss 3.5887
+      epoch 05/40  loss 2.3695
+      epoch 10/40  loss 2.1299
+      epoch 15/40  loss 1.9780
+      epoch 20/40  loss 1.8601
+      epoch 25/40  loss 1.7615
+      epoch 30/40  loss 1.6741
+      epoch 35/40  loss 1.6202
+      epoch 40/40  loss 1.5816
+  [train] uda_x3 done in 1479s: spot6 1.88 | sentinel1_sar 0.60 | S2 1.59
+
+===== seed 2 =====
+      epoch 01/40  loss 2.9095
+      epoch 05/40  loss 2.0874
+      epoch 10/40  loss 1.9614
+      epoch 15/40  loss 1.8605
+      epoch 20/40  loss 1.7939
+      epoch 25/40  loss 1.7066
+      epoch 30/40  loss 1.6374
+      epoch 35/40  loss 1.5623
+      epoch 40/40  loss 1.5233
+  [train] source_only_s2 done in 825s
+  spot6: source_only 2.26 | meanstd 4.60 | histmatch 4.62 | gen_test_time 0.16 | fda_0.01 2.45 | fda_0.05 2.32 | fda_0.10 2.29 | adabn 6.56
+  sentinel1_sar: source_only 0.01 | meanstd 3.28 | histmatch 3.46 | gen_test_time 0.02 | fda_0.01 0.03 | fda_0.05 0.03 | fda_0.10 0.03 | adabn 3.25
+  [train] coral
+      epoch 01/40  loss 2.9513  coral 0.00007
+      epoch 05/40  loss 2.1140  coral 0.00001
+      epoch 10/40  loss 1.9695  coral 0.00000
+      epoch 15/40  loss 1.8574  coral 0.00000
+      epoch 20/40  loss 1.7964  coral 0.00000
+      epoch 25/40  loss 1.7177  coral 0.00000
+      epoch 30/40  loss 1.6389  coral 0.00000
+      epoch 35/40  loss 1.5773  coral 0.00000
+      epoch 40/40  loss 1.5497  coral 0.00000
+  [train] coral done in 1130s: spot6 4.67 | sentinel1_sar 2.25 | S2 2.46
+  [train] uda_x0.3
+      epoch 01/40  loss 2.9407
+      epoch 05/40  loss 2.1256
+      epoch 10/40  loss 1.9972
+      epoch 15/40  loss 1.8968
+      epoch 20/40  loss 1.8108
+      epoch 25/40  loss 1.7220
+      epoch 30/40  loss 1.6419
+      epoch 35/40  loss 1.5806
+      epoch 40/40  loss 1.5443
+  [train] uda_x0.3 done in 1476s: spot6 2.85 | sentinel1_sar 3.05 | S2 3.97
+  [train] uda_x3
+      epoch 01/40  loss 3.2199
+      epoch 05/40  loss 2.3758
+      epoch 10/40  loss 2.1206
+      epoch 15/40  loss 1.9757
+      epoch 20/40  loss 1.8762
+      epoch 25/40  loss 1.7862
+      epoch 30/40  loss 1.7051
+      epoch 35/40  loss 1.6430
+      epoch 40/40  loss 1.6150
+  [train] uda_x3 done in 1477s: spot6 1.35 | sentinel1_sar 0.85 | S2 2.19
+
+[*] saved results/objective4_extra\metrics.json
+
+##### 2026-11-17 08:47:50 attempt 1: experiments/objective4_extra.py --seeds 0 1 2 --epochs 40 --data_dir data/france_dataset_season --protected
+[*] device=cuda seeds=[0, 1, 2] epochs=40 steps=75 data=data/france_dataset_season
+
+===== seed 0 =====
+  [reuse] results/objective4_extra\seed0_source_only.pth
+  [skip] coral already done
+  [skip] uda_x0.3 already done
+  [skip] uda_x3 already done
+  [train] coral_bn_w300
+      epoch 01/40  loss 2.9927  coral 0.00006
+      epoch 05/40  loss 2.1318  coral 0.00001
+      epoch 10/40  loss 1.9600  coral 0.00000
+      epoch 15/40  loss 1.8728  coral 0.00000
+      epoch 20/40  loss 1.7822  coral 0.00000
+      epoch 25/40  loss 1.7148  coral 0.00000
+      epoch 30/40  loss 1.6374  coral 0.00000
+      epoch 35/40  loss 1.5655  coral 0.00000
+      epoch 40/40  loss 1.5401  coral 0.00000
+  [train] coral_bn_w300 done in 1140s: spot6 2.31 | sentinel1_sar 0.31 | S2 15.47
+  [train] coral_bn_w3000
+      epoch 01/40  loss 3.1428  coral 0.00005
+      epoch 05/40  loss 2.1303  coral 0.00000
+      epoch 10/40  loss 1.9606  coral 0.00000
+      epoch 15/40  loss 1.8791  coral 0.00000
+      epoch 20/40  loss 1.7857  coral 0.00000
+      epoch 25/40  loss 1.7214  coral 0.00000
+      epoch 30/40  loss 1.6445  coral 0.00000
+      epoch 35/40  loss 1.5773  coral 0.00000
+      epoch 40/40  loss 1.5503  coral 0.00000
+  [train] coral_bn_w3000 done in 1128s: spot6 2.29 | sentinel1_sar 0.19 | S2 15.86
+  [train] uda_bn_x1
+      epoch 01/40  loss 3.0475
+      epoch 05/40  loss 2.2323
+      epoch 10/40  loss 2.0294
+      epoch 15/40  loss 1.9153
+      epoch 20/40  loss 1.8361
+      epoch 25/40  loss 1.7367
+      epoch 30/40  loss 1.6706
+      epoch 35/40  loss 1.6043
+      epoch 40/40  loss 1.5771
+  [train] uda_bn_x1 done in 1481s: spot6 2.36 | sentinel1_sar 2.48 | S2 15.60
+
+===== seed 1 =====
+  [reuse] results/objective4_extra\seed1_source_only.pth
+  [skip] coral already done
+  [skip] uda_x0.3 already done
+  [skip] uda_x3 already done
+  [train] coral_bn_w300
+      epoch 01/40  loss 3.2732  coral 0.00007
+      epoch 05/40  loss 2.1510  coral 0.00001
+      epoch 10/40  loss 1.9636  coral 0.00000
+      epoch 15/40  loss 1.8772  coral 0.00000
+      epoch 20/40  loss 1.7921  coral 0.00000
+      epoch 25/40  loss 1.7255  coral 0.00000
+      epoch 30/40  loss 1.6412  coral 0.00000
+      epoch 35/40  loss 1.5556  coral 0.00000
+      epoch 40/40  loss 1.5291  coral 0.00000
+  [train] coral_bn_w300 done in 1129s: spot6 2.25 | sentinel1_sar 1.95 | S2 15.61
+  [train] coral_bn_w3000
+      epoch 01/40  loss 3.4124  coral 0.00005
+      epoch 05/40  loss 2.1353  coral 0.00000
+      epoch 10/40  loss 1.9560  coral 0.00000
+      epoch 15/40  loss 1.8663  coral 0.00000
+      epoch 20/40  loss 1.7871  coral 0.00000
+      epoch 25/40  loss 1.7248  coral 0.00000
+      epoch 30/40  loss 1.6415  coral 0.00000
+      epoch 35/40  loss 1.5574  coral 0.00000
+      epoch 40/40  loss 1.5311  coral 0.00000
+  [train] coral_bn_w3000 done in 1130s: spot6 2.25 | sentinel1_sar 0.19 | S2 16.33
+  [train] uda_bn_x1
+      epoch 01/40  loss 3.3488
+      epoch 05/40  loss 2.2294
+      epoch 10/40  loss 2.0511
+      epoch 15/40  loss 1.9308
+      epoch 20/40  loss 1.8397
+      epoch 25/40  loss 1.7627
+      epoch 30/40  loss 1.6749
+      epoch 35/40  loss 1.6233
+      epoch 40/40  loss 1.5828
+  [train] uda_bn_x1 done in 1481s: spot6 2.26 | sentinel1_sar 2.13 | S2 16.41
+
+===== seed 2 =====
+  [reuse] results/objective4_extra\seed2_source_only.pth
+  [skip] coral already done
+  [skip] uda_x0.3 already done
+  [skip] uda_x3 already done
+  [train] coral_bn_w300
+      epoch 01/40  loss 2.9513  coral 0.00007
+      epoch 05/40  loss 2.1138  coral 0.00001
+      epoch 10/40  loss 1.9674  coral 0.00000
+      epoch 15/40  loss 1.8546  coral 0.00000
+      epoch 20/40  loss 1.7947  coral 0.00000
+      epoch 25/40  loss 1.7199  coral 0.00000
+      epoch 30/40  loss 1.6416  coral 0.00000
+      epoch 35/40  loss 1.5815  coral 0.00000
+      epoch 40/40  loss 1.5555  coral 0.00000
+  [train] coral_bn_w300 done in 1130s: spot6 2.25 | sentinel1_sar 1.69 | S2 15.22
+  [train] coral_bn_w3000
+      epoch 01/40  loss 3.0962  coral 0.00005
+      epoch 05/40  loss 2.1140  coral 0.00000
+      epoch 10/40  loss 1.9746  coral 0.00000
+      epoch 15/40  loss 1.8691  coral 0.00000
+      epoch 20/40  loss 1.7999  coral 0.00000
+      epoch 25/40  loss 1.7261  coral 0.00000
+      epoch 30/40  loss 1.6451  coral 0.00000
+      epoch 35/40  loss 1.5860  coral 0.00000
+      epoch 40/40  loss 1.5592  coral 0.00000
+  [train] coral_bn_w3000 done in 1130s: spot6 2.25 | sentinel1_sar 2.25 | S2 15.84
+  [train] uda_bn_x1
+      epoch 01/40  loss 3.0111
+      epoch 05/40  loss 2.2006
+      epoch 10/40  loss 2.0484
+      epoch 15/40  loss 1.9397
+      epoch 20/40  loss 1.8360
+      epoch 25/40  loss 1.7478
+      epoch 30/40  loss 1.6652
+      epoch 35/40  loss 1.6013
+      epoch 40/40  loss 1.5688
+  [train] uda_bn_x1 done in 1537s: spot6 2.25 | sentinel1_sar 0.81 | S2 15.75
+
+[*] saved results/objective4_extra\metrics.json

@@ -1,4 +1,5 @@
 """Shared helpers for the Objective 3 and 4 experiments (PASTIS-HD, in-memory tensors, GPU)."""
+import contextlib
 import glob
 import os
 import numpy as np
@@ -102,6 +103,51 @@ def hist_match(X, ref_stats_from, tgt_stats_from, n_q=512):
     return torch.from_numpy(out).float().clamp(-1, 1)
 
 
+def mean_amplitude(X, chunk=200):
+    """Per-channel mean FFT amplitude spectrum (C, H, W) of a set of images (the 'style' used by Fourier DA)."""
+    acc = None
+    for i in range(0, len(X), chunk):
+        a = torch.fft.fft2(X[i:i + chunk].float()).abs().sum(0)
+        acc = a if acc is None else acc + a
+    return acc / len(X)
+
+
+def fda_transform(X, amp_ref, beta, chunk=200):
+    """Fourier Domain Adaptation (Yang & Soatto, CVPR 2020), test-time version: the low-frequency amplitude
+    spectrum of every image (a window of half-width beta * min(H, W) around the zero frequency) is replaced by that
+    of the reference domain (`amp_ref`, the mean S2 spectrum); the phase, i.e. the spatial structure, is kept."""
+    H, W = X.shape[-2:]
+    b = max(0, int(min(H, W) * beta))
+    cy, cx = H // 2, W // 2
+    ref = torch.fft.fftshift(amp_ref, dim=(-2, -1))
+    out = []
+    for i in range(0, len(X), chunk):
+        f = torch.fft.fft2(X[i:i + chunk].float())
+        amp, pha = torch.fft.fftshift(f.abs(), dim=(-2, -1)), f.angle()
+        amp[..., cy - b:cy + b + 1, cx - b:cx + b + 1] = ref[..., cy - b:cy + b + 1, cx - b:cx + b + 1]
+        f2 = torch.polar(torch.fft.ifftshift(amp, dim=(-2, -1)), pha)
+        out.append(torch.fft.ifft2(f2).real.clamp(-1, 1))
+    return torch.cat(out)
+
+
+@torch.no_grad()
+def adabn(model, X_target, device, chunk=32):
+    """AdaBN (Li et al., 2018): re-estimate every BatchNorm layer's running statistics on unlabeled target images,
+    leave all weights untouched. Returns a copy of the model in eval mode."""
+    import copy
+    m = copy.deepcopy(model)
+    m.eval()                        # dropout etc. stay off; only the BatchNorm layers collect statistics
+    for mod in m.modules():
+        if isinstance(mod, torch.nn.BatchNorm2d):
+            mod.reset_running_stats()
+            mod.momentum = None     # cumulative average over all target batches
+            mod.train()
+    for i in range(0, len(X_target), chunk):
+        m(X_target[i:i + chunk].to(device))
+    m.eval()
+    return m
+
+
 # ---------------------------------------------------------------- segmentation training / inference
 def _augment(x, m):
     """Per-sample dihedral augmentation (flips + transpose) on GPU tensors."""
@@ -126,8 +172,39 @@ def _class_weights(M, device):
     return w.to(device)
 
 
+def coral_loss(fs, ft):
+    """Deep CORAL (Sun & Saenko, 2016): squared Frobenius distance between the covariances of source and target
+    feature vectors (every spatial position of a (B, C, h, w) map is one sample)."""
+    def cov(f):
+        f = f.permute(0, 2, 3, 1).reshape(-1, f.shape[1])
+        f = f - f.mean(0, keepdim=True)
+        return f.t() @ f / max(1, f.shape[0] - 1)
+    d = fs.shape[1]
+    return ((cov(fs) - cov(ft)) ** 2).sum() / (4.0 * d * d)
+
+
+@contextlib.contextmanager
+def _keep_bn_stats(model, active):
+    """While active, BatchNorm layers still normalise with the batch's own statistics (train mode) but their running
+    statistics are not updated (momentum 0). Without this, the target-domain forward passes of CORAL / DANN mix target
+    statistics into the running statistics that are later used on source images (found in objective4_extra: S2 in-domain
+    mIoU collapsed from ~16 to ~2)."""
+    if not active:
+        yield
+        return
+    bns = [m for m in model.modules() if isinstance(m, torch.nn.modules.batchnorm._BatchNorm)]
+    old = [m.momentum for m in bns]
+    for m in bns:
+        m.momentum = 0.0
+    try:
+        yield
+    finally:
+        for m, o in zip(bns, old):
+            m.momentum = o
+
+
 def train_segmenter(X, M, device, seed, epochs=30, lr=1e-3, batch_size=16, uda=None, log=print,
-                    steps_per_epoch=75):
+                    steps_per_epoch=75, uda_scale=1.0, coral=None, protect_bn=False):
     """Trains the land-cover U-Net on labeled images (X, M) with a fixed budget of
     epochs x steps_per_epoch optimizer steps, so that models trained on larger (e.g.
     translation-augmented) sets get the same number of updates as the baseline.
@@ -137,7 +214,12 @@ def train_segmenter(X, M, device, seed, epochs=30, lr=1e-3, batch_size=16, uda=N
 
     uda: optional dict(target_X, generator, z_src) -> also applies the existing DANN (gradient
          reversal on translated target patches) + entropy-minimisation recipe using unlabeled
-         target patches only.
+         target patches only. `uda_scale` multiplies the weights of its three extra terms
+         (domain 0.1, entropy 0.05, diversity 0.05) for a sensitivity study; 1.0 is the original recipe.
+    coral: optional dict(target_X, weight) -> adds the Deep CORAL loss between bottleneck features of
+         source and unlabeled target batches.
+    protect_bn: target-domain forward passes of the two options above do not update the BatchNorm running
+         statistics (default False = the behaviour of the original Objective 4 DANN run).
     """
     set_seed(seed)
     model = SatelliteUNet(in_channels=4, num_classes=NUM_CLASSES, num_domains=2).to(device)
@@ -153,6 +235,10 @@ def train_segmenter(X, M, device, seed, epochs=30, lr=1e-3, batch_size=16, uda=N
     if uda is not None:
         tX = uda["target_X"].to(device)
         dom_ce = torch.nn.CrossEntropyLoss()
+    if coral is not None:
+        cX = coral["target_X"].to(device)
+        store = {}
+        model.aspp.register_forward_hook(lambda mod, inp, out: store.__setitem__("f", out))
     for ep in range(1, epochs + 1):
         model.train()
         if uda is not None:
@@ -160,6 +246,7 @@ def train_segmenter(X, M, device, seed, epochs=30, lr=1e-3, batch_size=16, uda=N
             model.grl.set_lambda(2.0 / (1.0 + np.exp(-10.0 * p)) - 1.0)
         perm = torch.randperm(N, device=device)
         tot = 0.0
+        ctot = 0.0
         nb = 0
         for i in range(0, min(N - batch_size + 1, steps_per_epoch * batch_size), batch_size):
             idx = perm[i:i + batch_size]
@@ -167,6 +254,13 @@ def train_segmenter(X, M, device, seed, epochs=30, lr=1e-3, batch_size=16, uda=N
             if uda is None:
                 logits, a1, a2 = model(xb, return_aux=True)
                 loss = crit(logits, mb) + 0.3 * crit(a1, mb) + 0.3 * crit(a2, mb)
+                if coral is not None:
+                    fs = store["f"]
+                    with _keep_bn_stats(model, protect_bn):
+                        ft = model.bottleneck(cX[torch.randint(0, len(cX), (batch_size,), device=device)])
+                    cl = coral_loss(fs, ft)
+                    ctot += cl.item()
+                    loss = loss + coral["weight"] * cl
             else:
                 logits, dom_s, a1, a2 = model.forward_with_domain(xb, return_aux=True)
                 loss = crit(logits, mb) + 0.3 * crit(a1, mb) + 0.3 * crit(a2, mb)
@@ -174,14 +268,16 @@ def train_segmenter(X, M, device, seed, epochs=30, lr=1e-3, batch_size=16, uda=N
                 tb = tX[torch.randint(0, len(tX), (ub,), device=device)]
                 with torch.no_grad():
                     tb_adapt = uda["generator"](tb, uda["z_src"].expand(ub, -1))
-                _, dom_t = model.forward_with_domain(tb_adapt)
-                loss = loss + 0.1 * (dom_ce(dom_s, torch.zeros(batch_size, dtype=torch.long, device=device)) +
-                                     dom_ce(dom_t, torch.ones(ub, dtype=torch.long, device=device)))
-                probs = F.softmax(model(tb), dim=1)
+                with _keep_bn_stats(model, protect_bn):
+                    _, dom_t = model.forward_with_domain(tb_adapt)
+                loss = loss + 0.1 * uda_scale * (dom_ce(dom_s, torch.zeros(batch_size, dtype=torch.long, device=device)) +
+                                                 dom_ce(dom_t, torch.ones(ub, dtype=torch.long, device=device)))
+                with _keep_bn_stats(model, protect_bn):
+                    probs = F.softmax(model(tb), dim=1)
                 ent = -(probs * torch.log(probs + 1e-7)).sum(1).mean()
                 mean_p = probs.mean(dim=(0, 2, 3))
                 div = (mean_p * torch.log(mean_p + 1e-7)).sum()
-                loss = loss + 0.05 * ent + 0.05 * div
+                loss = loss + 0.05 * uda_scale * ent + 0.05 * uda_scale * div
             opt.zero_grad()
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -190,7 +286,14 @@ def train_segmenter(X, M, device, seed, epochs=30, lr=1e-3, batch_size=16, uda=N
             nb += 1
         sched.step()
         if ep == 1 or ep % 5 == 0 or ep == epochs:
-            log(f"      epoch {ep:02d}/{epochs}  loss {tot / nb:.4f}")
+            log(f"      epoch {ep:02d}/{epochs}  loss {tot / nb:.4f}" + (f"  coral {ctot / nb:.5f}" if coral is not None else ""))
+    model.eval()
+    return model
+
+
+def load_segmenter(path, device):
+    model = SatelliteUNet(in_channels=4, num_classes=NUM_CLASSES, num_domains=2).to(device)
+    model.load_state_dict(torch.load(path, map_location=device, weights_only=True))
     model.eval()
     return model
 

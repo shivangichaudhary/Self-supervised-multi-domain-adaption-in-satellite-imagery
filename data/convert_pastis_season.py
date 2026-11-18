@@ -11,6 +11,10 @@ suppresses clouds (the Sentinel-2 series is not cloud-filtered). The window was 
 result was seen. Patch order, the train/held-out split, the SPOT images and the masks are identical to the
 original dataset (files are copied), and the channel/normalisation conventions are unchanged.
 
+Window robustness check: a second, non-overlapping window (2019-07-16 .. 2019-09-15, late summer) was fixed on
+2026-11-17, before any result with it existed, to see whether the Objective 4 conclusions depend on the May-July
+choice:  python data/convert_pastis_season.py --start 20190716 --end 20190915 --out data/france_dataset_season2
+
 Not touched: data/france_dataset (the Objective 1-3 data and the published results).
 
     python data/convert_pastis_season.py --pastis data/PASTIS-HD --orig data/france_dataset --out data/france_dataset_season
@@ -38,9 +42,9 @@ def common_patch_ids(pastis, n):
     return sorted(s2 & s1 & spot & tgt)[:n]
 
 
-def window_indices(dates):
+def window_indices(dates, start=WINDOW_START, end=WINDOW_END):
     """dates: {'0': 20180924, ...} -> time indices inside the window, in order."""
-    idx = [int(k) for k, v in sorted(dates.items(), key=lambda kv: int(kv[0])) if WINDOW_START <= v <= WINDOW_END]
+    idx = [int(k) for k, v in sorted(dates.items(), key=lambda kv: int(kv[0])) if start <= v <= end]
     if not idx:
         raise ValueError("no acquisition inside the window")
     return idx
@@ -65,11 +69,13 @@ def main():
     ap.add_argument("--orig", default="data/france_dataset")
     ap.add_argument("--out", default="data/france_dataset_season")
     ap.add_argument("--max_patches", type=int, default=MAX_PATCHES)
+    ap.add_argument("--start", type=int, default=WINDOW_START, help="first date of the window, YYYYMMDD")
+    ap.add_argument("--end", type=int, default=WINDOW_END, help="last date of the window, YYYYMMDD")
     args = ap.parse_args()
 
     meta = {str(f["properties"]["ID_PATCH"]): f["properties"] for f in json.load(open(os.path.join(args.pastis, "metadata.geojson")))["features"]}
     pids = common_patch_ids(args.pastis, args.max_patches)
-    print(f"[*] {len(pids)} patches; window {WINDOW_START}..{WINDOW_END}", flush=True)
+    print(f"[*] {len(pids)} patches; window {args.start}..{args.end}", flush=True)
     for d in ("sentinel2", "spot6", "sentinel1_sar"):
         os.makedirs(os.path.join(args.out, d, "images"), exist_ok=True)
         os.makedirs(os.path.join(args.out, d, "masks"), exist_ok=True)
@@ -77,7 +83,7 @@ def main():
     n_s2, n_s1 = [], []
     for i, pid in enumerate(pids):
         name = f"france_patch_{i:05d}.pt"
-        i2, i1 = window_indices(meta[pid]["dates-S2"]), window_indices(meta[pid]["dates-S1A"])
+        i2, i1 = window_indices(meta[pid]["dates-S2"], args.start, args.end), window_indices(meta[pid]["dates-S1A"], args.start, args.end)
         n_s2.append(len(i2)); n_s1.append(len(i1))
         torch.save(s2_tensor(os.path.join(args.pastis, "DATA_S2", f"S2_{pid}.npy"), i2), os.path.join(args.out, "sentinel2", "images", name))
         torch.save(s1_tensor(os.path.join(args.pastis, "DATA_S1A", f"S1A_{pid}.npy"), i1), os.path.join(args.out, "sentinel1_sar", "images", name))
@@ -93,7 +99,7 @@ def main():
         a = first(os.path.join(args.pastis, "DATA_S2", f"S2_{pids[i]}.npy"), s2_tensor)
         b = torch.load(os.path.join(args.orig, "sentinel2", "images", f"france_patch_{i:05d}.pt"), weights_only=True)
         assert torch.allclose(a, b, atol=1e-6), f"patch order mismatch at {i}"
-    json.dump({"window": [WINDOW_START, WINDOW_END], "patches": len(pids), "s2_dates_per_patch_min_med_max":
+    json.dump({"window": [args.start, args.end], "patches": len(pids), "s2_dates_per_patch_min_med_max":
                [int(np.min(n_s2)), int(np.median(n_s2)), int(np.max(n_s2))], "s1a_dates_per_patch_min_med_max":
                [int(np.min(n_s1)), int(np.median(n_s1)), int(np.max(n_s1))], "pids": pids},
               open(os.path.join(args.out, "season.json"), "w"))

@@ -1,0 +1,122 @@
+{
+ "majority_class": 0,
+ "majority_share_of_train_pixels_pct": 40.251810709635414,
+ "majority_predictor": {
+  "spot6": {
+   "mIoU": 2.254337817430496,
+   "acc": 40.57807987490626,
+   "f1": 3.207239508628845
+  },
+  "sentinel1_sar": {
+   "mIoU": 2.254337817430496,
+   "acc": 40.57807987490626,
+   "f1": 3.207239508628845
+  }
+ },
+ "collapse_seed0": {
+  "spot6": {
+   "source_only": {
+    "classes_predicted": 1,
+    "top_class": 0,
+    "top_class_share_pct": 100.0
+   },
+   "gen_test_time": {
+    "classes_predicted": 14,
+    "top_class": 12,
+    "top_class_share_pct": 82.48903401692708
+   },
+   "gen_raw_ensemble": {
+    "classes_predicted": 1,
+    "top_class": 0,
+    "top_class_share_pct": 100.0
+   },
+   "meanstd": {
+    "classes_predicted": 19,
+    "top_class": 0,
+    "top_class_share_pct": 54.358540852864586
+   },
+   "histmatch": {
+    "classes_predicted": 19,
+    "top_class": 0,
+    "top_class_share_pct": 51.2308349609375
+   },
+   "train_gen": {
+    "classes_predicted": 13,
+    "top_class": 0,
+    "top_class_share_pct": 39.28271484375
+   },
+   "train_stats": {
+    "classes_predicted": 19,
+    "top_class": 0,
+    "top_class_share_pct": 54.828959147135414
+   },
+   "train_s2_plus_gen_all": {
+    "classes_predicted": 10,
+    "top_class": 0,
+    "top_class_share_pct": 71.68497721354167
+   },
+   "uda_dann_entropy": {
+    "classes_predicted": 11,
+    "top_class": 0,
+    "top_class_share_pct": 76.50508626302083
+   },
+   "target_supervised": {
+    "classes_predicted": 19,
+    "top_class": 0,
+    "top_class_share_pct": 40.334147135416664
+   }
+  },
+  "sentinel1_sar": {
+   "source_only": {
+    "classes_predicted": 3,
+    "top_class": 12,
+    "top_class_share_pct": 76.5576171875
+   },
+   "gen_test_time": {
+    "classes_predicted": 10,
+    "top_class": 12,
+    "top_class_share_pct": 96.78202311197917
+   },
+   "gen_raw_ensemble": {
+    "classes_predicted": 4,
+    "top_class": 12,
+    "top_class_share_pct": 93.45448811848958
+   },
+   "meanstd": {
+    "classes_predicted": 9,
+    "top_class": 0,
+    "top_class_share_pct": 81.74184163411458
+   },
+   "histmatch": {
+    "classes_predicted": 6,
+    "top_class": 0,
+    "top_class_share_pct": 49.22845458984375
+   },
+   "train_gen": {
+    "classes_predicted": 9,
+    "top_class": 0,
+    "top_class_share_pct": 90.21494547526042
+   },
+   "train_stats": {
+    "classes_predicted": 13,
+    "top_class": 0,
+    "top_class_share_pct": 74.42478434244792
+   },
+   "train_s2_plus_gen_all": {
+    "classes_predicted": 8,
+    "top_class": 0,
+    "top_class_share_pct": 80.69879150390625
+   },
+   "uda_dann_entropy": {
+    "classes_predicted": 10,
+    "top_class": 6,
+    "top_class_share_pct": 88.32550048828125
+   },
+   "target_supervised": {
+    "classes_predicted": 19,
+    "top_class": 0,
+    "top_class_share_pct": 38.800211588541664
+   }
+  }
+ }
+}

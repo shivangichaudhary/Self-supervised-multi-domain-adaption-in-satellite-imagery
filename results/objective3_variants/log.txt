@@ -1,0 +1,160 @@
+
+##### 2026-11-17 11:57:20 attempt 1: experiments/generator_variants.py --variants long36 --train_on_translated full_12ep long36
+
+--- training generator variant long36: {'epochs': 36}
+
+=======================================================
+ [STAGE 2] Training Unified Multi-Domain Generator     
+=======================================================
+  [Epoch 01/36] D Loss: 0.1316 | G Loss: 6.2215 (Adv: 1.10, Cyc: 3.66, Edge: 0.81)
+  [Epoch 02/36] D Loss: 0.0335 | G Loss: 5.3638 (Adv: 0.83, Cyc: 3.19, Edge: 0.76)
+  [Epoch 03/36] D Loss: 0.0151 | G Loss: 4.8473 (Adv: 1.10, Cyc: 2.27, Edge: 0.68)
+  [Epoch 04/36] D Loss: 0.0117 | G Loss: 4.5899 (Adv: 1.04, Cyc: 1.95, Edge: 0.66)
+  [Epoch 05/36] D Loss: 0.0082 | G Loss: 4.3513 (Adv: 0.93, Cyc: 1.43, Edge: 0.61)
+  [Epoch 06/36] D Loss: 0.0070 | G Loss: 4.0627 (Adv: 0.91, Cyc: 1.46, Edge: 0.66)
+  [Epoch 07/36] D Loss: 0.0076 | G Loss: 3.8899 (Adv: 1.03, Cyc: 1.99, Edge: 0.58)
+  [Epoch 08/36] D Loss: 0.0039 | G Loss: 3.7382 (Adv: 0.95, Cyc: 1.29, Edge: 0.61)
+  [Epoch 09/36] D Loss: 0.0070 | G Loss: 3.6527 (Adv: 0.99, Cyc: 1.06, Edge: 0.51)
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FF80A3579FD  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FF80C54DDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FF80D059C5C  Unknown               Unknown  Unknown
+
+##### 2026-11-17 12:31:25 attempt 2: experiments/generator_variants.py --variants long36 --train_on_translated full_12ep long36
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FF80A3579FD  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FF80C54DDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FF80D059C5C  Unknown               Unknown  Unknown
+
+##### 2026-11-17 12:31:34 attempt 3: experiments/generator_variants.py --variants long36 --train_on_translated full_12ep long36
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FF80A3579FD  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FF80C54DDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FF80D059C5C  Unknown               Unknown  Unknown
+
+##### 2026-11-17 12:31:43 attempt 4: experiments/generator_variants.py --variants long36 --train_on_translated full_12ep long36
+
+--- training generator variant long36: {'epochs': 36}
+
+=======================================================
+ [STAGE 2] Training Unified Multi-Domain Generator     
+=======================================================
+  [Epoch 01/36] D Loss: 0.1305 | G Loss: 6.1347 (Adv: 1.11, Cyc: 3.38, Edge: 0.81)
+  [Epoch 02/36] D Loss: 0.0376 | G Loss: 5.0103 (Adv: 1.09, Cyc: 3.49, Edge: 0.83)
+  [Epoch 03/36] D Loss: 0.0156 | G Loss: 4.6909 (Adv: 0.97, Cyc: 2.15, Edge: 0.69)
+  [Epoch 04/36] D Loss: 0.0116 | G Loss: 4.5118 (Adv: 0.83, Cyc: 2.15, Edge: 0.67)
+  [Epoch 05/36] D Loss: 0.0111 | G Loss: 4.3412 (Adv: 0.93, Cyc: 1.39, Edge: 0.64)
+  [Epoch 06/36] D Loss: 0.0052 | G Loss: 4.1281 (Adv: 1.03, Cyc: 1.54, Edge: 0.66)
+  [Epoch 07/36] D Loss: 0.0058 | G Loss: 3.9543 (Adv: 0.95, Cyc: 2.00, Edge: 0.63)
+  [Epoch 08/36] D Loss: 0.0062 | G Loss: 3.8098 (Adv: 1.10, Cyc: 1.26, Edge: 0.60)
+  [Epoch 09/36] D Loss: 0.0064 | G Loss: 3.7140 (Adv: 1.00, Cyc: 1.08, Edge: 0.51)
+  [Epoch 10/36] D Loss: 0.0045 | G Loss: 3.6333 (Adv: 0.99, Cyc: 1.74, Edge: 0.65)
+  [Epoch 11/36] D Loss: 0.0036 | G Loss: 3.5553 (Adv: 1.03, Cyc: 1.58, Edge: 0.65)
+  [Epoch 12/36] D Loss: 0.0020 | G Loss: 3.5080 (Adv: 1.02, Cyc: 1.29, Edge: 0.56)
+  [Epoch 13/36] D Loss: 0.0025 | G Loss: 3.4230 (Adv: 1.00, Cyc: 1.89, Edge: 0.50)
+  [Epoch 14/36] D Loss: 0.0034 | G Loss: 3.3996 (Adv: 1.02, Cyc: 0.99, Edge: 0.50)
+  [Epoch 15/36] D Loss: 0.0012 | G Loss: 3.3290 (Adv: 1.00, Cyc: 1.21, Edge: 0.57)
+  [Epoch 16/36] D Loss: 0.0016 | G Loss: 3.2790 (Adv: 1.03, Cyc: 0.91, Edge: 0.48)
+  [Epoch 17/36] D Loss: 0.0017 | G Loss: 3.2469 (Adv: 0.99, Cyc: 1.29, Edge: 0.50)
+  [Epoch 18/36] D Loss: 0.0008 | G Loss: 3.2184 (Adv: 0.99, Cyc: 1.17, Edge: 0.54)
+  [Epoch 19/36] D Loss: 0.0004 | G Loss: 3.1876 (Adv: 1.01, Cyc: 1.15, Edge: 0.52)
+  [Epoch 20/36] D Loss: 0.0002 | G Loss: 3.1559 (Adv: 0.97, Cyc: 0.94, Edge: 0.46)
+  [Epoch 21/36] D Loss: 0.0006 | G Loss: 3.1129 (Adv: 1.00, Cyc: 0.84, Edge: 0.46)
+  [Epoch 22/36] D Loss: 0.0010 | G Loss: 3.0943 (Adv: 1.00, Cyc: 0.94, Edge: 0.52)
+  [Epoch 23/36] D Loss: 0.0002 | G Loss: 3.0637 (Adv: 1.00, Cyc: 0.88, Edge: 0.42)
+  [Epoch 24/36] D Loss: 0.0003 | G Loss: 3.0392 (Adv: 0.99, Cyc: 1.39, Edge: 0.52)
+  [Epoch 25/36] D Loss: 0.0004 | G Loss: 3.0223 (Adv: 1.00, Cyc: 1.21, Edge: 0.45)
+  [Epoch 26/36] D Loss: 0.0001 | G Loss: 2.9937 (Adv: 1.00, Cyc: 0.98, Edge: 0.41)
+  [Epoch 27/36] D Loss: 0.0004 | G Loss: 2.9724 (Adv: 1.00, Cyc: 0.82, Edge: 0.47)
+  [Epoch 28/36] D Loss: 0.0001 | G Loss: 2.9651 (Adv: 1.00, Cyc: 0.91, Edge: 0.55)
+  [Epoch 29/36] D Loss: 0.0000 | G Loss: 2.9462 (Adv: 1.00, Cyc: 0.89, Edge: 0.44)
+  [Epoch 30/36] D Loss: 0.0000 | G Loss: 2.9314 (Adv: 1.00, Cyc: 1.05, Edge: 0.54)
+  [Epoch 31/36] D Loss: 0.0000 | G Loss: 2.9165 (Adv: 1.00, Cyc: 0.89, Edge: 0.46)
+  [Epoch 32/36] D Loss: 0.0000 | G Loss: 2.9080 (Adv: 1.00, Cyc: 0.92, Edge: 0.47)
+  [Epoch 33/36] D Loss: 0.0000 | G Loss: 2.8949 (Adv: 1.00, Cyc: 0.95, Edge: 0.49)
+  [Epoch 34/36] D Loss: 0.0000 | G Loss: 2.8916 (Adv: 1.00, Cyc: 0.84, Edge: 0.44)
+  [Epoch 35/36] D Loss: 0.0000 | G Loss: 2.8877 (Adv: 1.00, Cyc: 0.82, Edge: 0.45)
+  [Epoch 36/36] D Loss: 0.0000 | G Loss: 2.8783 (Adv: 1.00, Cyc: 0.92, Edge: 0.49)
+  --> Saved trained Unified Generator to results/objective3_variants\seed0_long36\generator.pth
+
+--- done in 7777s
+  full_12ep: train on S2->spot6 2.68 mIoU (843s)
+  full_12ep: train on S2->sentinel1_sar 2.08 mIoU (845s)
+  full_12ep: PSNR sentinel2->spot6 15.84 | sentinel2->sentinel1_sar 6.22 | spot6->sentinel2 13.70 | spot6->sentinel1_sar 10.83 | sentinel1_sar->sentinel2 6.43 | sentinel1_sar->spot6 15.64
+  long36: train on S2->spot6 2.95 mIoU (843s)
+  long36: train on S2->sentinel1_sar 0.18 mIoU (845s)
+  long36: PSNR sentinel2->spot6 15.18 | sentinel2->sentinel1_sar 5.67 | spot6->sentinel2 12.14 | spot6->sentinel1_sar 8.04 | sentinel1_sar->sentinel2 5.99 | sentinel1_sar->spot6 10.70
+[*] saved results/objective3_variants\metrics.json
+
+##### 2026-11-17 18:06:26 attempt 1: experiments/generator_variants.py --variants no_cycle no_semantic no_edge
+
+--- training generator variant no_cycle: {'lambda_cyc': 0.0}
+
+=======================================================
+ [STAGE 2] Training Unified Multi-Domain Generator     
+=======================================================
+  [Epoch 01/12] D Loss: 0.1869 | G Loss: 2.5498 (Adv: 1.16, Cyc: 0.00, Edge: 0.92)
+  [Epoch 02/12] D Loss: 0.1034 | G Loss: 2.6669 (Adv: 0.88, Cyc: 0.00, Edge: 0.82)
+  [Epoch 03/12] D Loss: 0.1007 | G Loss: 2.5031 (Adv: 0.78, Cyc: 0.00, Edge: 0.73)
+  [Epoch 04/12] D Loss: 0.0978 | G Loss: 2.4562 (Adv: 0.86, Cyc: 0.00, Edge: 0.79)
+  [Epoch 05/12] D Loss: 0.0914 | G Loss: 2.4284 (Adv: 0.60, Cyc: 0.00, Edge: 0.70)
+  [Epoch 06/12] D Loss: 0.0846 | G Loss: 2.3869 (Adv: 0.95, Cyc: 0.00, Edge: 0.82)
+  [Epoch 07/12] D Loss: 0.0867 | G Loss: 2.3600 (Adv: 0.78, Cyc: 0.00, Edge: 0.72)
+  [Epoch 08/12] D Loss: 0.0856 | G Loss: 2.3412 (Adv: 0.92, Cyc: 0.00, Edge: 0.77)
+  [Epoch 09/12] D Loss: 0.0855 | G Loss: 2.2948 (Adv: 0.94, Cyc: 0.00, Edge: 0.76)
+  [Epoch 10/12] D Loss: 0.0859 | G Loss: 2.2581 (Adv: 0.77, Cyc: 0.00, Edge: 0.73)
+  [Epoch 11/12] D Loss: 0.0846 | G Loss: 2.2539 (Adv: 0.89, Cyc: 0.00, Edge: 0.77)
+  [Epoch 12/12] D Loss: 0.0851 | G Loss: 2.2425 (Adv: 0.67, Cyc: 0.00, Edge: 0.77)
+  --> Saved trained Unified Generator to results/objective3_variants\seed0_no_cycle\generator.pth
+
+--- done in 2419s
+
+--- training generator variant no_semantic: {'lambda_sem': 0.0}
+
+=======================================================
+ [STAGE 2] Training Unified Multi-Domain Generator     
+=======================================================
+  [Epoch 01/12] D Loss: 0.1318 | G Loss: 5.8888 (Adv: 1.12, Cyc: 3.09, Edge: 0.83)
+  [Epoch 02/12] D Loss: 0.0347 | G Loss: 4.9019 (Adv: 1.07, Cyc: 2.79, Edge: 0.78)
+  [Epoch 03/12] D Loss: 0.0112 | G Loss: 4.4444 (Adv: 0.94, Cyc: 2.05, Edge: 0.67)
+  [Epoch 04/12] D Loss: 0.0052 | G Loss: 4.0378 (Adv: 0.97, Cyc: 2.28, Edge: 0.68)
+  [Epoch 05/12] D Loss: 0.0042 | G Loss: 3.7690 (Adv: 0.98, Cyc: 1.36, Edge: 0.65)
+  [Epoch 06/12] D Loss: 0.0025 | G Loss: 3.5790 (Adv: 1.02, Cyc: 1.36, Edge: 0.65)
+  [Epoch 07/12] D Loss: 0.0016 | G Loss: 3.4339 (Adv: 1.01, Cyc: 1.82, Edge: 0.60)
+  [Epoch 08/12] D Loss: 0.0022 | G Loss: 3.3216 (Adv: 1.05, Cyc: 1.23, Edge: 0.61)
+  [Epoch 09/12] D Loss: 0.0020 | G Loss: 3.2354 (Adv: 0.99, Cyc: 0.98, Edge: 0.55)
+  [Epoch 10/12] D Loss: 0.0030 | G Loss: 3.1581 (Adv: 0.98, Cyc: 1.46, Edge: 0.60)
+  [Epoch 11/12] D Loss: 0.0049 | G Loss: 3.1059 (Adv: 0.98, Cyc: 1.62, Edge: 0.68)
+  [Epoch 12/12] D Loss: 0.0067 | G Loss: 3.0780 (Adv: 1.00, Cyc: 1.06, Edge: 0.59)
+  --> Saved trained Unified Generator to results/objective3_variants\seed0_no_semantic\generator.pth
+
+--- done in 2353s
+
+--- training generator variant no_edge: {'lambda_edge': 0.0}
+
+=======================================================
+ [STAGE 2] Training Unified Multi-Domain Generator     
+=======================================================
+  [Epoch 01/12] D Loss: 0.1355 | G Loss: 5.5669 (Adv: 0.83, Cyc: 3.93, Edge: 0.00)
+  [Epoch 02/12] D Loss: 0.0358 | G Loss: 4.7285 (Adv: 0.93, Cyc: 3.51, Edge: 0.00)
+  [Epoch 03/12] D Loss: 0.0184 | G Loss: 4.2458 (Adv: 0.94, Cyc: 2.48, Edge: 0.00)
+  [Epoch 04/12] D Loss: 0.0123 | G Loss: 3.9525 (Adv: 0.99, Cyc: 3.18, Edge: 0.00)
+  [Epoch 05/12] D Loss: 0.0084 | G Loss: 3.7631 (Adv: 0.94, Cyc: 1.48, Edge: 0.00)
+  [Epoch 06/12] D Loss: 0.0035 | G Loss: 3.5388 (Adv: 1.05, Cyc: 1.54, Edge: 0.00)
+  [Epoch 07/12] D Loss: 0.0022 | G Loss: 3.3073 (Adv: 1.01, Cyc: 2.09, Edge: 0.00)
+  [Epoch 08/12] D Loss: 0.0013 | G Loss: 3.1076 (Adv: 1.01, Cyc: 1.34, Edge: 0.00)
+  [Epoch 09/12] D Loss: 0.0011 | G Loss: 2.9996 (Adv: 1.00, Cyc: 1.00, Edge: 0.00)
+  [Epoch 10/12] D Loss: 0.0011 | G Loss: 2.9214 (Adv: 1.00, Cyc: 1.42, Edge: 0.00)
+  [Epoch 11/12] D Loss: 0.0006 | G Loss: 2.8594 (Adv: 1.00, Cyc: 1.59, Edge: 0.00)
+  [Epoch 12/12] D Loss: 0.0006 | G Loss: 2.8308 (Adv: 1.00, Cyc: 1.17, Edge: 0.00)
+  --> Saved trained Unified Generator to results/objective3_variants\seed0_no_edge\generator.pth
+
+--- done in 2369s
+  full_12ep: PSNR sentinel2->spot6 15.84 | sentinel2->sentinel1_sar 6.22 | spot6->sentinel2 13.70 | spot6->sentinel1_sar 10.83 | sentinel1_sar->sentinel2 6.43 | sentinel1_sar->spot6 15.64
+  no_cycle: PSNR sentinel2->spot6 13.26 | sentinel2->sentinel1_sar 6.03 | spot6->sentinel2 15.93 | spot6->sentinel1_sar 6.16 | sentinel1_sar->sentinel2 16.49 | sentinel1_sar->spot6 13.13
+  no_semantic: PSNR sentinel2->spot6 16.56 | sentinel2->sentinel1_sar 6.23 | spot6->sentinel2 9.88 | spot6->sentinel1_sar 11.35 | sentinel1_sar->sentinel2 7.58 | sentinel1_sar->spot6 14.08
+  no_edge: PSNR sentinel2->spot6 15.52 | sentinel2->sentinel1_sar 6.45 | spot6->sentinel2 12.86 | spot6->sentinel1_sar 11.93 | sentinel1_sar->sentinel2 6.62 | sentinel1_sar->spot6 15.43
+[*] saved results/objective3_variants\metrics.json

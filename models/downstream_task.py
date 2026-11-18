@@ -193,6 +193,10 @@ class SatelliteUNet(nn.Module):
             nn.Linear(256, num_domains)
         )
 
+    def bottleneck(self, x: torch.Tensor) -> torch.Tensor:
+        """Encoder + ASPP features (B, 8 * base_channels, H/8, W/8). Used by feature-alignment baselines (CORAL)."""
+        return self.aspp(self.down3(self.down2(self.down1(self.inc(x)))))
+
     def forward(self, x: torch.Tensor, return_aux: bool = False):
         """
         x: (B, C, H, W)

@@ -35,6 +35,10 @@ Thumbs.db
 data/spacenet6/
 data/spacenet6_dataset*/
 data/france_dataset_season/
+data/france_dataset_season2/
 results/**/ckpt/
+results/objective4_extra/*.pth
+results/objective3_variants/seed*/
+results/objective4_window2/*.pt
 results/objective4/seed0_preds.pt
 results/queue_*.txt

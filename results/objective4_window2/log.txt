@@ -1,0 +1,137 @@
+
+##### 2026-11-17 15:39:43 attempt 1: experiments/objective4.py --seeds 0 --epochs 40 --data_dir data/france_dataset_season2 --out results/objective4_window2
+[*] device=cuda seeds=[0] epochs=40 data=data/france_dataset_season2
+{'sentinel2': ((1200, 4, 128, 128), (300, 4, 128, 128)), 'spot6': ((1200, 4, 128, 128), (300, 4, 128, 128)), 'sentinel1_sar': ((1200, 4, 128, 128), (300, 4, 128, 128))}
+[*] prepared translated/matched data in 24s
+
+===== seed 0 =====
+  [train] source_only_s2 (1200 imgs)
+      epoch 01/40  loss 2.9066
+      epoch 05/40  loss 2.0982
+      epoch 10/40  loss 1.9643
+      epoch 15/40  loss 1.8568
+      epoch 20/40  loss 1.7795
+      epoch 25/40  loss 1.7076
+      epoch 30/40  loss 1.6433
+      epoch 35/40  loss 1.5867
+      epoch 40/40  loss 1.5559
+  [train] source_only_s2 done in 842s
+  S2 in-domain: {'mIoU': 16.616444289684296, 'acc': 63.125069806774846, 'f1': 24.484965205192566}
+  spot6: source_only 2.25 | meanstd 4.60 | histmatch 4.81 | gen_test_time 0.41 | gen_raw_ensemble 2.25
+  sentinel1_sar: source_only 1.11 | meanstd 1.87 | histmatch 1.11 | gen_test_time 0.21 | gen_raw_ensemble 0.38
+  [train] train_gen_spot6 (1200 imgs)
+      epoch 01/40  loss 3.0104
+      epoch 05/40  loss 2.3214
+      epoch 10/40  loss 2.2317
+      epoch 15/40  loss 2.1426
+      epoch 20/40  loss 2.0810
+      epoch 25/40  loss 1.9982
+      epoch 30/40  loss 1.9105
+      epoch 35/40  loss 1.8547
+      epoch 40/40  loss 1.8271
+  [train] train_gen_spot6 done in 834s
+  spot6 train_gen: {'mIoU': 2.3531172424554825, 'acc': 23.14814814814815, 'f1': 3.481912985444069}
+  [train] train_stats_spot6 (1200 imgs)
+      epoch 01/40  loss 2.8997
+      epoch 05/40  loss 2.0933
+      epoch 10/40  loss 1.9483
+      epoch 15/40  loss 1.8556
+      epoch 20/40  loss 1.7734
+      epoch 25/40  loss 1.7017
+      epoch 30/40  loss 1.6305
+      epoch 35/40  loss 1.5775
+      epoch 40/40  loss 1.5447
+  [train] train_stats_spot6 done in 834s
+  spot6 train_stats: {'mIoU': 4.7860704362392426, 'acc': 45.1769280409604, 'f1': 6.817329674959183}
+  [train] train_gen_sentinel1_sar (1200 imgs)
+      epoch 01/40  loss 3.0044
+      epoch 05/40  loss 2.3443
+      epoch 10/40  loss 2.2480
+      epoch 15/40  loss 2.1591
+      epoch 20/40  loss 2.0943
+      epoch 25/40  loss 2.0303
+      epoch 30/40  loss 1.9501
+      epoch 35/40  loss 1.8993
+      epoch 40/40  loss 1.8670
+  [train] train_gen_sentinel1_sar done in 833s
+  sentinel1_sar train_gen: {'mIoU': 2.0934980362653732, 'acc': 36.593442683984065, 'f1': 3.0426882207393646}
+  [train] train_stats_sentinel1_sar (1200 imgs)
+      epoch 01/40  loss 2.9191
+      epoch 05/40  loss 2.1182
+      epoch 10/40  loss 1.9834
+      epoch 15/40  loss 1.9001
+      epoch 20/40  loss 1.8080
+      epoch 25/40  loss 1.7412
+      epoch 30/40  loss 1.6736
+      epoch 35/40  loss 1.6232
+      epoch 40/40  loss 1.5926
+  [train] train_stats_sentinel1_sar done in 837s
+  sentinel1_sar train_stats: {'mIoU': 2.1156087517738342, 'acc': 31.292515650014096, 'f1': 3.234342113137245}
+  [train] train_s2_plus_gen_all (3600 imgs)
+      epoch 01/40  loss 3.1035
+      epoch 05/40  loss 2.4480
+      epoch 10/40  loss 2.3357
+      epoch 15/40  loss 2.2482
+      epoch 20/40  loss 2.1905
+      epoch 25/40  loss 2.1324
+      epoch 30/40  loss 2.0945
+      epoch 35/40  loss 2.0532
+      epoch 40/40  loss 2.0286
+  [train] train_s2_plus_gen_all done in 840s
+  spot6 train_s2_plus_gen_all: {'mIoU': 2.69924309104681, 'acc': 36.087177359734916, 'f1': 3.7124868482351303}
+  sentinel1_sar train_s2_plus_gen_all: {'mIoU': 2.1617017686367035, 'acc': 32.26865813206821, 'f1': 3.4047164022922516}
+  sentinel2 train_s2_plus_gen_all: {'mIoU': 10.651322454214096, 'acc': 57.59313775026283, 'f1': 15.753191709518433}
+  [train] uda_dann_entropy (1200 imgs)
+      epoch 01/40  loss 3.0052
+      epoch 05/40  loss 2.2094
+      epoch 10/40  loss 2.0212
+      epoch 15/40  loss 1.9162
+      epoch 20/40  loss 1.8358
+      epoch 25/40  loss 1.7515
+      epoch 30/40  loss 1.6964
+      epoch 35/40  loss 1.6346
+      epoch 40/40  loss 1.5981
+  [train] uda_dann_entropy done in 1560s
+  spot6 uda: {'mIoU': 3.1212614849209785, 'acc': 38.287575546443, 'f1': 4.740098491311073}
+  sentinel1_sar uda: {'mIoU': 0.40251128375530243, 'acc': 1.032143028098224, 'f1': 0.77573680318892}
+  [train] supervised_spot6 (1200 imgs)
+      epoch 01/40  loss 2.9630
+      epoch 05/40  loss 2.2347
+      epoch 10/40  loss 2.0813
+      epoch 15/40  loss 1.9916
+      epoch 20/40  loss 1.8969
+      epoch 25/40  loss 1.8091
+      epoch 30/40  loss 1.7374
+      epoch 35/40  loss 1.6946
+      epoch 40/40  loss 1.6588
+  [train] supervised_spot6 done in 833s
+  spot6 supervised: {'mIoU': 16.059264540672302, 'acc': 60.8740118463205, 'f1': 22.799532115459442}
+  [train] supervised_sentinel1_sar (1200 imgs)
+      epoch 01/40  loss 2.9009
+      epoch 05/40  loss 2.1895
+      epoch 10/40  loss 2.0719
+      epoch 15/40  loss 1.9803
+      epoch 20/40  loss 1.9111
+      epoch 25/40  loss 1.8395
+      epoch 30/40  loss 1.7811
+      epoch 35/40  loss 1.7334
+      epoch 40/40  loss 1.7132
+  [train] supervised_sentinel1_sar done in 833s
+  sentinel1_sar supervised: {'mIoU': 15.238909423351288, 'acc': 61.355722914528144, 'f1': 22.439098358154297}
+
+[*] saved results/objective4_window2\metrics.json
+
+##### 2026-11-17 18:05:53 attempt 1: experiments/obj4_baselines.py --data_dir data/france_dataset_season2 --out_dir results/objective4_window2
+{
+ "spot6": {
+  "mIoU": 2.254337817430496,
+  "acc": 40.57807987490626,
+  "f1": 3.207239508628845
+ },
+ "sentinel1_sar": {
+  "mIoU": 2.254337817430496,
+  "acc": 40.57807987490626,
+  "f1": 3.207239508628845
+ }
+}
+[*] saved results/objective4_window2\baselines.json

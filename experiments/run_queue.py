@@ -1,13 +1,18 @@
 """Run the Objective 3 / 4 experiment queue unattended.
 
 Every job is retried (up to MAX_TRIES) if it exits non-zero or is killed. The experiment scripts reuse
-finished generator checkpoints (Objective 3) and finished seeds (Objective 4), so a retry resumes
-instead of starting over. A job may name a file it has to wait for (e.g. a converted dataset that is
+finished generator checkpoints (Objective 3), finished seeds and steps (Objective 4) and saved models, so a retry
+resumes instead of starting over. A job may name a file it has to wait for (e.g. a converted dataset that is
 still being built). Progress is appended to results/queue_status.txt.
+
+The job list is read from experiments/queue_jobs.json (if it exists) before every job, so jobs can be appended while
+the queue is running; finished jobs are recorded in results/queue_done.json and are not repeated after a restart.
+Without that file the JOBS below are used (the original Objective 3 / 4 queue).
 
     python experiments/run_queue.py
 """
 import datetime
+import json
 import os
 import signal
 import subprocess
@@ -16,6 +21,8 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX_TRIES = 6
+JOBS_FILE = os.path.join(ROOT, "experiments", "queue_jobs.json")
+DONE_FILE = os.path.join(ROOT, "results", "queue_done.json")
 # the queue itself is started with pythonw.exe (no console); the jobs use the console build of the same interpreter
 PYTHON = os.path.join(os.path.dirname(sys.executable), "python.exe") if sys.executable.lower().endswith("pythonw.exe") else sys.executable
 CKPT = "results/objective3/ckpt"
@@ -44,35 +51,59 @@ def status(msg):
         f.write(line + "\n")
 
 
+def load_jobs():
+    if os.path.exists(JOBS_FILE):
+        return [(j["log"], j["argv"], j.get("wait_for")) for j in json.load(open(JOBS_FILE, encoding="utf-8"))]
+    return JOBS
+
+
+def load_done():
+    return set(json.load(open(DONE_FILE))) if os.path.exists(DONE_FILE) else set()
+
+
+def mark_done(key):
+    done = load_done() | {key}
+    json.dump(sorted(done), open(DONE_FILE, "w"), indent=0)
+
+
+def run_job(log_rel, argv, wait_for):
+    log = os.path.join(ROOT, log_rel)
+    os.makedirs(os.path.dirname(log), exist_ok=True)
+    name = " ".join(argv)[:160]
+    if wait_for and not os.path.exists(os.path.join(ROOT, wait_for)):
+        status(f"WAIT  for {wait_for} before {name}")
+        while not os.path.exists(os.path.join(ROOT, wait_for)):
+            time.sleep(60)
+    for attempt in range(1, MAX_TRIES + 1):
+        status(f"START {name} (attempt {attempt})")
+        with open(log, "a", encoding="utf-8") as lf:
+            lf.write(f"\n##### {datetime.datetime.now():%Y-%m-%d %H:%M:%S} attempt {attempt}: {name}\n")
+            lf.flush()
+            # The jobs run with no console at all (DETACHED_PROCESS) and in their own process group, so neither a
+            # Ctrl+C nor a "window closed" event aimed at a console can reach them (that killed the queue twice
+            # on 2026-11-12: "^C" at 20:54, "forrtl: window-CLOSE event" at 23:02).
+            flags = (getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0) | getattr(subprocess, "DETACHED_PROCESS", 0))
+            rc = subprocess.run([PYTHON, "-u", *argv], cwd=ROOT, stdin=subprocess.DEVNULL, stdout=lf,
+                                stderr=subprocess.STDOUT, creationflags=flags).returncode
+        status(f"END   {name} exit={rc}")
+        if rc == 0:
+            return True
+    status(f"GIVE UP on {name} after {MAX_TRIES} attempts; continuing with the next job")
+    return False
+
+
 def main():
     signal.signal(signal.SIGINT, signal.SIG_IGN)
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     if sys.stdout is None or sys.stderr is None:   # pythonw.exe has no console, so give print() a file
         sys.stdout = sys.stderr = open(os.path.join(ROOT, "results", "queue_stdout.txt"), "a", encoding="utf-8", buffering=1)
-    for log_rel, argv, wait_for in JOBS:
-        log = os.path.join(ROOT, log_rel)
-        os.makedirs(os.path.dirname(log), exist_ok=True)
-        name = " ".join(argv)[:160]
-        if wait_for and not os.path.exists(os.path.join(ROOT, wait_for)):
-            status(f"WAIT  for {wait_for} before {name}")
-            while not os.path.exists(os.path.join(ROOT, wait_for)):
-                time.sleep(60)
-        for attempt in range(1, MAX_TRIES + 1):
-            status(f"START {name} (attempt {attempt})")
-            with open(log, "a", encoding="utf-8") as lf:
-                lf.write(f"\n##### {datetime.datetime.now():%Y-%m-%d %H:%M:%S} attempt {attempt}: {name}\n")
-                lf.flush()
-                # The jobs run with no console at all (DETACHED_PROCESS) and in their own process group, so neither a
-                # Ctrl+C nor a "window closed" event aimed at a console can reach them (that killed the queue twice
-                # on 2026-11-12: "^C" at 20:54, "forrtl: window-CLOSE event" at 23:02).
-                flags = (getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0) | getattr(subprocess, "DETACHED_PROCESS", 0))
-                rc = subprocess.run([PYTHON, "-u", *argv], cwd=ROOT, stdin=subprocess.DEVNULL, stdout=lf,
-                                    stderr=subprocess.STDOUT, creationflags=flags).returncode
-            status(f"END   {name} exit={rc}")
-            if rc == 0:
-                break
-        else:
-            status(f"GIVE UP on {name} after {MAX_TRIES} attempts; continuing with the next job")
+    while True:
+        done = load_done()
+        todo = [j for j in load_jobs() if " ".join(j[1]) not in done]
+        if not todo:
+            break
+        run_job(*todo[0])
+        mark_done(" ".join(todo[0][1]))     # a job that gave up is also marked, so the queue cannot loop on it
     status("QUEUE DONE")
 
 
