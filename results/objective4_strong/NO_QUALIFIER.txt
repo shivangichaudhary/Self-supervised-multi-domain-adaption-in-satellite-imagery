@@ -1,0 +1,1 @@
+stage A found no candidate that beats the reference by the pre-registered margin; stage B is not run

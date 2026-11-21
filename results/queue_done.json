@@ -1,0 +1,19 @@
+[
+"experiments/distribution_metrics.py",
+"experiments/generator_variants.py --variants long36 --train_on_translated full_12ep long36",
+"experiments/generator_variants.py --variants no_cycle no_semantic no_edge",
+"experiments/obj4_baselines.py --data_dir data/france_dataset_season2 --out_dir results/objective4_window2",
+"experiments/objective3_chain.py",
+"experiments/objective4.py --seeds 0 --epochs 40 --data_dir data/france_dataset_season2 --out results/objective4_window2",
+"experiments/objective4_adapt.py",
+"experiments/objective4_controls.py --only shuffle",
+"experiments/objective4_controls.py --only translate",
+"experiments/objective4_extra.py --seeds 0 1 2 --epochs 40 --data_dir data/france_dataset_season",
+"experiments/objective4_extra.py --seeds 0 1 2 --epochs 40 --data_dir data/france_dataset_season --protected",
+"experiments/objective4_paired.py",
+"experiments/objective4_strong.py",
+"experiments/objective4_strong_dev.py",
+"experiments/residual_generator.py --train_on_translated",
+"experiments/season_generator.py --train_on_translated",
+"experiments/sn6_segmentation.py --seeds 0 1 2"
+]

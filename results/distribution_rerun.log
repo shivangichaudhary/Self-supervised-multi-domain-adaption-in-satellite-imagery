@@ -1,0 +1,10 @@
+[*] 13 generators, device=cuda
+  [pastis] sentinel2->spot6 done
+  [pastis] sentinel2->sentinel1_sar done
+  [pastis] spot6->sentinel2 done
+  [pastis] spot6->sentinel1_sar done
+  [pastis] sentinel1_sar->sentinel2 done
+  [pastis] sentinel1_sar->spot6 done
+  [sn6] spot6->sentinel1_sar done
+  [sn6] sentinel1_sar->spot6 done
+[*] saved results/objective3/distribution_metrics.json

@@ -1,0 +1,53 @@
+
+##### 2026-11-18 22:49:29 attempt 1: experiments/residual_generator.py --train_on_translated
+epoch 0 (= mean/std matching): mean PSNR 15.27 dB, W1 0.156; max |PSNR - meanstd_match PSNR| = 0.0000 dB
+  [Epoch 01/12] D Loss: 0.2291 | G Loss: 1.6978 (Adv: 1.06, Cyc: 0.20, Edge: 0.96) | held-out mean PSNR 15.27 dB, W1 0.155 (531s)
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FF80A3579FD  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FF80C54DDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FF80D059C5C  Unknown               Unknown  Unknown
+
+##### 2026-11-18 23:01:12 attempt 2: experiments/residual_generator.py --train_on_translated
+--- resuming after epoch 1
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FF80A3579FD  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FF80C54DDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FF80D059C5C  Unknown               Unknown  Unknown
+
+##### 2026-11-18 23:02:51 attempt 3: experiments/residual_generator.py --train_on_translated
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FF80A3579FD  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FF80C54DDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FF80D059C5C  Unknown               Unknown  Unknown
+
+##### 2026-11-18 23:03:01 attempt 4: experiments/residual_generator.py --train_on_translated
+--- resuming after epoch 1
+  [Epoch 02/12] D Loss: 0.1358 | G Loss: 1.7352 (Adv: 0.83, Cyc: 0.11, Edge: 0.96) | held-out mean PSNR 15.27 dB, W1 0.156 (405s)
+  [Epoch 03/12] D Loss: 0.1253 | G Loss: 1.7670 (Adv: 0.72, Cyc: 0.16, Edge: 0.57) | held-out mean PSNR 15.27 dB, W1 0.156 (321s)
+  [Epoch 04/12] D Loss: 0.1301 | G Loss: 1.7015 (Adv: 0.71, Cyc: 0.11, Edge: 0.58) | held-out mean PSNR 15.27 dB, W1 0.156 (297s)
+  [Epoch 05/12] D Loss: 0.1357 | G Loss: 1.6607 (Adv: 0.66, Cyc: 0.09, Edge: 0.66) | held-out mean PSNR 15.27 dB, W1 0.156 (346s)
+  [Epoch 06/12] D Loss: 0.1330 | G Loss: 1.6522 (Adv: 0.74, Cyc: 0.23, Edge: 0.96) | held-out mean PSNR 15.27 dB, W1 0.156 (205s)
+  [Epoch 07/12] D Loss: 0.1285 | G Loss: 1.6421 (Adv: 0.87, Cyc: 0.08, Edge: 0.76) | held-out mean PSNR 15.27 dB, W1 0.156 (208s)
+  [Epoch 08/12] D Loss: 0.1271 | G Loss: 1.6334 (Adv: 0.66, Cyc: 0.06, Edge: 0.73) | held-out mean PSNR 15.27 dB, W1 0.156 (210s)
+  [Epoch 09/12] D Loss: 0.1271 | G Loss: 1.5799 (Adv: 0.53, Cyc: 0.07, Edge: 0.46) | held-out mean PSNR 15.27 dB, W1 0.156 (220s)
+  [Epoch 10/12] D Loss: 0.1159 | G Loss: 1.6637 (Adv: 0.75, Cyc: 0.06, Edge: 0.45) | held-out mean PSNR 15.27 dB, W1 0.156 (214s)
+  [Epoch 11/12] D Loss: 0.1132 | G Loss: 1.6653 (Adv: 0.81, Cyc: 0.32, Edge: 0.48) | held-out mean PSNR 15.27 dB, W1 0.156 (211s)
+  [Epoch 12/12] D Loss: 0.1147 | G Loss: 1.6369 (Adv: 0.65, Cyc: 0.16, Edge: 0.58) | held-out mean PSNR 15.27 dB, W1 0.156 (213s)
+  final PSNR sentinel2->spot6 17.40 | sentinel2->sentinel1_sar 19.47 | spot6->sentinel2 11.64 | spot6->sentinel1_sar 17.17 | sentinel1_sar->sentinel2 11.43 | sentinel1_sar->spot6 14.51
+  test-time translation to S2: spot6 2.94, sentinel1_sar 2.43
+forrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FF80A3579FD  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FF80C54DDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FF80D059C5C  Unknown               Unknown  Unknown
+
+##### 2026-11-18 23:57:10 attempt 5: experiments/residual_generator.py --train_on_translated
+--- resuming after epoch 12
+  final PSNR sentinel2->spot6 17.40 | sentinel2->sentinel1_sar 19.47 | spot6->sentinel2 11.64 | spot6->sentinel1_sar 17.17 | sentinel1_sar->sentinel2 11.43 | sentinel1_sar->spot6 14.51
+  test-time translation to S2: spot6 2.94, sentinel1_sar 2.43
+  train on S2->spot6: 4.10 mIoU (889s)
+  train on S2->sentinel1_sar: 0.44 mIoU (838s)
+[*] saved results/objective3_diagnostics\residual_seed0\metrics.json

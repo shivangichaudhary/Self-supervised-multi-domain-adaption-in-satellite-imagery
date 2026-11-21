@@ -1,0 +1,101 @@
+
+##### 2026-11-19 18:22:44 attempt 1: experiments/objective4_strong_dev.py
+[*] device=cuda dev-train 1020 dev-val 180 seed 100
+--- unet32_40ep: {'arch': 'unet', 'base_channels': 32, 'epochs': 40, 'lr': 0.001}
+      epoch 01/40  loss 2.8636
+      epoch 05/40  loss 2.0303
+      epoch 10/40  loss 1.8801
+      epoch 15/40  loss 1.7868
+      epoch 20/40  loss 1.7221
+      epoch 25/40  loss 1.6380
+      epoch 30/40  loss 1.5557
+      epoch 35/40  loss 1.4874
+      epoch 40/40  loss 1.4677
+  unet32_40ep: val mIoU 21.19 acc 66.47 (731s)
+--- resnet34_scratch_40ep: {'arch': 'resnet34', 'epochs': 40, 'lr': 0.0005}
+      epoch 01/40  loss 3.2339
+      epoch 05/40  loss 2.5667
+      epoch 10/40  loss 2.1925
+      epoch 15/40  loss 2.0292
+      epoch 20/40  loss 1.9246
+      epoch 25/40  loss 1.8692
+      epoch 30/40  loss 1.7968
+      epoch 35/40  loss 1.7563
+      epoch 40/40  loss 1.7308
+  resnet34_scratch_40ep: val mIoU 16.97 acc 65.38 (556s)
+--- resnet34_imagenet_40ep: {'arch': 'resnet34', 'pretrained': 'data/pretrained/resnet34-b627a593.pth', 'epochs': 40, 'lr': 0.0005}
+      epoch 01/40  loss 3.2549
+      epoch 05/40  loss 2.4558
+      epoch 10/40  loss 2.0556
+      epoch 15/40  loss 1.8870
+      epoch 20/40  loss 1.7726
+      epoch 25/40  loss 1.6905
+      epoch 30/40  loss 1.6106
+      epoch 35/40  loss 1.5593
+      epoch 40/40  loss 1.5264
+  resnet34_imagenet_40ep: val mIoU 18.41 acc 65.69 (566s)
+--- resnet34_imagenet_100ep: {'arch': 'resnet34', 'pretrained': 'data/pretrained/resnet34-b627a593.pth', 'epochs': 100, 'lr': 0.0005}
+      epoch 01/100  loss 3.3754
+      epoch 05/100  loss 2.6698
+      epoch 10/100  loss 2.2662
+      epoch 15/100  loss 2.0226
+      epoch 20/100  loss 1.8798
+      epoch 25/100  loss 1.8133
+      epoch 30/100  loss 1.7179
+      epoch 35/100  loss 1.6657
+      epoch 40/100  loss 1.5941
+      epoch 45/100  loss 1.5240
+      epoch 50/100  loss 1.4530
+      epoch 55/100  loss 1.3874
+      epoch 60/100  loss 1.3325
+      epoch 65/100  loss 1.2590
+      epoch 70/100  loss 1.2018
+      epoch 75/100  loss 1.1598
+      epoch 80/100  loss 1.1085
+      epoch 85/100  loss 1.0780
+      epoch 90/100  loss 1.0680
+      epoch 95/100  loss 1.0505
+      epoch 100/100  loss 1.0551
+  resnet34_imagenet_100ep: val mIoU 19.45 acc 67.27 (1393s)
+--- unet32_100ep: {'arch': 'unet', 'base_channels': 32, 'epochs': 100, 'lr': 0.001}
+      epoch 01/100  loss 3.0705
+      epoch 05/100  loss 2.1424
+      epoch 10/100  loss 1.9174
+      epoch 15/100  loss 1.8367
+      epoch 20/100  loss 1.7966
+      epoch 25/100  loss 1.7146
+      epoch 30/100  loss 1.6620
+      epoch 35/100  loss 1.5890
+      epoch 40/100  loss 1.5576
+      epoch 45/100  loss 1.4814
+      epoch 50/100  loss 1.4218
+      epoch 55/100  loss 1.3145
+      epoch 60/100  loss 1.2374
+      epoch 65/100  loss 1.1422
+      epoch 70/100  loss 1.0369
+      epoch 75/100  loss 0.9795
+      epoch 80/100  loss 0.9004
+      epoch 85/100  loss 0.8615
+      epoch 90/100  loss 0.8252
+      epoch 95/100  loss 0.8094
+      epoch 100/100  loss 0.8295
+  unet32_100ep: val mIoU 19.47 acc 67.00 (1748s)
+--- unet64_40ep: {'arch': 'unet', 'base_channels': 64, 'epochs': 40, 'lr': 0.001}
+      epoch 01/40  loss 2.7331
+      epoch 05/40  loss 1.9531
+      epoch 10/40  loss 1.8747
+      epoch 15/40  loss 1.7702
+      epoch 20/40  loss 1.7021
+      epoch 25/40  loss 1.6199
+      epoch 30/40  loss 1.5335
+      epoch 35/40  loss 1.4682
+      epoch 40/40  loss 1.4416
+  unet64_40ep: val mIoU 21.02 acc 67.36 (1621s)
+
+unet32_40ep                val mIoU  21.19
+resnet34_scratch_40ep      val mIoU  16.97
+resnet34_imagenet_40ep     val mIoU  18.41
+resnet34_imagenet_100ep    val mIoU  19.45
+unet32_100ep               val mIoU  19.47
+unet64_40ep                val mIoU  21.02
+reference 21.19; best other: unet64_40ep 21.02; rule (>= reference + 1.0): NO candidate qualifies

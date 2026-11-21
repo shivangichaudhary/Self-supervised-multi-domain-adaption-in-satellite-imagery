@@ -1,0 +1,3 @@
+
+##### 2026-11-19 20:14:03 attempt 1: experiments/objective4_strong.py
+[*] stage A found no candidate that beats the reference by the pre-registered margin; stage B is not run

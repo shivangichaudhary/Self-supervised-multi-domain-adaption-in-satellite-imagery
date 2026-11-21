@@ -1,0 +1,380 @@
+
+##### 2026-11-21 17:40:45 attempt 1: experiments/objective4_controls.py --only shuffle
+[*] device=cuda seeds=[0, 1, 2, 3, 4] B 600 / B2 300 patches, students 30/60 ep, translators 3000 steps, out=results/objective4_controls
+
+===== seed 0 =====
+      student epoch 01/30  loss 5.0279
+      student epoch 10/30  loss 3.6816
+      student epoch 20/30  loss 3.6561
+      student epoch 30/30  loss 3.6026
+    spot6          shuffled_distill       mIoU   2.25  (352s)
+      student epoch 01/60  loss 5.5700
+      student epoch 10/60  loss 3.7301
+      student epoch 20/60  loss 3.6380
+      student epoch 30/60  loss 3.5906
+      student epoch 40/60  loss 3.5222
+      student epoch 50/60  loss 3.4081
+      student epoch 60/60  loss 3.3728
+    spot6          chain_shuffled_hop2    mIoU   2.96  (321s)
+  seed 0 spot6: shuffled_distill 2.25 | chain_shuffled_hop2 2.96
+      student epoch 01/30  loss 4.9593
+      student epoch 10/30  loss 3.6844
+      student epoch 20/30  loss 3.6636
+      student epoch 30/30  loss 3.6170
+    sentinel1_sar  shuffled_distill       mIoU   2.26  (330s)
+      student epoch 01/60  loss 5.5272
+      student epoch 10/60  loss 3.7522
+      student epoch 20/60  loss 3.6780
+      student epoch 30/60  loss 3.6121
+      student epoch 40/60  loss 3.5665
+      student epoch 50/60  loss 3.4539
+      student epoch 60/60  loss 3.4501
+    sentinel1_sar  chain_shuffled_hop2    mIoU   2.82  (322s)
+  seed 0 sentinel1_sar: shuffled_distill 2.26 | chain_shuffled_hop2 2.82
+
+===== seed 1 =====
+      student epoch 01/30  loss 5.1034
+      student epoch 10/30  loss 3.6815
+      student epoch 20/30  loss 3.6528
+      student epoch 30/30  loss 3.6169
+    spot6          shuffled_distill       mIoU   2.47  (340s)
+      student epoch 01/60  loss 5.7499
+      student epoch 10/60  loss 3.7585
+      student epoch 20/60  loss 3.6430
+      student epoch 30/60  loss 3.5680
+      student epoch 40/60  loss 3.4994
+      student epoch 50/60  loss 3.4086
+      student epoch 60/60  loss 3.3557
+    spot6          chain_shuffled_hop2    mIoU   2.46  (323s)
+  seed 1 spot6: shuffled_distill 2.47 | chain_shuffled_hop2 2.46
+      student epoch 01/30  loss 5.0208
+      student epoch 10/30  loss 3.6811
+      student epoch 20/30  loss 3.6453
+      student epoch 30/30  loss 3.5841
+    sentinel1_sar  shuffled_distill       mIoU   2.25  (333s)
+      student epoch 01/60  loss 5.7153
+      student epoch 10/60  loss 3.6845
+      student epoch 20/60  loss 3.5471
+      student epoch 30/60  loss 3.4783
+      student epoch 40/60  loss 3.3849
+      student epoch 50/60  loss 3.2902
+      student epoch 60/60  loss 3.2739
+    sentinel1_sar  chain_shuffled_hop2    mIoU   2.54  (282s)
+  seed 1 sentinel1_sar: shuffled_distill 2.25 | chain_shuffled_hop2 2.54
+
+===== seed 2 =====
+      student epoch 01/30  loss 4.9799
+      student epoch 10/30  loss 3.6884
+      student epoch 20/30  loss 3.6571
+      student epoch 30/30  loss 3.5989
+    spot6          shuffled_distill       mIoU   2.25  (321s)
+      student epoch 01/60  loss 5.6759
+      student epoch 10/60  loss 3.7840
+      student epoch 20/60  loss 3.6748
+      student epoch 30/60  loss 3.5581
+      student epoch 40/60  loss 3.4812
+      student epoch 50/60  loss 3.3583
+      student epoch 60/60  loss 3.3380
+    spot6          chain_shuffled_hop2    mIoU   3.25  (298s)
+  seed 2 spot6: shuffled_distill 2.25 | chain_shuffled_hop2 3.25
+      student epoch 01/30  loss 4.9807
+      student epoch 10/30  loss 3.6847
+      student epoch 20/30  loss 3.6547
+      student epoch 30/30  loss 3.6131
+    sentinel1_sar  shuffled_distill       mIoU   2.25  (303s)
+      student epoch 01/60  loss 5.4931
+      student epoch 10/60  loss 3.7545
+      student epoch 20/60  loss 3.6644
+      student epoch 30/60  loss 3.5924
+      student epoch 40/60  loss 3.5067
+      student epoch 50/60  loss 3.3889
+      student epoch 60/60  loss 3.3484
+    sentinel1_sar  chain_shuffled_hop2    mIoU   2.25  (296s)
+  seed 2 sentinel1_sar: shuffled_distill 2.25 | chain_shuffled_hop2 2.25
+
+===== seed 3 =====
+      student epoch 01/30  loss 5.1617
+      student epoch 10/30  loss 3.6747
+      student epoch 20/30  loss 3.6231
+      student epoch 30/30  loss 3.5776
+    spot6          shuffled_distill       mIoU   2.26  (317s)
+      student epoch 01/60  loss 5.6560
+      student epoch 10/60  loss 3.7825
+      student epoch 20/60  loss 3.6395
+      student epoch 30/60  loss 3.5801
+      student epoch 40/60  loss 3.4666
+      student epoch 50/60  loss 3.4124
+      student epoch 60/60  loss 3.3485
+    spot6          chain_shuffled_hop2    mIoU   2.98  (297s)
+  seed 3 spot6: shuffled_distill 2.26 | chain_shuffled_hop2 2.98
+      student epoch 01/30  loss 5.0664
+      student epoch 10/30  loss 3.6869
+      student epoch 20/30  loss 3.6610
+      student epoch 30/30  loss 3.6062
+    sentinel1_sar  shuffled_distill       mIoU   2.29  (302s)
+      student epoch 01/60  loss 5.5322
+      student epoch 10/60  loss 3.7330
+      student epoch 20/60  loss 3.6156
+      student epoch 30/60  loss 3.5117
+      student epoch 40/60  loss 3.4146
+      student epoch 50/60  loss 3.3373
+      student epoch 60/60  loss 3.2752
+    sentinel1_sar  chain_shuffled_hop2    mIoU   2.39  (298s)
+  seed 3 sentinel1_sar: shuffled_distill 2.29 | chain_shuffled_hop2 2.39
+
+===== seed 4 =====
+      student epoch 01/30  loss 5.0711
+      student epoch 10/30  loss 3.6638
+      student epoch 20/30  loss 3.6197
+      student epoch 30/30  loss 3.5783
+    spot6          shuffled_distill       mIoU   2.25  (311s)
+      student epoch 01/60  loss 5.8253
+      student epoch 10/60  loss 3.7327
+      student epoch 20/60  loss 3.6131
+      student epoch 30/60  loss 3.5963
+      student epoch 40/60  loss 3.4245
+      student epoch 50/60  loss 3.4025
+      student epoch 60/60  loss 3.2986
+    spot6          chain_shuffled_hop2    mIoU   2.59  (294s)
+  seed 4 spot6: shuffled_distill 2.25 | chain_shuffled_hop2 2.59
+      student epoch 01/30  loss 4.9307
+      student epoch 10/30  loss 3.6632
+      student epoch 20/30  loss 3.6333
+      student epoch 30/30  loss 3.5832
+    sentinel1_sar  shuffled_distill       mIoU   2.25  (300s)
+      student epoch 01/60  loss 5.4907
+      student epoch 10/60  loss 3.6787
+      student epoch 20/60  loss 3.5313
+      student epoch 30/60  loss 3.4912
+      student epoch 40/60  loss 3.3672
+      student epoch 50/60  loss 3.3439
+      student epoch 60/60  loss 3.2556
+    sentinel1_sar  chain_shuffled_hop2    mIoU   2.90  (293s)
+  seed 4 sentinel1_sar: shuffled_distill 2.25 | chain_shuffled_hop2 2.90
+
+[*] saved results/objective4_controls\metrics.json
+
+##### 2026-11-21 19:26:41 attempt 1: experiments/objective4_controls.py --only translate
+[*] device=cuda seeds=[0, 1, 2, 3, 4] B 600 / B2 300 patches, students 30/60 ep, translators 3000 steps, out=results/objective4_controls
+
+===== seed 0 =====
+      translator L1 step 0001/3000  L1 0.6165  (2.640 s/step)
+      translator L1 step 0500/3000  L1 0.1209  (0.134 s/step)
+      translator L1 step 1000/3000  L1 0.1210  (0.132 s/step)
+      translator L1 step 1500/3000  L1 0.1135  (0.131 s/step)
+      translator L1 step 2000/3000  L1 0.1134  (0.130 s/step)
+      translator L1 step 2500/3000  L1 0.0939  (0.131 s/step)
+      translator L1 step 3000/3000  L1 0.1147  (0.130 s/step)
+    spot6          translate_L1           mIoU   5.69  (407s)
+    spot6          translate_L1_adabn     mIoU   9.13  (422s)
+    spot6          L1   translation PSNR 22.78 dB
+      translator adv step 0001/3000  L1 0.6165  (0.926 s/step)
+      translator adv step 0500/3000  L1 0.1280  (0.283 s/step)
+      translator adv step 1000/3000  L1 0.1279  (0.279 s/step)
+      translator adv step 1500/3000  L1 0.1254  (0.275 s/step)
+      translator adv step 2000/3000  L1 0.1298  (0.273 s/step)
+      translator adv step 2500/3000  L1 0.1056  (0.271 s/step)
+      translator adv step 3000/3000  L1 0.1286  (0.270 s/step)
+    spot6          translate_adv          mIoU   8.06  (817s)
+    spot6          translate_adv_adabn    mIoU   8.46  (856s)
+    spot6          adv  translation PSNR 21.31 dB
+  seed 0 spot6: shuffled_distill 2.25 | chain_shuffled_hop2 2.96 | translate_L1 5.69 | translate_L1_adabn 9.13 | translate_adv 8.06 | translate_adv_adabn 8.46
+      translator L1 step 0001/3000  L1 0.6195  (0.243 s/step)
+      translator L1 step 0500/3000  L1 0.1308  (0.128 s/step)
+      translator L1 step 1000/3000  L1 0.1379  (0.128 s/step)
+      translator L1 step 1500/3000  L1 0.1336  (0.129 s/step)
+      translator L1 step 2000/3000  L1 0.1219  (0.129 s/step)
+      translator L1 step 2500/3000  L1 0.1099  (0.129 s/step)
+      translator L1 step 3000/3000  L1 0.1288  (0.129 s/step)
+    sentinel1_sar  translate_L1           mIoU   5.55  (399s)
+    sentinel1_sar  translate_L1_adabn     mIoU   9.04  (413s)
+    sentinel1_sar  L1   translation PSNR 22.21 dB
+      translator adv step 0001/3000  L1 0.6195  (0.266 s/step)
+      translator adv step 0500/3000  L1 0.1378  (0.264 s/step)
+      translator adv step 1000/3000  L1 0.1439  (0.264 s/step)
+      translator adv step 1500/3000  L1 0.1356  (0.264 s/step)
+      translator adv step 2000/3000  L1 0.1422  (0.264 s/step)
+      translator adv step 2500/3000  L1 0.1325  (0.264 s/step)
+      translator adv step 3000/3000  L1 0.1503  (0.265 s/step)
+    sentinel1_sar  translate_adv          mIoU   6.67  (804s)
+    sentinel1_sar  translate_adv_adabn    mIoU   7.68  (820s)
+    sentinel1_sar  adv  translation PSNR 20.65 dB
+  seed 0 sentinel1_sar: shuffled_distill 2.26 | chain_shuffled_hop2 2.82 | translate_L1 5.55 | translate_L1_adabn 9.04 | translate_adv 6.67 | translate_adv_adabn 7.68
+
+===== seed 1 =====
+      translator L1 step 0001/3000  L1 0.5826  (0.133 s/step)
+      translator L1 step 0500/3000  L1 0.1582  (0.129 s/step)
+      translator L1 step 1000/3000  L1 0.1350  (0.129 s/step)
+      translator L1 step 1500/3000  L1 0.1028  (0.129 s/step)
+      translator L1 step 2000/3000  L1 0.0934  (0.129 s/step)
+      translator L1 step 2500/3000  L1 0.1221  (0.129 s/step)
+      translator L1 step 3000/3000  L1 0.1005  (0.129 s/step)
+    spot6          translate_L1           mIoU   5.30  (395s)
+    spot6          translate_L1_adabn     mIoU   8.88  (410s)
+    spot6          L1   translation PSNR 22.81 dB
+      translator adv step 0001/3000  L1 0.5826  (0.592 s/step)
+      translator adv step 0500/3000  L1 0.1599  (0.265 s/step)
+      translator adv step 1000/3000  L1 0.1389  (0.264 s/step)
+      translator adv step 1500/3000  L1 0.1077  (0.264 s/step)
+      translator adv step 2000/3000  L1 0.1065  (0.264 s/step)
+      translator adv step 2500/3000  L1 0.1420  (0.264 s/step)
+      translator adv step 3000/3000  L1 0.1216  (0.264 s/step)
+    spot6          translate_adv          mIoU   7.91  (799s)
+    spot6          translate_adv_adabn    mIoU   8.15  (814s)
+    spot6          adv  translation PSNR 21.05 dB
+  seed 1 spot6: shuffled_distill 2.47 | chain_shuffled_hop2 2.46 | translate_L1 5.30 | translate_L1_adabn 8.88 | translate_adv 7.91 | translate_adv_adabn 8.15
+      translator L1 step 0001/3000  L1 0.5766  (0.138 s/step)
+      translator L1 step 0500/3000  L1 0.1703  (0.128 s/step)
+      translator L1 step 1000/3000  L1 0.1506  (0.128 s/step)
+      translator L1 step 1500/3000  L1 0.1240  (0.128 s/step)
+      translator L1 step 2000/3000  L1 0.1128  (0.128 s/step)
+      translator L1 step 2500/3000  L1 0.1380  (0.128 s/step)
+      translator L1 step 3000/3000  L1 0.1148  (0.128 s/step)
+    sentinel1_sar  translate_L1           mIoU   4.69  (392s)
+    sentinel1_sar  translate_L1_adabn     mIoU   8.77  (406s)
+    sentinel1_sar  L1   translation PSNR 22.03 dB
+      translator adv step 0001/3000  L1 0.5766  (1.075 s/step)
+      translator adv step 0500/3000  L1 0.1705  (0.266 s/step)
+      translator adv step 1000/3000  L1 0.1581  (0.265 s/step)
+      translator adv step 1500/3000  L1 0.1349  (0.265 s/step)
+      translator adv step 2000/3000  L1 0.1307  (0.264 s/step)
+      translator adv step 2500/3000  L1 0.1549  (0.264 s/step)
+      translator adv step 3000/3000  L1 0.1408  (0.264 s/step)
+    sentinel1_sar  translate_adv          mIoU   6.72  (800s)
+    sentinel1_sar  translate_adv_adabn    mIoU   6.32  (814s)
+    sentinel1_sar  adv  translation PSNR 20.30 dB
+  seed 1 sentinel1_sar: shuffled_distill 2.25 | chain_shuffled_hop2 2.54 | translate_L1 4.69 | translate_L1_adabn 8.77 | translate_adv 6.72 | translate_adv_adabn 6.32
+
+===== seed 2 =====
+      translator L1 step 0001/3000  L1 0.5493  (0.128 s/step)
+      translator L1 step 0500/3000  L1 0.1302  (0.128 s/step)
+      translator L1 step 1000/3000  L1 0.1230  (0.128 s/step)
+      translator L1 step 1500/3000  L1 0.1210  (0.128 s/step)
+      translator L1 step 2000/3000  L1 0.1096  (0.128 s/step)
+      translator L1 step 2500/3000  L1 0.1305  (0.128 s/step)
+      translator L1 step 3000/3000  L1 0.0964  (0.128 s/step)
+    spot6          translate_L1           mIoU   3.48  (391s)
+    spot6          translate_L1_adabn     mIoU   7.53  (406s)
+    spot6          L1   translation PSNR 22.84 dB
+      translator adv step 0001/3000  L1 0.5493  (0.269 s/step)
+      translator adv step 0500/3000  L1 0.1358  (0.264 s/step)
+      translator adv step 1000/3000  L1 0.1303  (0.264 s/step)
+      translator adv step 1500/3000  L1 0.1351  (0.264 s/step)
+      translator adv step 2000/3000  L1 0.1195  (0.264 s/step)
+      translator adv step 2500/3000  L1 0.1363  (0.264 s/step)
+      translator adv step 3000/3000  L1 0.1181  (0.264 s/step)
+    spot6          translate_adv          mIoU   5.33  (799s)
+    spot6          translate_adv_adabn    mIoU   7.11  (813s)
+    spot6          adv  translation PSNR 21.74 dB
+  seed 2 spot6: shuffled_distill 2.25 | chain_shuffled_hop2 3.25 | translate_L1 3.48 | translate_L1_adabn 7.53 | translate_adv 5.33 | translate_adv_adabn 7.11
+      translator L1 step 0001/3000  L1 0.5590  (0.137 s/step)
+      translator L1 step 0500/3000  L1 0.1315  (0.129 s/step)
+      translator L1 step 1000/3000  L1 0.1327  (0.129 s/step)
+      translator L1 step 1500/3000  L1 0.1304  (0.129 s/step)
+      translator L1 step 2000/3000  L1 0.1269  (0.129 s/step)
+      translator L1 step 2500/3000  L1 0.1395  (0.129 s/step)
+      translator L1 step 3000/3000  L1 0.1215  (0.129 s/step)
+    sentinel1_sar  translate_L1           mIoU   5.27  (393s)
+    sentinel1_sar  translate_L1_adabn     mIoU   8.82  (407s)
+    sentinel1_sar  L1   translation PSNR 22.21 dB
+      translator adv step 0001/3000  L1 0.5590  (0.268 s/step)
+      translator adv step 0500/3000  L1 0.1468  (0.264 s/step)
+      translator adv step 1000/3000  L1 0.1393  (0.264 s/step)
+      translator adv step 1500/3000  L1 0.1494  (0.264 s/step)
+      translator adv step 2000/3000  L1 0.1357  (0.264 s/step)
+      translator adv step 2500/3000  L1 0.1552  (0.264 s/step)
+      translator adv step 3000/3000  L1 0.1397  (0.264 s/step)
+    sentinel1_sar  translate_adv          mIoU   6.34  (799s)
+    sentinel1_sar  translate_adv_adabn    mIoU   7.20  (813s)
+    sentinel1_sar  adv  translation PSNR 20.61 dB
+  seed 2 sentinel1_sar: shuffled_distill 2.25 | chain_shuffled_hop2 2.25 | translate_L1 5.27 | translate_L1_adabn 8.82 | translate_adv 6.34 | translate_adv_adabn 7.20
+
+===== seed 3 =====
+      translator L1 step 0001/3000  L1 0.5329  (0.129 s/step)
+      translator L1 step 0500/3000  L1 0.1263  (0.129 s/step)
+      translator L1 step 1000/3000  L1 0.0987  (0.129 s/step)
+      translator L1 step 1500/3000  L1 0.1055  (0.129 s/step)
+      translator L1 step 2000/3000  L1 0.1258  (0.129 s/step)
+      translator L1 step 2500/3000  L1 0.1045  (0.128 s/step)
+      translator L1 step 3000/3000  L1 0.1095  (0.128 s/step)
+    spot6          translate_L1           mIoU   5.35  (392s)
+    spot6          translate_L1_adabn     mIoU   8.66  (409s)
+    spot6          L1   translation PSNR 22.71 dB
+      translator adv step 0001/3000  L1 0.5329  (0.269 s/step)
+      translator adv step 0500/3000  L1 0.1330  (0.264 s/step)
+      translator adv step 1000/3000  L1 0.1095  (0.264 s/step)
+      translator adv step 1500/3000  L1 0.1156  (0.264 s/step)
+      translator adv step 2000/3000  L1 0.1320  (0.264 s/step)
+      translator adv step 2500/3000  L1 0.1139  (0.264 s/step)
+      translator adv step 3000/3000  L1 0.1262  (0.264 s/step)
+    spot6          translate_adv          mIoU   6.91  (799s)
+    spot6          translate_adv_adabn    mIoU   7.57  (813s)
+    spot6          adv  translation PSNR 21.20 dB
+  seed 3 spot6: shuffled_distill 2.26 | chain_shuffled_hop2 2.98 | translate_L1 5.35 | translate_L1_adabn 8.66 | translate_adv 6.91 | translate_adv_adabn 7.57
+      translator L1 step 0001/3000  L1 0.5250  (0.137 s/step)
+      translator L1 step 0500/3000  L1 0.1371  (0.128 s/step)
+      translator L1 step 1000/3000  L1 0.1159  (0.128 s/step)
+      translator L1 step 1500/3000  L1 0.1224  (0.128 s/step)
+      translator L1 step 2000/3000  L1 0.1413  (0.128 s/step)
+      translator L1 step 2500/3000  L1 0.1227  (0.128 s/step)
+      translator L1 step 3000/3000  L1 0.1194  (0.128 s/step)
+    sentinel1_sar  translate_L1           mIoU   3.48  (391s)
+    sentinel1_sar  translate_L1_adabn     mIoU   8.55  (405s)
+    sentinel1_sar  L1   translation PSNR 22.23 dB
+      translator adv step 0001/3000  L1 0.5250  (0.268 s/step)
+      translator adv step 0500/3000  L1 0.1423  (0.264 s/step)
+      translator adv step 1000/3000  L1 0.1174  (0.264 s/step)
+      translator adv step 1500/3000  L1 0.1267  (0.264 s/step)
+      translator adv step 2000/3000  L1 0.1427  (0.264 s/step)
+      translator adv step 2500/3000  L1 0.1234  (0.264 s/step)
+      translator adv step 3000/3000  L1 0.1227  (0.264 s/step)
+    sentinel1_sar  translate_adv          mIoU   3.55  (799s)
+    sentinel1_sar  translate_adv_adabn    mIoU   8.14  (814s)
+    sentinel1_sar  adv  translation PSNR 22.04 dB
+  seed 3 sentinel1_sar: shuffled_distill 2.29 | chain_shuffled_hop2 2.39 | translate_L1 3.48 | translate_L1_adabn 8.55 | translate_adv 3.55 | translate_adv_adabn 8.14
+
+===== seed 4 =====
+      translator L1 step 0001/3000  L1 0.5971  (0.134 s/step)
+      translator L1 step 0500/3000  L1 0.1050  (0.130 s/step)
+      translator L1 step 1000/3000  L1 0.1079  (0.130 s/step)
+      translator L1 step 1500/3000  L1 0.1266  (0.130 s/step)
+      translator L1 step 2000/3000  L1 0.1053  (0.130 s/step)
+      translator L1 step 2500/3000  L1 0.1060  (0.129 s/step)
+      translator L1 step 3000/3000  L1 0.1202  (0.129 s/step)
+    spot6          translate_L1           mIoU   5.12  (396s)
+    spot6          translate_L1_adabn     mIoU   8.04  (410s)
+    spot6          L1   translation PSNR 22.77 dB
+      translator adv step 0001/3000  L1 0.5971  (0.330 s/step)
+      translator adv step 0500/3000  L1 0.1162  (0.272 s/step)
+      translator adv step 1000/3000  L1 0.1239  (0.268 s/step)
+      translator adv step 1500/3000  L1 0.1366  (0.266 s/step)
+      translator adv step 2000/3000  L1 0.1177  (0.264 s/step)
+      translator adv step 2500/3000  L1 0.1273  (0.263 s/step)
+      translator adv step 3000/3000  L1 0.1337  (0.262 s/step)
+    spot6          translate_adv          mIoU   5.84  (793s)
+    spot6          translate_adv_adabn    mIoU   7.14  (807s)
+    spot6          adv  translation PSNR 21.45 dB
+  seed 4 spot6: shuffled_distill 2.25 | chain_shuffled_hop2 2.59 | translate_L1 5.12 | translate_L1_adabn 8.04 | translate_adv 5.84 | translate_adv_adabn 7.14
+      translator L1 step 0001/3000  L1 0.5904  (0.136 s/step)
+      translator L1 step 0500/3000  L1 0.1274  (0.126 s/step)
+      translator L1 step 1000/3000  L1 0.1272  (0.126 s/step)
+      translator L1 step 1500/3000  L1 0.1350  (0.126 s/step)
+      translator L1 step 2000/3000  L1 0.1149  (0.126 s/step)
+      translator L1 step 2500/3000  L1 0.1198  (0.126 s/step)
+      translator L1 step 3000/3000  L1 0.1324  (0.126 s/step)
+    sentinel1_sar  translate_L1           mIoU   3.64  (385s)
+    sentinel1_sar  translate_L1_adabn     mIoU  10.51  (413s)
+    sentinel1_sar  L1   translation PSNR 22.25 dB
+      translator adv step 0001/3000  L1 0.5904  (0.360 s/step)
+      translator adv step 0500/3000  L1 0.1388  (0.260 s/step)
+      translator adv step 1000/3000  L1 0.1326  (0.260 s/step)
+      translator adv step 1500/3000  L1 0.1432  (0.260 s/step)
+      translator adv step 2000/3000  L1 0.1344  (0.260 s/step)
+      translator adv step 2500/3000  L1 0.1478  (0.260 s/step)
+      translator adv step 3000/3000  L1 0.1518  (0.260 s/step)
+    sentinel1_sar  translate_adv          mIoU   4.86  (793s)
+    sentinel1_sar  translate_adv_adabn    mIoU   5.56  (806s)
+    sentinel1_sar  adv  translation PSNR 20.39 dB
+  seed 4 sentinel1_sar: shuffled_distill 2.25 | chain_shuffled_hop2 2.90 | translate_L1 3.64 | translate_L1_adabn 10.51 | translate_adv 4.86 | translate_adv_adabn 5.56
+
+[*] saved results/objective4_controls\metrics.json

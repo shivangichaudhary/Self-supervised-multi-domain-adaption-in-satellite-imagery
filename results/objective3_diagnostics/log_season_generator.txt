@@ -1,0 +1,31 @@
+
+##### 2026-11-19 00:27:23 attempt 1: experiments/season_generator.py --train_on_translated
+--- training the generator on data/france_dataset_season
+
+=======================================================
+ [STAGE 2] Training Unified Multi-Domain Generator     
+=======================================================
+  [Epoch 01/12] D Loss: 0.1329 | G Loss: 6.0701 (Adv: 1.44, Cyc: 3.82, Edge: 0.64)
+  [Epoch 02/12] D Loss: 0.0349 | G Loss: 5.4407 (Adv: 0.95, Cyc: 4.49, Edge: 0.56)
+  [Epoch 03/12] D Loss: 0.0106 | G Loss: 4.9335 (Adv: 0.89, Cyc: 1.87, Edge: 0.49)
+  [Epoch 04/12] D Loss: 0.0055 | G Loss: 4.6830 (Adv: 1.06, Cyc: 2.68, Edge: 0.53)
+  [Epoch 05/12] D Loss: 0.0028 | G Loss: 4.4572 (Adv: 0.98, Cyc: 1.50, Edge: 0.57)
+  [Epoch 06/12] D Loss: 0.0018 | G Loss: 4.3118 (Adv: 1.02, Cyc: 1.37, Edge: 0.53)
+  [Epoch 07/12] D Loss: 0.0009 | G Loss: 4.1482 (Adv: 1.01, Cyc: 1.62, Edge: 0.46)
+  [Epoch 08/12] D Loss: 0.0006 | G Loss: 3.8430 (Adv: 0.99, Cyc: 1.76, Edge: 0.53)
+  [Epoch 09/12] D Loss: 0.0004 | G Loss: 3.6056 (Adv: 1.00, Cyc: 1.29, Edge: 0.41)
+  [Epoch 10/12] D Loss: 0.0002 | G Loss: 3.4623 (Adv: 1.00, Cyc: 1.80, Edge: 0.57)
+  [Epoch 11/12] D Loss: 0.0002 | G Loss: 3.3729 (Adv: 1.00, Cyc: 1.92, Edge: 0.52)
+  [Epoch 12/12] D Loss: 0.0002 | G Loss: 3.3244 (Adv: 1.00, Cyc: 1.06, Edge: 0.46)
+  --> Saved trained Unified Generator to results/objective3_diagnostics\season_generator_seed0\generator.pth
+
+--- done in 2484s
+  PSNR generator   sentinel2->spot6 17.44 | sentinel2->sentinel1_sar 5.66 | spot6->sentinel2 9.60 | spot6->sentinel1_sar 11.69 | sentinel1_sar->sentinel2 5.29 | sentinel1_sar->spot6 16.21
+  PSNR mean/std    sentinel2->spot6 17.89 | sentinel2->sentinel1_sar 20.33 | spot6->sentinel2 18.25 | spot6->sentinel1_sar 19.38 | sentinel1_sar->sentinel2 16.86 | sentinel1_sar->spot6 14.68
+  test-time translation to S2 (generator): spot6 2.95, sentinel1_sar 2.04
+  test-time mean/std matching:             spot6 6.42, sentinel1_sar 2.51
+  train_on_translated S2->spot6: 1.78 mIoU (841s)
+  train_on_translated S2->sentinel1_sar: 2.01 mIoU (840s)
+  train_on_meanstd S2->spot6: 5.97 mIoU (838s)
+  train_on_meanstd S2->sentinel1_sar: 2.31 mIoU (838s)
+[*] saved results/objective3_diagnostics\season_generator_seed0\metrics.json

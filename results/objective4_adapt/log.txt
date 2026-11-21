@@ -1,0 +1,208 @@
+
+##### 2026-11-19 12:42:49 attempt 1: experiments/objective4_adapt.py
+[*] device=cuda seeds=[0, 1, 2, 3, 4] epochs=40 steps=75 out=results/objective4_adapt
+
+===== seed 0 =====
+  [reuse] results/objective4_extra\seed0_source_only.pth
+    spot6          source_only              mIoU   3.65  (5s)
+    spot6          meanstd                  mIoU   6.42  (5s)
+    spot6          adabn                    mIoU   6.32  (11s)
+    spot6          meanstd_adabn            mIoU   6.16  (10s)
+    spot6          adabn_im_lr3e-04         mIoU   6.52  (47s)
+    spot6          adabn_im_lr1e-03         mIoU   5.50  (39s)
+    sentinel1_sar  source_only              mIoU   1.86  (5s)
+    sentinel1_sar  meanstd                  mIoU   2.51  (5s)
+    sentinel1_sar  adabn                    mIoU   3.85  (10s)
+    sentinel1_sar  meanstd_adabn            mIoU   3.74  (10s)
+    sentinel1_sar  adabn_im_lr3e-04         mIoU   3.87  (39s)
+    sentinel1_sar  adabn_im_lr1e-03         mIoU   4.14  (39s)
+      epoch 01/40  loss 3.2383
+      epoch 05/40  loss 2.7742
+      epoch 10/40  loss 2.6848
+      epoch 15/40  loss 2.5928
+      epoch 20/40  loss 2.5074
+      epoch 25/40  loss 2.4689
+      epoch 30/40  loss 2.4183
+      epoch 35/40  loss 2.3766
+      epoch 40/40  loss 2.3736
+  [train] seed0_aug.pth done in 829s
+    spot6          aug_raw                  mIoU   5.13  (5s)
+    spot6          aug_meanstd              mIoU   5.26  (5s)
+    spot6          aug_adabn                mIoU   5.45  (11s)
+    spot6          aug_meanstd_adabn        mIoU   5.04  (11s)
+    spot6          aug_adabn_im_lr3e-04     mIoU   5.68  (40s)
+    sentinel1_sar  aug_raw                  mIoU   3.09  (5s)
+    sentinel1_sar  aug_meanstd              mIoU   2.57  (5s)
+    sentinel1_sar  aug_adabn                mIoU   4.29  (10s)
+    sentinel1_sar  aug_meanstd_adabn        mIoU   3.97  (10s)
+    sentinel1_sar  aug_adabn_im_lr3e-04     mIoU   4.30  (40s)
+  seed 0 spot6: source_only 3.65 | meanstd 6.42 | adabn 6.32 | meanstd_adabn 6.16 | adabn_im_lr3e-04 6.52 | adabn_im_lr1e-03 5.50 | aug_raw 5.13 | aug_meanstd 5.26 | aug_adabn 5.45 | aug_meanstd_adabn 5.04 | aug_adabn_im_lr3e-04 5.68
+  seed 0 sentinel1_sar: source_only 1.86 | meanstd 2.51 | adabn 3.85 | meanstd_adabn 3.74 | adabn_im_lr3e-04 3.87 | adabn_im_lr1e-03 4.14 | aug_raw 3.09 | aug_meanstd 2.57 | aug_adabn 4.29 | aug_meanstd_adabn 3.97 | aug_adabn_im_lr3e-04 4.30
+
+===== seed 1 =====
+  [reuse] results/objective4_extra\seed1_source_only.pth
+    spot6          source_only              mIoU   2.25  (5s)
+    spot6          meanstd                  mIoU   4.78  (5s)
+    spot6          adabn                    mIoU   5.56  (10s)
+    spot6          meanstd_adabn            mIoU   5.88  (11s)
+    spot6          adabn_im_lr3e-04         mIoU   5.64  (40s)
+    spot6          adabn_im_lr1e-03         mIoU   5.39  (40s)
+    sentinel1_sar  source_only              mIoU   0.30  (5s)
+    sentinel1_sar  meanstd                  mIoU   2.25  (5s)
+    sentinel1_sar  adabn                    mIoU   2.65  (10s)
+    sentinel1_sar  meanstd_adabn            mIoU   2.86  (10s)
+    sentinel1_sar  adabn_im_lr3e-04         mIoU   2.68  (40s)
+    sentinel1_sar  adabn_im_lr1e-03         mIoU   2.16  (40s)
+      epoch 01/40  loss 3.4675
+      epoch 05/40  loss 2.7853
+      epoch 10/40  loss 2.6813
+      epoch 15/40  loss 2.5844
+      epoch 20/40  loss 2.5122
+      epoch 25/40  loss 2.4621
+      epoch 30/40  loss 2.4042
+      epoch 35/40  loss 2.3698
+      epoch 40/40  loss 2.3579
+  [train] seed1_aug.pth done in 835s
+    spot6          aug_raw                  mIoU   5.82  (5s)
+    spot6          aug_meanstd              mIoU   5.55  (5s)
+    spot6          aug_adabn                mIoU   5.16  (11s)
+    spot6          aug_meanstd_adabn        mIoU   4.89  (11s)
+    spot6          aug_adabn_im_lr3e-04     mIoU   5.43  (40s)
+    sentinel1_sar  aug_raw                  mIoU   2.44  (5s)
+    sentinel1_sar  aug_meanstd              mIoU   2.46  (5s)
+    sentinel1_sar  aug_adabn                mIoU   3.88  (11s)
+    sentinel1_sar  aug_meanstd_adabn        mIoU   3.84  (11s)
+    sentinel1_sar  aug_adabn_im_lr3e-04     mIoU   3.76  (41s)
+  seed 1 spot6: source_only 2.25 | meanstd 4.78 | adabn 5.56 | meanstd_adabn 5.88 | adabn_im_lr3e-04 5.64 | adabn_im_lr1e-03 5.39 | aug_raw 5.82 | aug_meanstd 5.55 | aug_adabn 5.16 | aug_meanstd_adabn 4.89 | aug_adabn_im_lr3e-04 5.43
+  seed 1 sentinel1_sar: source_only 0.30 | meanstd 2.25 | adabn 2.65 | meanstd_adabn 2.86 | adabn_im_lr3e-04 2.68 | adabn_im_lr1e-03 2.16 | aug_raw 2.44 | aug_meanstd 2.46 | aug_adabn 3.88 | aug_meanstd_adabn 3.84 | aug_adabn_im_lr3e-04 3.76
+
+===== seed 2 =====
+  [reuse] results/objective4_extra\seed2_source_only.pth
+    spot6          source_only              mIoU   2.26  (5s)
+    spot6          meanstd                  mIoU   4.60  (5s)
+    spot6          adabn                    mIoU   6.56  (11s)
+    spot6          meanstd_adabn            mIoU   5.98  (11s)
+    spot6          adabn_im_lr3e-04         mIoU   6.57  (40s)
+    spot6          adabn_im_lr1e-03         mIoU   6.37  (40s)
+    sentinel1_sar  source_only              mIoU   0.01  (5s)
+    sentinel1_sar  meanstd                  mIoU   3.28  (5s)
+    sentinel1_sar  adabn                    mIoU   3.25  (10s)
+    sentinel1_sar  meanstd_adabn            mIoU   3.03  (11s)
+    sentinel1_sar  adabn_im_lr3e-04         mIoU   3.83  (40s)
+    sentinel1_sar  adabn_im_lr1e-03         mIoU   4.07  (40s)
+      epoch 01/40  loss 3.2098
+      epoch 05/40  loss 2.7697
+      epoch 10/40  loss 2.6675
+      epoch 15/40  loss 2.5955
+      epoch 20/40  loss 2.5082
+      epoch 25/40  loss 2.4279
+      epoch 30/40  loss 2.4122
+      epoch 35/40  loss 2.3572
+      epoch 40/40  loss 2.3427
+  [train] seed2_aug.pth done in 841s
+    spot6          aug_raw                  mIoU   5.40  (5s)
+    spot6          aug_meanstd              mIoU   5.73  (5s)
+    spot6          aug_adabn                mIoU   5.54  (11s)
+    spot6          aug_meanstd_adabn        mIoU   5.11  (11s)
+    spot6          aug_adabn_im_lr3e-04     mIoU   5.84  (41s)
+    sentinel1_sar  aug_raw                  mIoU   2.50  (5s)
+    sentinel1_sar  aug_meanstd              mIoU   2.67  (5s)
+    sentinel1_sar  aug_adabn                mIoU   4.07  (11s)
+    sentinel1_sar  aug_meanstd_adabn        mIoU   4.19  (11s)
+    sentinel1_sar  aug_adabn_im_lr3e-04     mIoU   4.06  (40s)
+  seed 2 spot6: source_only 2.26 | meanstd 4.60 | adabn 6.56 | meanstd_adabn 5.98 | adabn_im_lr3e-04 6.57 | adabn_im_lr1e-03 6.37 | aug_raw 5.40 | aug_meanstd 5.73 | aug_adabn 5.54 | aug_meanstd_adabn 5.11 | aug_adabn_im_lr3e-04 5.84
+  seed 2 sentinel1_sar: source_only 0.01 | meanstd 3.28 | adabn 3.25 | meanstd_adabn 3.03 | adabn_im_lr3e-04 3.83 | adabn_im_lr1e-03 4.07 | aug_raw 2.50 | aug_meanstd 2.67 | aug_adabn 4.07 | aug_meanstd_adabn 4.19 | aug_adabn_im_lr3e-04 4.06
+
+===== seed 3 =====
+      epoch 01/40  loss 3.0446
+      epoch 05/40  loss 2.1239
+      epoch 10/40  loss 1.9634
+      epoch 15/40  loss 1.8724
+      epoch 20/40  loss 1.7837
+      epoch 25/40  loss 1.6857
+      epoch 30/40  loss 1.6066
+      epoch 35/40  loss 1.5415
+      epoch 40/40  loss 1.5243
+  [train] seed3_source_only.pth done in 838s
+    spot6          source_only              mIoU   2.27  (5s)
+    spot6          meanstd                  mIoU   5.09  (5s)
+    spot6          adabn                    mIoU   6.14  (11s)
+    spot6          meanstd_adabn            mIoU   5.89  (11s)
+    spot6          adabn_im_lr3e-04         mIoU   6.10  (41s)
+    spot6          adabn_im_lr1e-03         mIoU   5.68  (40s)
+    sentinel1_sar  source_only              mIoU   0.42  (5s)
+    sentinel1_sar  meanstd                  mIoU   3.86  (5s)
+    sentinel1_sar  adabn                    mIoU   3.48  (10s)
+    sentinel1_sar  meanstd_adabn            mIoU   3.09  (11s)
+    sentinel1_sar  adabn_im_lr3e-04         mIoU   3.52  (40s)
+    sentinel1_sar  adabn_im_lr1e-03         mIoU   3.46  (41s)
+      epoch 01/40  loss 3.3412
+      epoch 05/40  loss 2.7609
+      epoch 10/40  loss 2.6695
+      epoch 15/40  loss 2.5426
+      epoch 20/40  loss 2.4808
+      epoch 25/40  loss 2.4336
+      epoch 30/40  loss 2.3937
+      epoch 35/40  loss 2.3600
+      epoch 40/40  loss 2.3471
+  [train] seed3_aug.pth done in 842s
+    spot6          aug_raw                  mIoU   6.21  (5s)
+    spot6          aug_meanstd              mIoU   5.80  (5s)
+    spot6          aug_adabn                mIoU   5.04  (11s)
+    spot6          aug_meanstd_adabn        mIoU   5.08  (11s)
+    spot6          aug_adabn_im_lr3e-04     mIoU   4.99  (40s)
+    sentinel1_sar  aug_raw                  mIoU   3.01  (5s)
+    sentinel1_sar  aug_meanstd              mIoU   2.82  (5s)
+    sentinel1_sar  aug_adabn                mIoU   3.79  (11s)
+    sentinel1_sar  aug_meanstd_adabn        mIoU   3.81  (10s)
+    sentinel1_sar  aug_adabn_im_lr3e-04     mIoU   3.70  (40s)
+  seed 3 spot6: source_only 2.27 | meanstd 5.09 | adabn 6.14 | meanstd_adabn 5.89 | adabn_im_lr3e-04 6.10 | adabn_im_lr1e-03 5.68 | aug_raw 6.21 | aug_meanstd 5.80 | aug_adabn 5.04 | aug_meanstd_adabn 5.08 | aug_adabn_im_lr3e-04 4.99
+  seed 3 sentinel1_sar: source_only 0.42 | meanstd 3.86 | adabn 3.48 | meanstd_adabn 3.09 | adabn_im_lr3e-04 3.52 | adabn_im_lr1e-03 3.46 | aug_raw 3.01 | aug_meanstd 2.82 | aug_adabn 3.79 | aug_meanstd_adabn 3.81 | aug_adabn_im_lr3e-04 3.70
+
+===== seed 4 =====
+      epoch 01/40  loss 3.1047
+      epoch 05/40  loss 2.1214
+      epoch 10/40  loss 1.9645
+      epoch 15/40  loss 1.8425
+      epoch 20/40  loss 1.7754
+      epoch 25/40  loss 1.7004
+      epoch 30/40  loss 1.6232
+      epoch 35/40  loss 1.5567
+      epoch 40/40  loss 1.5234
+  [train] seed4_source_only.pth done in 835s
+    spot6          source_only              mIoU   2.25  (5s)
+    spot6          meanstd                  mIoU   5.57  (5s)
+    spot6          adabn                    mIoU   5.82  (11s)
+    spot6          meanstd_adabn            mIoU   6.32  (11s)
+    spot6          adabn_im_lr3e-04         mIoU   5.63  (40s)
+    spot6          adabn_im_lr1e-03         mIoU   4.98  (40s)
+    sentinel1_sar  source_only              mIoU   0.55  (5s)
+    sentinel1_sar  meanstd                  mIoU   3.88  (5s)
+    sentinel1_sar  adabn                    mIoU   3.01  (10s)
+    sentinel1_sar  meanstd_adabn            mIoU   3.14  (10s)
+    sentinel1_sar  adabn_im_lr3e-04         mIoU   2.78  (40s)
+    sentinel1_sar  adabn_im_lr1e-03         mIoU   2.59  (40s)
+      epoch 01/40  loss 3.3863
+      epoch 05/40  loss 2.7750
+      epoch 10/40  loss 2.6716
+      epoch 15/40  loss 2.5879
+      epoch 20/40  loss 2.4943
+      epoch 25/40  loss 2.4412
+      epoch 30/40  loss 2.3894
+      epoch 35/40  loss 2.3715
+      epoch 40/40  loss 2.3444
+  [train] seed4_aug.pth done in 1006s
+    spot6          aug_raw                  mIoU   5.96  (7s)
+    spot6          aug_meanstd              mIoU   6.22  (8s)
+    spot6          aug_adabn                mIoU   5.45  (15s)
+    spot6          aug_meanstd_adabn        mIoU   5.14  (16s)
+    spot6          aug_adabn_im_lr3e-04     mIoU   5.58  (50s)
+    sentinel1_sar  aug_raw                  mIoU   3.11  (7s)
+    sentinel1_sar  aug_meanstd              mIoU   2.62  (7s)
+    sentinel1_sar  aug_adabn                mIoU   3.93  (14s)
+    sentinel1_sar  aug_meanstd_adabn        mIoU   3.72  (14s)
+    sentinel1_sar  aug_adabn_im_lr3e-04     mIoU   3.91  (50s)
+  seed 4 spot6: source_only 2.25 | meanstd 5.57 | adabn 5.82 | meanstd_adabn 6.32 | adabn_im_lr3e-04 5.63 | adabn_im_lr1e-03 4.98 | aug_raw 5.96 | aug_meanstd 6.22 | aug_adabn 5.45 | aug_meanstd_adabn 5.14 | aug_adabn_im_lr3e-04 5.58
+  seed 4 sentinel1_sar: source_only 0.55 | meanstd 3.88 | adabn 3.01 | meanstd_adabn 3.14 | adabn_im_lr3e-04 2.78 | adabn_im_lr1e-03 2.59 | aug_raw 3.11 | aug_meanstd 2.62 | aug_adabn 3.93 | aug_meanstd_adabn 3.72 | aug_adabn_im_lr3e-04 3.91
+
+[*] saved results/objective4_adapt\metrics.json

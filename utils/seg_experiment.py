@@ -162,6 +162,24 @@ def _augment(x, m):
     return x, m
 
 
+def radiometric_augment(x, p=0.8):
+    """Radiometric randomisation of a (B, C, H, W) batch in [-1, 1] (used by experiments/objective4_adapt.py; settings fixed in
+    results/objective4_adapt/PREREGISTRATION.md). With probability p a sample gets, in [0, 1] units: per-channel gamma
+    exp(U(ln 0.5, ln 2)), gain U(0.6, 1.4) and offset U(-0.2, 0.2), a random channel mixing I + 0.25 N(0, 1), and Gaussian noise
+    with SD U(0, 0.08); the result is clamped. The other samples stay unchanged."""
+    B, C = x.shape[:2]
+    dev = x.device
+    u = ((x + 1) / 2).clamp(1e-4, 1)
+    u = u ** torch.exp(torch.empty(B, C, 1, 1, device=dev).uniform_(float(np.log(0.5)), float(np.log(2.0))))
+    u = u * torch.empty(B, C, 1, 1, device=dev).uniform_(0.6, 1.4) + torch.empty(B, C, 1, 1, device=dev).uniform_(-0.2, 0.2)
+    mix = torch.eye(C, device=dev) + 0.25 * torch.randn(B, C, C, device=dev)
+    u = torch.einsum("bij,bjhw->bihw", mix, u)
+    u = u + torch.empty(B, 1, 1, 1, device=dev).uniform_(0.0, 0.08) * torch.randn_like(u)
+    out = u.clamp(0, 1) * 2 - 1
+    clean = torch.rand(B, device=dev) >= p
+    return torch.where(clean.view(B, 1, 1, 1), x, out)
+
+
 def _class_weights(M, device):
     counts = torch.bincount(M[M != IGNORE_INDEX].flatten(), minlength=NUM_CLASSES).float()
     valid = counts > 0
@@ -203,8 +221,20 @@ def _keep_bn_stats(model, active):
             m.momentum = o
 
 
+def build_segmenter(arch="unet", base_channels=32, pretrained=None):
+    """The segmentation network. arch 'unet' = the original SatelliteUNet (all Objective 4 results up to round 4);
+    arch 'resnet34' = models.resnet_unet.ResNetUNet, optionally initialised from an ImageNet checkpoint (round 5)."""
+    if arch == "unet":
+        return SatelliteUNet(in_channels=4, num_classes=NUM_CLASSES, base_channels=base_channels, num_domains=2)
+    if arch == "resnet34":
+        from models.resnet_unet import ResNetUNet
+        return ResNetUNet(in_channels=4, num_classes=NUM_CLASSES, pretrained=pretrained)
+    raise ValueError(arch)
+
+
 def train_segmenter(X, M, device, seed, epochs=30, lr=1e-3, batch_size=16, uda=None, log=print,
-                    steps_per_epoch=75, uda_scale=1.0, coral=None, protect_bn=False):
+                    steps_per_epoch=75, uda_scale=1.0, coral=None, protect_bn=False, radio_aug=False,
+                    arch="unet", base_channels=32, pretrained=None):
     """Trains the land-cover U-Net on labeled images (X, M) with a fixed budget of
     epochs x steps_per_epoch optimizer steps, so that models trained on larger (e.g.
     translation-augmented) sets get the same number of updates as the baseline.
@@ -220,9 +250,13 @@ def train_segmenter(X, M, device, seed, epochs=30, lr=1e-3, batch_size=16, uda=N
          source and unlabeled target batches.
     protect_bn: target-domain forward passes of the two options above do not update the BatchNorm running
          statistics (default False = the behaviour of the original Objective 4 DANN run).
+    radio_aug: apply `radiometric_augment` to every training batch (default False = the original recipe).
+    arch, base_channels, pretrained: network choice (see `build_segmenter`); the defaults are the original SatelliteUNet.
+         The UDA / CORAL options need the original network (domain head, ASPP hook).
     """
+    assert arch == "unet" or (uda is None and coral is None), "uda / coral are implemented for the original U-Net only"
     set_seed(seed)
-    model = SatelliteUNet(in_channels=4, num_classes=NUM_CLASSES, num_domains=2).to(device)
+    model = build_segmenter(arch, base_channels, pretrained).to(device)
     crit = SegmentationDiceLoss(num_classes=NUM_CLASSES, ignore_index=IGNORE_INDEX,
                                 label_smoothing=0.01, weight=_class_weights(M, device)).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
@@ -251,6 +285,8 @@ def train_segmenter(X, M, device, seed, epochs=30, lr=1e-3, batch_size=16, uda=N
         for i in range(0, min(N - batch_size + 1, steps_per_epoch * batch_size), batch_size):
             idx = perm[i:i + batch_size]
             xb, mb = _augment(Xg[idx], Mg[idx])
+            if radio_aug:
+                xb = radiometric_augment(xb)
             if uda is None:
                 logits, a1, a2 = model(xb, return_aux=True)
                 loss = crit(logits, mb) + 0.3 * crit(a1, mb) + 0.3 * crit(a2, mb)
@@ -291,8 +327,8 @@ def train_segmenter(X, M, device, seed, epochs=30, lr=1e-3, batch_size=16, uda=N
     return model
 
 
-def load_segmenter(path, device):
-    model = SatelliteUNet(in_channels=4, num_classes=NUM_CLASSES, num_domains=2).to(device)
+def load_segmenter(path, device, arch="unet", base_channels=32):
+    model = build_segmenter(arch, base_channels).to(device)
     model.load_state_dict(torch.load(path, map_location=device, weights_only=True))
     model.eval()
     return model

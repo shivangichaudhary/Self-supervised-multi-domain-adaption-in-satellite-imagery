@@ -1,0 +1,360 @@
+
+##### 2026-11-21 00:46:43 attempt 1: experiments/objective4_paired.py
+[*] device=cuda seeds=[0, 1, 2, 3, 4] region A 600 (labeled S2) / region B 600 (unlabeled pairs) teacher 40 ep, student 30/60 ep out=results/objective4_paired
+
+===== seed 0 =====
+      epoch 01/40  loss 3.1213
+      epoch 05/40  loss 2.2189
+      epoch 10/40  loss 2.0422
+      epoch 15/40  loss 1.9291
+      epoch 20/40  loss 1.8661
+      epoch 25/40  loss 1.7972
+      epoch 30/40  loss 1.7065
+      epoch 35/40  loss 1.6194
+      epoch 40/40  loss 1.6074
+  [train] teacher done in 425s
+  teacher Sentinel-2 in-domain mIoU 14.07
+    spot6          source_only            mIoU   2.26  (5s)
+    spot6          meanstd                mIoU   4.47  (5s)
+    spot6          gen_test_time          mIoU   2.27  (5s)
+    spot6          adabn                  mIoU   5.51  (11s)
+      student epoch 01/30  loss 2.5162
+      student epoch 10/30  loss 2.4415
+      student epoch 20/30  loss 2.3896
+      student epoch 30/30  loss 2.3107
+    spot6          unpaired_selftrain     mIoU   5.25  (299s)
+      student epoch 01/30  loss 3.7373
+      student epoch 10/30  loss 2.7524
+      student epoch 20/30  loss 2.6378
+      student epoch 30/30  loss 2.5776
+    spot6          paired_distill         mIoU  10.10  (314s)
+      student epoch 01/60  loss 3.9745
+      student epoch 10/60  loss 2.7769
+      student epoch 20/60  loss 2.6809
+      student epoch 30/60  loss 2.6019
+      student epoch 40/60  loss 2.5481
+      student epoch 50/60  loss 2.5228
+      student epoch 60/60  loss 2.5014
+    spot6          paired_distill_ep60    mIoU  10.14  (579s)
+      epoch 01/40  loss 3.1714
+      epoch 05/40  loss 2.3529
+      epoch 10/40  loss 2.1760
+      epoch 15/40  loss 2.0838
+      epoch 20/40  loss 2.0455
+      epoch 25/40  loss 1.9214
+      epoch 30/40  loss 1.8434
+      epoch 35/40  loss 1.7930
+      epoch 40/40  loss 1.7538
+    spot6          target_supervised_B    mIoU  14.61  (449s)
+  seed 0 spot6: source_only 2.26 | meanstd 4.47 | gen_test_time 2.27 | adabn 5.51 | unpaired_selftrain 5.25 | paired_distill 10.10 | paired_distill_ep60 10.14 | target_supervised_B 14.61
+    sentinel1_sar  source_only            mIoU   2.25  (6s)
+    sentinel1_sar  meanstd                mIoU   2.32  (5s)
+    sentinel1_sar  gen_test_time          mIoU   2.25  (5s)
+    sentinel1_sar  adabn                  mIoU   4.72  (12s)
+      student epoch 01/30  loss 2.7482
+      student epoch 10/30  loss 2.6675
+      student epoch 20/30  loss 2.5945
+      student epoch 30/30  loss 2.5467
+    sentinel1_sar  unpaired_selftrain     mIoU   4.73  (304s)
+      student epoch 01/30  loss 3.6932
+      student epoch 10/30  loss 2.7529
+      student epoch 20/30  loss 2.6715
+      student epoch 30/30  loss 2.6072
+    sentinel1_sar  paired_distill         mIoU  13.74  (301s)
+      student epoch 01/60  loss 3.9584
+      student epoch 10/60  loss 2.7695
+      student epoch 20/60  loss 2.7150
+      student epoch 30/60  loss 2.6318
+      student epoch 40/60  loss 2.5908
+      student epoch 50/60  loss 2.5639
+      student epoch 60/60  loss 2.5513
+    sentinel1_sar  paired_distill_ep60    mIoU  13.71  (584s)
+      epoch 01/40  loss 3.1095
+      epoch 05/40  loss 2.1348
+      epoch 10/40  loss 1.9606
+      epoch 15/40  loss 1.8836
+      epoch 20/40  loss 1.8321
+      epoch 25/40  loss 1.7369
+      epoch 30/40  loss 1.6723
+      epoch 35/40  loss 1.5973
+      epoch 40/40  loss 1.5683
+    sentinel1_sar  target_supervised_B    mIoU  18.72  (446s)
+  seed 0 sentinel1_sar: source_only 2.25 | meanstd 2.32 | gen_test_time 2.25 | adabn 4.72 | unpaired_selftrain 4.73 | paired_distill 13.74 | paired_distill_ep60 13.71 | target_supervised_B 18.72
+
+===== seed 1 =====
+      epoch 01/40  loss 3.3972
+      epoch 05/40  loss 2.3170
+      epoch 10/40  loss 2.0601
+      epoch 15/40  loss 1.9385
+      epoch 20/40  loss 1.8555
+      epoch 25/40  loss 1.7807
+      epoch 30/40  loss 1.6939
+      epoch 35/40  loss 1.6473
+      epoch 40/40  loss 1.6063
+  [train] teacher done in 426s
+  teacher Sentinel-2 in-domain mIoU 14.63
+    spot6          source_only            mIoU   2.25  (6s)
+    spot6          meanstd                mIoU   4.94  (6s)
+    spot6          gen_test_time          mIoU   2.40  (6s)
+    spot6          adabn                  mIoU   5.57  (12s)
+      student epoch 01/30  loss 2.4596
+      student epoch 10/30  loss 2.3777
+      student epoch 20/30  loss 2.2854
+      student epoch 30/30  loss 2.2606
+    spot6          unpaired_selftrain     mIoU   5.13  (295s)
+      student epoch 01/30  loss 3.7650
+      student epoch 10/30  loss 2.7194
+      student epoch 20/30  loss 2.5936
+      student epoch 30/30  loss 2.5669
+    spot6          paired_distill         mIoU  10.38  (289s)
+      student epoch 01/60  loss 4.0094
+      student epoch 10/60  loss 2.7473
+      student epoch 20/60  loss 2.6287
+      student epoch 30/60  loss 2.5963
+      student epoch 40/60  loss 2.5202
+      student epoch 50/60  loss 2.4876
+      student epoch 60/60  loss 2.4688
+    spot6          paired_distill_ep60    mIoU  11.06  (548s)
+      epoch 01/40  loss 3.4345
+      epoch 05/40  loss 2.4534
+      epoch 10/40  loss 2.2191
+      epoch 15/40  loss 2.1151
+      epoch 20/40  loss 2.0138
+      epoch 25/40  loss 1.9455
+      epoch 30/40  loss 1.8689
+      epoch 35/40  loss 1.8047
+      epoch 40/40  loss 1.7609
+    spot6          target_supervised_B    mIoU  15.10  (426s)
+  seed 1 spot6: source_only 2.25 | meanstd 4.94 | gen_test_time 2.40 | adabn 5.57 | unpaired_selftrain 5.13 | paired_distill 10.38 | paired_distill_ep60 11.06 | target_supervised_B 15.10
+    sentinel1_sar  source_only            mIoU   2.39  (5s)
+    sentinel1_sar  meanstd                mIoU   3.11  (5s)
+    sentinel1_sar  gen_test_time          mIoU   2.24  (5s)
+    sentinel1_sar  adabn                  mIoU   3.46  (11s)
+      student epoch 01/30  loss 2.6945
+      student epoch 10/30  loss 2.5958
+      student epoch 20/30  loss 2.4742
+      student epoch 30/30  loss 2.4438
+    sentinel1_sar  unpaired_selftrain     mIoU   3.29  (288s)
+      student epoch 01/30  loss 3.7594
+      student epoch 10/30  loss 2.7645
+      student epoch 20/30  loss 2.6440
+      student epoch 30/30  loss 2.6040
+    sentinel1_sar  paired_distill         mIoU  15.03  (278s)
+      student epoch 01/60  loss 4.0738
+      student epoch 10/60  loss 2.7897
+      student epoch 20/60  loss 2.6920
+      student epoch 30/60  loss 2.6275
+      student epoch 40/60  loss 2.5728
+      student epoch 50/60  loss 2.5413
+      student epoch 60/60  loss 2.5212
+    sentinel1_sar  paired_distill_ep60    mIoU  15.02  (548s)
+      epoch 01/40  loss 3.3882
+      epoch 05/40  loss 2.2234
+      epoch 10/40  loss 1.9741
+      epoch 15/40  loss 1.8756
+      epoch 20/40  loss 1.7893
+      epoch 25/40  loss 1.7524
+      epoch 30/40  loss 1.6699
+      epoch 35/40  loss 1.6045
+      epoch 40/40  loss 1.5566
+    sentinel1_sar  target_supervised_B    mIoU  18.29  (427s)
+  seed 1 sentinel1_sar: source_only 2.39 | meanstd 3.11 | gen_test_time 2.24 | adabn 3.46 | unpaired_selftrain 3.29 | paired_distill 15.03 | paired_distill_ep60 15.02 | target_supervised_B 18.29
+
+===== seed 2 =====
+      epoch 01/40  loss 3.0618
+      epoch 05/40  loss 2.2208
+      epoch 10/40  loss 2.0457
+      epoch 15/40  loss 1.9391
+      epoch 20/40  loss 1.8568
+      epoch 25/40  loss 1.7923
+      epoch 30/40  loss 1.7025
+      epoch 35/40  loss 1.6344
+      epoch 40/40  loss 1.6006
+  [train] teacher done in 433s
+  teacher Sentinel-2 in-domain mIoU 14.88
+    spot6          source_only            mIoU   2.25  (5s)
+    spot6          meanstd                mIoU   5.11  (5s)
+    spot6          gen_test_time          mIoU   1.68  (5s)
+    spot6          adabn                  mIoU   5.85  (11s)
+      student epoch 01/30  loss 2.6588
+      student epoch 10/30  loss 2.5105
+      student epoch 20/30  loss 2.4266
+      student epoch 30/30  loss 2.3786
+    spot6          unpaired_selftrain     mIoU   5.41  (291s)
+      student epoch 01/30  loss 3.6515
+      student epoch 10/30  loss 2.7450
+      student epoch 20/30  loss 2.6156
+      student epoch 30/30  loss 2.5576
+    spot6          paired_distill         mIoU  11.32  (293s)
+      student epoch 01/60  loss 3.8637
+      student epoch 10/60  loss 2.7725
+      student epoch 20/60  loss 2.6642
+      student epoch 30/60  loss 2.5854
+      student epoch 40/60  loss 2.5189
+      student epoch 50/60  loss 2.4821
+      student epoch 60/60  loss 2.4600
+    spot6          paired_distill_ep60    mIoU  11.37  (548s)
+      epoch 01/40  loss 3.1320
+      epoch 05/40  loss 2.3764
+      epoch 10/40  loss 2.2013
+      epoch 15/40  loss 2.0910
+      epoch 20/40  loss 2.0198
+      epoch 25/40  loss 1.9312
+      epoch 30/40  loss 1.8493
+      epoch 35/40  loss 1.7969
+      epoch 40/40  loss 1.7500
+    spot6          target_supervised_B    mIoU  14.72  (425s)
+  seed 2 spot6: source_only 2.25 | meanstd 5.11 | gen_test_time 1.68 | adabn 5.85 | unpaired_selftrain 5.41 | paired_distill 11.32 | paired_distill_ep60 11.37 | target_supervised_B 14.72
+    sentinel1_sar  source_only            mIoU   0.21  (5s)
+    sentinel1_sar  meanstd                mIoU   2.57  (5s)
+    sentinel1_sar  gen_test_time          mIoU   0.71  (5s)
+    sentinel1_sar  adabn                  mIoU   2.78  (11s)
+      student epoch 01/30  loss 2.7032
+      student epoch 10/30  loss 2.6355
+      student epoch 20/30  loss 2.5651
+      student epoch 30/30  loss 2.5452
+    sentinel1_sar  unpaired_selftrain     mIoU   2.69  (284s)
+      student epoch 01/30  loss 3.7502
+      student epoch 10/30  loss 2.7671
+      student epoch 20/30  loss 2.6477
+      student epoch 30/30  loss 2.6011
+    sentinel1_sar  paired_distill         mIoU  13.93  (276s)
+      student epoch 01/60  loss 4.0717
+      student epoch 10/60  loss 2.7857
+      student epoch 20/60  loss 2.6872
+      student epoch 30/60  loss 2.6329
+      student epoch 40/60  loss 2.5704
+      student epoch 50/60  loss 2.5426
+      student epoch 60/60  loss 2.5119
+    sentinel1_sar  paired_distill_ep60    mIoU  14.13  (544s)
+      epoch 01/40  loss 3.0641
+      epoch 05/40  loss 2.1327
+      epoch 10/40  loss 1.9918
+      epoch 15/40  loss 1.8722
+      epoch 20/40  loss 1.8186
+      epoch 25/40  loss 1.7737
+      epoch 30/40  loss 1.6940
+      epoch 35/40  loss 1.6175
+      epoch 40/40  loss 1.5741
+    sentinel1_sar  target_supervised_B    mIoU  18.56  (422s)
+  seed 2 sentinel1_sar: source_only 0.21 | meanstd 2.57 | gen_test_time 0.71 | adabn 2.78 | unpaired_selftrain 2.69 | paired_distill 13.93 | paired_distill_ep60 14.13 | target_supervised_B 18.56
+
+===== seed 3 =====
+      epoch 01/40  loss 3.2299
+      epoch 05/40  loss 2.2726
+      epoch 10/40  loss 2.0499
+      epoch 15/40  loss 1.9101
+      epoch 20/40  loss 1.8646
+      epoch 25/40  loss 1.7765
+      epoch 30/40  loss 1.7082
+      epoch 35/40  loss 1.6175
+      epoch 40/40  loss 1.5820
+  [train] teacher done in 419s
+  teacher Sentinel-2 in-domain mIoU 14.04
+    spot6          source_only            mIoU   2.25  (5s)
+    spot6          meanstd                mIoU   5.62  (5s)
+    spot6          gen_test_time          mIoU   0.18  (5s)
+    spot6          adabn                  mIoU   6.78  (11s)
+      student epoch 01/30  loss 2.5164
+      student epoch 10/30  loss 2.4547
+      student epoch 20/30  loss 2.3102
+      student epoch 30/30  loss 2.3259
+    spot6          unpaired_selftrain     mIoU   6.28  (291s)
+      student epoch 01/30  loss 3.6579
+      student epoch 10/30  loss 2.7460
+      student epoch 20/30  loss 2.5976
+      student epoch 30/30  loss 2.5588
+    spot6          paired_distill         mIoU  10.64  (291s)
+      student epoch 01/60  loss 3.8697
+      student epoch 10/60  loss 2.7695
+      student epoch 20/60  loss 2.6617
+      student epoch 30/60  loss 2.5902
+      student epoch 40/60  loss 2.5192
+      student epoch 50/60  loss 2.4722
+      student epoch 60/60  loss 2.4607
+    spot6          paired_distill_ep60    mIoU  10.93  (548s)
+  seed 3 spot6: source_only 2.25 | meanstd 5.62 | gen_test_time 0.18 | adabn 6.78 | unpaired_selftrain 6.28 | paired_distill 10.64 | paired_distill_ep60 10.93
+    sentinel1_sar  source_only            mIoU   0.29  (5s)
+    sentinel1_sar  meanstd                mIoU   1.57  (5s)
+    sentinel1_sar  gen_test_time          mIoU   0.38  (5s)
+    sentinel1_sar  adabn                  mIoU   3.63  (11s)
+      student epoch 01/30  loss 2.7365
+      student epoch 10/30  loss 2.6859
+      student epoch 20/30  loss 2.5840
+      student epoch 30/30  loss 2.5497
+    sentinel1_sar  unpaired_selftrain     mIoU   3.64  (291s)
+      student epoch 01/30  loss 3.6256
+      student epoch 10/30  loss 2.7636
+      student epoch 20/30  loss 2.6389
+      student epoch 30/30  loss 2.5957
+    sentinel1_sar  paired_distill         mIoU  13.19  (281s)
+      student epoch 01/60  loss 3.8851
+      student epoch 10/60  loss 2.7870
+      student epoch 20/60  loss 2.6765
+      student epoch 30/60  loss 2.6166
+      student epoch 40/60  loss 2.5623
+      student epoch 50/60  loss 2.5173
+      student epoch 60/60  loss 2.5092
+    sentinel1_sar  paired_distill_ep60    mIoU  13.52  (548s)
+  seed 3 sentinel1_sar: source_only 0.29 | meanstd 1.57 | gen_test_time 0.38 | adabn 3.63 | unpaired_selftrain 3.64 | paired_distill 13.19 | paired_distill_ep60 13.52
+
+===== seed 4 =====
+      epoch 01/40  loss 3.2898
+      epoch 05/40  loss 2.2891
+      epoch 10/40  loss 2.0106
+      epoch 15/40  loss 1.9692
+      epoch 20/40  loss 1.8465
+      epoch 25/40  loss 1.7532
+      epoch 30/40  loss 1.6741
+      epoch 35/40  loss 1.5979
+      epoch 40/40  loss 1.6164
+  [train] teacher done in 420s
+  teacher Sentinel-2 in-domain mIoU 13.58
+    spot6          source_only            mIoU   2.14  (6s)
+    spot6          meanstd                mIoU   4.97  (5s)
+    spot6          gen_test_time          mIoU   2.31  (5s)
+    spot6          adabn                  mIoU   5.92  (12s)
+      student epoch 01/30  loss 2.4187
+      student epoch 10/30  loss 2.3430
+      student epoch 20/30  loss 2.2407
+      student epoch 30/30  loss 2.2165
+    spot6          unpaired_selftrain     mIoU   5.57  (294s)
+      student epoch 01/30  loss 3.5984
+      student epoch 10/30  loss 2.7137
+      student epoch 20/30  loss 2.5938
+      student epoch 30/30  loss 2.5415
+    spot6          paired_distill         mIoU   9.80  (292s)
+      student epoch 01/60  loss 3.8249
+      student epoch 10/60  loss 2.7348
+      student epoch 20/60  loss 2.6349
+      student epoch 30/60  loss 2.5597
+      student epoch 40/60  loss 2.5150
+      student epoch 50/60  loss 2.4645
+      student epoch 60/60  loss 2.4525
+    spot6          paired_distill_ep60    mIoU   9.81  (549s)
+  seed 4 spot6: source_only 2.14 | meanstd 4.97 | gen_test_time 2.31 | adabn 5.92 | unpaired_selftrain 5.57 | paired_distill 9.80 | paired_distill_ep60 9.81
+    sentinel1_sar  source_only            mIoU   2.25  (5s)
+    sentinel1_sar  meanstd                mIoU   2.33  (5s)
+    sentinel1_sar  gen_test_time          mIoU   2.21  (5s)
+    sentinel1_sar  adabn                  mIoU   3.37  (11s)
+      student epoch 01/30  loss 2.5270
+      student epoch 10/30  loss 2.4115
+      student epoch 20/30  loss 2.3706
+      student epoch 30/30  loss 2.3273
+    sentinel1_sar  unpaired_selftrain     mIoU   3.10  (291s)
+      student epoch 01/30  loss 3.7625
+      student epoch 10/30  loss 2.7389
+      student epoch 20/30  loss 2.6419
+      student epoch 30/30  loss 2.5823
+    sentinel1_sar  paired_distill         mIoU  14.39  (279s)
+      student epoch 01/60  loss 4.0910
+      student epoch 10/60  loss 2.7685
+      student epoch 20/60  loss 2.6917
+      student epoch 30/60  loss 2.6053
+      student epoch 40/60  loss 2.5681
+      student epoch 50/60  loss 2.5168
+      student epoch 60/60  loss 2.5037
+    sentinel1_sar  paired_distill_ep60    mIoU  14.28  (549s)
+  seed 4 sentinel1_sar: source_only 2.25 | meanstd 2.33 | gen_test_time 2.21 | adabn 3.37 | unpaired_selftrain 3.10 | paired_distill 14.39 | paired_distill_ep60 14.28
+
+[*] saved results/objective4_paired\metrics.json

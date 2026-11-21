@@ -1,0 +1,100 @@
+{
+ "seed": 100,
+ "n_train": 1020,
+ "n_val": 180,
+ "candidates": {
+  "unet32_40ep": {
+   "mIoU": 21.194887161254883,
+   "acc": 66.46614310285361,
+   "f1": 31.719613075256348,
+   "seconds": 731,
+   "params_M": 5.3,
+   "last_log": "epoch 40/40  loss 1.4677",
+   "peak_GiB": 1.66,
+   "config": {
+    "arch": "unet",
+    "base_channels": 32,
+    "epochs": 40,
+    "lr": 0.001
+   }
+  },
+  "resnet34_scratch_40ep": {
+   "mIoU": 16.972385346889496,
+   "acc": 65.38066209485177,
+   "f1": 25.50387680530548,
+   "seconds": 556,
+   "params_M": 24.4,
+   "last_log": "epoch 40/40  loss 1.7308",
+   "peak_GiB": 1.41,
+   "config": {
+    "arch": "resnet34",
+    "epochs": 40,
+    "lr": 0.0005
+   }
+  },
+  "resnet34_imagenet_40ep": {
+   "mIoU": 18.408390879631042,
+   "acc": 65.6935690976516,
+   "f1": 27.63097584247589,
+   "seconds": 566,
+   "params_M": 24.4,
+   "last_log": "epoch 40/40  loss 1.5264",
+   "peak_GiB": 1.41,
+   "config": {
+    "arch": "resnet34",
+    "pretrained": "data/pretrained/resnet34-b627a593.pth",
+    "epochs": 40,
+    "lr": 0.0005
+   }
+  },
+  "resnet34_imagenet_100ep": {
+   "mIoU": 19.453272223472595,
+   "acc": 67.26946099541365,
+   "f1": 29.193970561027527,
+   "seconds": 1393,
+   "params_M": 24.4,
+   "last_log": "epoch 100/100  loss 1.0551",
+   "peak_GiB": 1.41,
+   "config": {
+    "arch": "resnet34",
+    "pretrained": "data/pretrained/resnet34-b627a593.pth",
+    "epochs": 100,
+    "lr": 0.0005
+   }
+  },
+  "unet32_100ep": {
+   "mIoU": 19.46515291929245,
+   "acc": 66.9989606730617,
+   "f1": 28.8375586271286,
+   "seconds": 1748,
+   "params_M": 5.3,
+   "last_log": "epoch 100/100  loss 0.8295",
+   "peak_GiB": 1.66,
+   "config": {
+    "arch": "unet",
+    "base_channels": 32,
+    "epochs": 100,
+    "lr": 0.001
+   }
+  },
+  "unet64_40ep": {
+   "mIoU": 21.017062664031982,
+   "acc": 67.35878651888187,
+   "f1": 31.20095431804657,
+   "seconds": 1621,
+   "params_M": 19.2,
+   "last_log": "epoch 40/40  loss 1.4416",
+   "peak_GiB": 2.95,
+   "config": {
+    "arch": "unet",
+    "base_channels": 64,
+    "epochs": 40,
+    "lr": 0.001
+   }
+  }
+ },
+ "reference": "unet32_40ep",
+ "margin": 1.0,
+ "best_non_reference": "unet64_40ep",
+ "chosen": null
+}
