@@ -92,18 +92,63 @@ def run_job(log_rel, argv, wait_for):
     return False
 
 
+def keep_awake(on):
+    """Windows: ask the OS not to idle-sleep while the queue runs (released when the queue ends or its process dies).
+    It cannot stop a closed lid, the power button or a low battery. Added 2026-11-26 after an unexpected power-off during
+    a sleep transition (Kernel-Power 41, SleepInProgress=1) killed the tile-disjoint run."""
+    try:
+        import ctypes
+        ES_CONTINUOUS, ES_SYSTEM_REQUIRED = 0x80000000, 0x00000001
+        ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | (ES_SYSTEM_REQUIRED if on else 0))
+    except Exception:
+        pass
+
+
+LOCK_FILE = os.path.join(ROOT, "results", "queue.lock")
+
+
+def running_queue_pid():
+    """PID of another live queue (from results/queue.lock), or None. A stale lock (dead PID, or a PID now used by something that is not Python)
+    is ignored. Two queues would put two CUDA jobs on the 4 GB card, which crashed the earlier queue (2026-11-12)."""
+    try:
+        pid = int(open(LOCK_FILE).read().strip())
+    except (OSError, ValueError):
+        return None
+    if pid == os.getpid():
+        return None
+    try:
+        out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV", "/NH"], capture_output=True, text=True, timeout=30).stdout.lower()
+    except Exception:
+        return None
+    return pid if (f'"{pid}"' in out and "python" in out) else None
+
+
 def main():
     signal.signal(signal.SIGINT, signal.SIG_IGN)
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     if sys.stdout is None or sys.stderr is None:   # pythonw.exe has no console, so give print() a file
         sys.stdout = sys.stderr = open(os.path.join(ROOT, "results", "queue_stdout.txt"), "a", encoding="utf-8", buffering=1)
-    while True:
-        done = load_done()
-        todo = [j for j in load_jobs() if " ".join(j[1]) not in done]
-        if not todo:
-            break
-        run_job(*todo[0])
-        mark_done(" ".join(todo[0][1]))     # a job that gave up is also marked, so the queue cannot loop on it
+    other = running_queue_pid()
+    if other:                                       # e.g. the logon task fired while the queue is already running
+        status(f"queue already running (pid {other}); this copy exits")
+        return
+    with open(LOCK_FILE, "w") as f:
+        f.write(str(os.getpid()))
+    keep_awake(True)
+    try:
+        while True:
+            done = load_done()
+            todo = [j for j in load_jobs() if " ".join(j[1]) not in done]
+            if not todo:
+                break
+            run_job(*todo[0])
+            mark_done(" ".join(todo[0][1]))     # a job that gave up is also marked, so the queue cannot loop on it
+    finally:
+        keep_awake(False)
+        try:
+            os.remove(LOCK_FILE)
+        except OSError:
+            pass
     status("QUEUE DONE")
 
 
