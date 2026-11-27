@@ -142,8 +142,11 @@ def adabn(model, X_target, device, chunk=32):
             mod.reset_running_stats()
             mod.momentum = None     # cumulative average over all target batches
             mod.train()
-    for i in range(0, len(X_target), chunk):
-        m(X_target[i:i + chunk].to(device))
+    cuts = list(range(0, len(X_target), chunk)) + [len(X_target)]
+    if len(cuts) > 2 and cuts[-1] - cuts[-2] == 1:
+        del cuts[-2]                # BatchNorm cannot train on one image: fold a single trailing image into the previous batch
+    for a, b in zip(cuts[:-1], cuts[1:]):
+        m(X_target[a:b].to(device))
     m.eval()
     return m
 
