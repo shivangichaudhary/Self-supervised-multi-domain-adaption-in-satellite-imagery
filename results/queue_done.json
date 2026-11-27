@@ -13,6 +13,7 @@
 "experiments/objective4_paired.py",
 "experiments/objective4_strong.py",
 "experiments/objective4_strong_dev.py",
+"experiments/objective4_tiles.py",
 "experiments/residual_generator.py --train_on_translated",
 "experiments/season_generator.py --train_on_translated",
 "experiments/sn6_segmentation.py --seeds 0 1 2"

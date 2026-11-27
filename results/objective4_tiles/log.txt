@@ -1,0 +1,1434 @@
+
+##### 2026-11-26 01:49:40 attempt 1: experiments/objective4_tiles.py
+[*] patches per tile: {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556} (expected {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556})
+[*] device=cuda seeds=[0, 1, 2, 3, 4] train 1154, A 577 / B 577 / B1 289 / B2 288; test T31TFM 723, T32ULU 556; epochs teacher 40 student 30/60, translator steps 3000; out=results/objective4_tiles
+
+===== seed 0 =====
+      epoch 01/40  loss 2.9649
+      epoch 05/40  loss 2.0933
+      epoch 10/40  loss 1.9010
+      epoch 15/40  loss 1.8074
+      epoch 20/40  loss 1.7266
+      epoch 25/40  loss 1.6623
+      epoch 30/40  loss 1.6131
+      epoch 35/40  loss 1.5587
+      epoch 40/40  loss 1.5090
+  [train] teacher done in 517s
+  teacher Sentinel-2 mIoU per test tile: T31TFM 13.44, T32ULU 11.40, pooled 12.87
+    spot6          source_only            T31TFM   2.35 | T32ULU   2.56 | pooled   2.40  (215s)
+    spot6          meanstd                T31TFM   4.82 | T32ULU   4.38 | pooled   4.71  (441s)
+    spot6          adabn                  T31TFM   6.03 | T32ULU   4.72 | pooled   5.51  (423s)
+      student epoch 01/30  loss 2.5556
+      student epoch 10/30  loss 2.4327
+      student epoch 20/30  loss 2.3501
+      student epoch 30/30  loss 2.3463
+Traceback (most recent call last):
+  File "D:\Final Year Project\experiments\objective4_tiles.py", line 268, in <module>
+    main()
+    ~~~~^^
+  File "D:\Final Year Project\experiments\objective4_tiles.py", line 188, in main
+    st = train_student(ad[t], XtB, P, dev, seed, s_ep, log=log)
+  File "D:\Final Year Project\experiments\objective4_paired.py", line 89, in train_student
+    out = adabn(m, X, device)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "D:\Final Year Project\utils\seg_experiment.py", line 146, in adabn
+    m(X_target[i:i + chunk].to(device))
+    ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\models\downstream_task.py", line 212, in forward
+    x4 = self.aspp(x4)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\models\downstream_task.py", line 133, in forward
+    res = [conv(x) for conv in self.convs]
+           ~~~~^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\models\downstream_task.py", line 104, in forward
+    feat = self.conv(self.gap(x))
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\container.py", line 253, in forward
+    input = module(input)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\batchnorm.py", line 194, in forward
+    return F.batch_norm(
+           ~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<11 lines>...
+        self.eps,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\functional.py", line 2841, in batch_norm
+    _verify_batch_size(input.size())
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\functional.py", line 2806, in _verify_batch_size
+    raise ValueError(
+        f"Expected more than 1 value per channel when training, got input size {size}"
+    )
+ValueError: Expected more than 1 value per channel when training, got input size torch.Size([1, 256, 1, 1])
+
+##### 2026-11-26 02:25:43 attempt 2: experiments/objective4_tiles.py
+[*] patches per tile: {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556} (expected {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556})
+[*] device=cuda seeds=[0, 1, 2, 3, 4] train 1154, A 577 / B 577 / B1 289 / B2 288; test T31TFM 723, T32ULU 556; epochs teacher 40 student 30/60, translator steps 3000; out=results/objective4_tiles
+
+===== seed 0 =====
+  [reuse] results/objective4_tiles\seed0_teacher.pth
+  teacher Sentinel-2 mIoU per test tile: T31TFM 13.44, T32ULU 11.40, pooled 12.87
+      student epoch 01/30  loss 2.5556
+      student epoch 10/30  loss 2.4325
+      student epoch 20/30  loss 2.3503
+      student epoch 30/30  loss 2.3464
+Traceback (most recent call last):
+  File "D:\Final Year Project\experiments\objective4_tiles.py", line 268, in <module>
+    main()
+    ~~~~^^
+  File "D:\Final Year Project\experiments\objective4_tiles.py", line 188, in main
+    st = train_student(ad[t], XtB, P, dev, seed, s_ep, log=log)
+  File "D:\Final Year Project\experiments\objective4_paired.py", line 89, in train_student
+    out = adabn(m, X, device)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "D:\Final Year Project\utils\seg_experiment.py", line 146, in adabn
+    m(X_target[i:i + chunk].to(device))
+    ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\models\downstream_task.py", line 212, in forward
+    x4 = self.aspp(x4)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\models\downstream_task.py", line 133, in forward
+    res = [conv(x) for conv in self.convs]
+           ~~~~^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\models\downstream_task.py", line 104, in forward
+    feat = self.conv(self.gap(x))
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\container.py", line 253, in forward
+    input = module(input)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\batchnorm.py", line 194, in forward
+    return F.batch_norm(
+           ~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<11 lines>...
+        self.eps,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\functional.py", line 2841, in batch_norm
+    _verify_batch_size(input.size())
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\functional.py", line 2806, in _verify_batch_size
+    raise ValueError(
+        f"Expected more than 1 value per channel when training, got input size {size}"
+    )
+ValueError: Expected more than 1 value per channel when training, got input size torch.Size([1, 256, 1, 1])
+
+##### 2026-11-26 02:40:13 attempt 3: experiments/objective4_tiles.py
+[*] patches per tile: {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556} (expected {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556})
+[*] device=cuda seeds=[0, 1, 2, 3, 4] train 1154, A 577 / B 577 / B1 289 / B2 288; test T31TFM 723, T32ULU 556; epochs teacher 40 student 30/60, translator steps 3000; out=results/objective4_tiles
+
+===== seed 0 =====
+  [reuse] results/objective4_tiles\seed0_teacher.pth
+  teacher Sentinel-2 mIoU per test tile: T31TFM 13.44, T32ULU 11.40, pooled 12.87
+      student epoch 01/30  loss 2.5556
+      student epoch 10/30  loss 2.4325
+      student epoch 20/30  loss 2.3500
+      student epoch 30/30  loss 2.3463
+Traceback (most recent call last):
+  File "D:\Final Year Project\experiments\objective4_tiles.py", line 268, in <module>
+    main()
+    ~~~~^^
+  File "D:\Final Year Project\experiments\objective4_tiles.py", line 188, in main
+    st = train_student(ad[t], XtB, P, dev, seed, s_ep, log=log)
+  File "D:\Final Year Project\experiments\objective4_paired.py", line 89, in train_student
+    out = adabn(m, X, device)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "D:\Final Year Project\utils\seg_experiment.py", line 146, in adabn
+    m(X_target[i:i + chunk].to(device))
+    ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\models\downstream_task.py", line 212, in forward
+    x4 = self.aspp(x4)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\models\downstream_task.py", line 133, in forward
+    res = [conv(x) for conv in self.convs]
+           ~~~~^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\models\downstream_task.py", line 104, in forward
+    feat = self.conv(self.gap(x))
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\container.py", line 253, in forward
+    input = module(input)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\batchnorm.py", line 194, in forward
+    return F.batch_norm(
+           ~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<11 lines>...
+        self.eps,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\functional.py", line 2841, in batch_norm
+    _verify_batch_size(input.size())
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\functional.py", line 2806, in _verify_batch_size
+    raise ValueError(
+        f"Expected more than 1 value per channel when training, got input size {size}"
+    )
+ValueError: Expected more than 1 value per channel when training, got input size torch.Size([1, 256, 1, 1])
+
+##### 2026-11-26 02:58:58 attempt 4: experiments/objective4_tiles.py
+[*] patches per tile: {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556} (expected {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556})
+[*] device=cuda seeds=[0, 1, 2, 3, 4] train 1154, A 577 / B 577 / B1 289 / B2 288; test T31TFM 723, T32ULU 556; epochs teacher 40 student 30/60, translator steps 3000; out=results/objective4_tiles
+
+===== seed 0 =====
+  [reuse] results/objective4_tiles\seed0_teacher.pth
+  teacher Sentinel-2 mIoU per test tile: T31TFM 13.44, T32ULU 11.40, pooled 12.87
+      student epoch 01/30  loss 2.5556
+      student epoch 10/30  loss 2.4326
+      student epoch 20/30  loss 2.3500
+      student epoch 30/30  loss 2.3463
+Traceback (most recent call last):
+  File "D:\Final Year Project\experiments\objective4_tiles.py", line 268, in <module>
+    main()
+    ~~~~^^
+  File "D:\Final Year Project\experiments\objective4_tiles.py", line 188, in main
+    st = train_student(ad[t], XtB, P, dev, seed, s_ep, log=log)
+  File "D:\Final Year Project\experiments\objective4_paired.py", line 89, in train_student
+    out = adabn(m, X, device)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "D:\Final Year Project\utils\seg_experiment.py", line 146, in adabn
+    m(X_target[i:i + chunk].to(device))
+    ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\models\downstream_task.py", line 212, in forward
+    x4 = self.aspp(x4)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\models\downstream_task.py", line 133, in forward
+    res = [conv(x) for conv in self.convs]
+           ~~~~^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\models\downstream_task.py", line 104, in forward
+    feat = self.conv(self.gap(x))
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\container.py", line 253, in forward
+    input = module(input)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\batchnorm.py", line 194, in forward
+    return F.batch_norm(
+           ~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<11 lines>...
+        self.eps,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\functional.py", line 2841, in batch_norm
+    _verify_batch_size(input.size())
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\functional.py", line 2806, in _verify_batch_size
+    raise ValueError(
+        f"Expected more than 1 value per channel when training, got input size {size}"
+    )
+ValueError: Expected more than 1 value per channel when training, got input size torch.Size([1, 256, 1, 1])
+
+##### 2026-11-26 03:13:13 attempt 5: experiments/objective4_tiles.py
+[*] patches per tile: {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556} (expected {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556})
+[*] device=cuda seeds=[0, 1, 2, 3, 4] train 1154, A 577 / B 577 / B1 289 / B2 288; test T31TFM 723, T32ULU 556; epochs teacher 40 student 30/60, translator steps 3000; out=results/objective4_tiles
+
+===== seed 0 =====
+  [reuse] results/objective4_tiles\seed0_teacher.pth
+  teacher Sentinel-2 mIoU per test tile: T31TFM 13.44, T32ULU 11.40, pooled 12.87
+      student epoch 01/30  loss 2.5556
+      student epoch 10/30  loss 2.4325
+      student epoch 20/30  loss 2.3503
+      student epoch 30/30  loss 2.3464
+Traceback (most recent call last):
+  File "D:\Final Year Project\experiments\objective4_tiles.py", line 268, in <module>
+    main()
+    ~~~~^^
+  File "D:\Final Year Project\experiments\objective4_tiles.py", line 188, in main
+    st = train_student(ad[t], XtB, P, dev, seed, s_ep, log=log)
+  File "D:\Final Year Project\experiments\objective4_paired.py", line 89, in train_student
+    out = adabn(m, X, device)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "D:\Final Year Project\utils\seg_experiment.py", line 146, in adabn
+    m(X_target[i:i + chunk].to(device))
+    ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\models\downstream_task.py", line 212, in forward
+    x4 = self.aspp(x4)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\models\downstream_task.py", line 133, in forward
+    res = [conv(x) for conv in self.convs]
+           ~~~~^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\models\downstream_task.py", line 104, in forward
+    feat = self.conv(self.gap(x))
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\container.py", line 253, in forward
+    input = module(input)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\batchnorm.py", line 194, in forward
+    return F.batch_norm(
+           ~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<11 lines>...
+        self.eps,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\functional.py", line 2841, in batch_norm
+    _verify_batch_size(input.size())
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\functional.py", line 2806, in _verify_batch_size
+    raise ValueError(
+        f"Expected more than 1 value per channel when training, got input size {size}"
+    )
+ValueError: Expected more than 1 value per channel when training, got input size torch.Size([1, 256, 1, 1])
+
+##### 2026-11-26 03:25:46 attempt 6: experiments/objective4_tiles.py
+[*] patches per tile: {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556} (expected {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556})
+[*] device=cuda seeds=[0, 1, 2, 3, 4] train 1154, A 577 / B 577 / B1 289 / B2 288; test T31TFM 723, T32ULU 556; epochs teacher 40 student 30/60, translator steps 3000; out=results/objective4_tiles
+
+===== seed 0 =====
+  [reuse] results/objective4_tiles\seed0_teacher.pth
+  teacher Sentinel-2 mIoU per test tile: T31TFM 13.44, T32ULU 11.40, pooled 12.87
+      student epoch 01/30  loss 2.5556
+      student epoch 10/30  loss 2.4326
+      student epoch 20/30  loss 2.3501
+      student epoch 30/30  loss 2.3464
+Traceback (most recent call last):
+  File "D:\Final Year Project\experiments\objective4_tiles.py", line 268, in <module>
+    main()
+    ~~~~^^
+  File "D:\Final Year Project\experiments\objective4_tiles.py", line 188, in main
+    st = train_student(ad[t], XtB, P, dev, seed, s_ep, log=log)
+  File "D:\Final Year Project\experiments\objective4_paired.py", line 89, in train_student
+    out = adabn(m, X, device)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "D:\Final Year Project\utils\seg_experiment.py", line 146, in adabn
+    m(X_target[i:i + chunk].to(device))
+    ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\models\downstream_task.py", line 212, in forward
+    x4 = self.aspp(x4)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\models\downstream_task.py", line 133, in forward
+    res = [conv(x) for conv in self.convs]
+           ~~~~^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\models\downstream_task.py", line 104, in forward
+    feat = self.conv(self.gap(x))
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\container.py", line 253, in forward
+    input = module(input)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\modules\batchnorm.py", line 194, in forward
+    return F.batch_norm(
+           ~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<11 lines>...
+        self.eps,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\functional.py", line 2841, in batch_norm
+    _verify_batch_size(input.size())
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\Final Year Project\.venv-gpu\Lib\site-packages\torch\nn\functional.py", line 2806, in _verify_batch_size
+    raise ValueError(
+        f"Expected more than 1 value per channel when training, got input size {size}"
+    )
+ValueError: Expected more than 1 value per channel when training, got input size torch.Size([1, 256, 1, 1])
+
+##### 2026-11-26 13:55:22 attempt 1: experiments/objective4_tiles.py
+[*] patches per tile: {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556} (expected {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556})
+[*] device=cuda seeds=[0, 1, 2, 3, 4] train 1154, A 577 / B 577 / B1 289 / B2 288; test T31TFM 723, T32ULU 556; epochs teacher 40 student 30/60, translator steps 3000; out=results/objective4_tiles
+
+===== seed 0 =====
+  [reuse] results/objective4_tiles\seed0_teacher.pth
+  teacher Sentinel-2 mIoU per test tile: T31TFM 13.44, T32ULU 11.40, pooled 12.87
+      student epoch 01/30  loss 2.5556
+      student epoch 10/30  loss 2.4326
+      student epoch 20/30  loss 2.3500
+      student epoch 30/30  loss 2.3464
+
+##### 2026-11-26 14:21:43 attempt 1: experiments/objective4_tiles.py
+[*] patches per tile: {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556} (expected {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556})
+[*] device=cuda seeds=[0, 1, 2, 3, 4] train 1154, A 577 / B 577 / B1 289 / B2 288; test T31TFM 723, T32ULU 556; epochs teacher 40 student 30/60, translator steps 3000; out=results/objective4_tiles
+
+===== seed 0 =====
+  [reuse] results/objective4_tiles\seed0_teacher.pth
+  teacher Sentinel-2 mIoU per test tile: T31TFM 13.44, T32ULU 11.40, pooled 12.87
+      student epoch 01/30  loss 2.5556
+      student epoch 10/30  loss 2.4325
+      student epoch 20/30  loss 2.3502
+      student epoch 30/30  loss 2.3464
+    spot6          unpaired_selftrain     T31TFM   5.35 | T32ULU   4.27 | pooled   4.93  (752s)
+      student epoch 01/30  loss 3.6648
+      student epoch 10/30  loss 2.6311
+      student epoch 20/30  loss 2.5240
+      student epoch 30/30  loss 2.4872
+    spot6          paired_distill         T31TFM   9.05 | T32ULU   5.50 | pooled   7.53  (494s)
+      epoch 01/40  loss 3.0673
+      epoch 05/40  loss 2.2602
+      epoch 10/40  loss 2.1297
+      epoch 15/40  loss 2.0070
+      epoch 20/40  loss 1.8896
+      epoch 25/40  loss 1.8497
+      epoch 30/40  loss 1.7756
+      epoch 35/40  loss 1.7027
+      epoch 40/40  loss 1.6827
+    spot6          target_supervised_B    T31TFM   9.40 | T32ULU   6.77 | pooled   8.48  (607s)
+    sentinel1_sar  source_only            T31TFM   2.35 | T32ULU   2.17 | pooled   2.20  (51s)
+    sentinel1_sar  meanstd                T31TFM   2.71 | T32ULU   2.36 | pooled   2.58  (77s)
+    sentinel1_sar  adabn                  T31TFM   4.12 | T32ULU   3.27 | pooled   3.82  (36s)
+      student epoch 01/30  loss 2.5851
+      student epoch 10/30  loss 2.5397
+      student epoch 20/30  loss 2.4597
+      student epoch 30/30  loss 2.4206
+    sentinel1_sar  unpaired_selftrain     T31TFM   4.02 | T32ULU   3.20 | pooled   3.70  (777s)
+      student epoch 01/30  loss 3.5758
+      student epoch 10/30  loss 2.6534
+
+##### 2026-11-26 20:11:24 attempt 1: experiments/objective4_tiles.py
+[*] patches per tile: {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556} (expected {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556})
+[*] device=cuda seeds=[0, 1, 2, 3, 4] train 1154, A 577 / B 577 / B1 289 / B2 288; test T31TFM 723, T32ULU 556; epochs teacher 40 student 30/60, translator steps 3000; out=results/objective4_tiles
+
+===== seed 0 =====
+      epoch 01/40  loss 2.9649
+      epoch 05/40  loss 2.0952
+      epoch 10/40  loss 1.9033
+      epoch 15/40  loss 1.8052
+      epoch 20/40  loss 1.7230
+      epoch 25/40  loss 1.6581
+      epoch 30/40  loss 1.6068
+      epoch 35/40  loss 1.5468
+      epoch 40/40  loss 1.4978
+  [train] teacher done in 540s
+  teacher Sentinel-2 mIoU per test tile: T31TFM 13.26, T32ULU 10.96, pooled 12.50
+    spot6          source_only            T31TFM   2.37 | T32ULU   2.38 | pooled   2.30  (205s)
+    spot6          meanstd                T31TFM   4.96 | T32ULU   4.17 | pooled   4.71  (342s)
+    spot6          adabn                  T31TFM   6.24 | T32ULU   4.68 | pooled   5.59  (405s)
+      student epoch 01/30  loss 2.5492
+      student epoch 10/30  loss 2.4629
+
+##### 2026-11-26 20:52:55 attempt 1: experiments/objective4_tiles.py
+[*] patches per tile: {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556} (expected {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556})
+[*] device=cuda seeds=[0, 1, 2, 3, 4] train 1154, A 577 / B 577 / B1 289 / B2 288; test T31TFM 723, T32ULU 556; epochs teacher 40 student 30/60, translator steps 3000; out=results/objective4_tiles
+
+===== seed 0 =====
+  [reuse] results/objective4_tiles\seed0_teacher.pth
+  teacher Sentinel-2 mIoU per test tile: T31TFM 13.26, T32ULU 10.96, pooled 12.50
+      student epoch 01/30  loss 2.5492
+      student epoch 10/30  loss 2.4630
+      student epoch 20/30  loss 2.3533
+      student epoch 30/30  loss 2.3484
+    spot6          unpaired_selftrain     T31TFM   5.65 | T32ULU   4.39 | pooled   5.13  (336s)
+      student epoch 01/30  loss 3.6366
+      student epoch 10/30  loss 2.6440
+      student epoch 20/30  loss 2.5192
+      student epoch 30/30  loss 2.4820
+
+##### 2026-11-26 21:13:58 attempt 1: experiments/objective4_tiles.py
+[*] patches per tile: {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556} (expected {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556})
+[*] device=cuda seeds=[0, 1, 2, 3, 4] train 1154, A 577 / B 577 / B1 289 / B2 288; test T31TFM 723, T32ULU 556; epochs teacher 40 student 30/60, translator steps 3000; out=results/objective4_tiles
+
+===== seed 0 =====
+  [reuse] results/objective4_tiles\seed0_teacher.pth
+  teacher Sentinel-2 mIoU per test tile: T31TFM 13.26, T32ULU 10.96, pooled 12.50
+      student epoch 01/30  loss 3.6366
+      student epoch 10/30  loss 2.6416
+      student epoch 20/30  loss 2.5183
+      student epoch 30/30  loss 2.4808
+    spot6          paired_distill         T31TFM   9.02 | T32ULU   5.57 | pooled   7.56  (296s)
+      epoch 01/40  loss 3.0673
+      epoch 05/40  loss 2.2599
+      epoch 10/40  loss 2.1044
+      epoch 15/40  loss 1.9969
+      epoch 20/40  loss 1.8920
+      epoch 25/40  loss 1.8458
+      epoch 30/40  loss 1.7764
+      epoch 35/40  loss 1.6968
+      epoch 40/40  loss 1.6799
+    spot6          target_supervised_B    T31TFM   9.95 | T32ULU   6.68 | pooled   8.73  (427s)
+    sentinel1_sar  source_only            T31TFM   2.34 | T32ULU   2.29 | pooled   2.27  (23s)
+    sentinel1_sar  meanstd                T31TFM   2.96 | T32ULU   2.77 | pooled   2.87  (26s)
+    sentinel1_sar  adabn                  T31TFM   3.97 | T32ULU   3.34 | pooled   3.81  (22s)
+      student epoch 01/30  loss 2.5513
+      student epoch 10/30  loss 2.5252
+      student epoch 20/30  loss 2.4176
+      student epoch 30/30  loss 2.4017
+    sentinel1_sar  unpaired_selftrain     T31TFM   3.92 | T32ULU   3.32 | pooled   3.74  (295s)
+      student epoch 01/30  loss 3.6272
+      student epoch 10/30  loss 2.6368
+      student epoch 20/30  loss 2.5385
+      student epoch 30/30  loss 2.5101
+    sentinel1_sar  paired_distill         T31TFM   8.66 | T32ULU   7.07 | pooled   8.13  (286s)
+      epoch 01/40  loss 3.0095
+      epoch 05/40  loss 2.0583
+      epoch 10/40  loss 1.8944
+      epoch 15/40  loss 1.7993
+      epoch 20/40  loss 1.7152
+      epoch 25/40  loss 1.6715
+      epoch 30/40  loss 1.6197
+      epoch 35/40  loss 1.5451
+      epoch 40/40  loss 1.5281
+    sentinel1_sar  target_supervised_B    T31TFM  13.12 | T32ULU  10.70 | pooled  12.17  (428s)
+      student epoch 01/60  loss 3.8897
+      student epoch 10/60  loss 2.6419
+      student epoch 20/60  loss 2.5585
+      student epoch 30/60  loss 2.4997
+      student epoch 40/60  loss 2.3998
+      student epoch 50/60  loss 2.3791
+      student epoch 60/60  loss 2.3604
+    spot6          direct_B1              T31TFM   8.57 | T32ULU   5.49 | pooled   7.42  (285s)
+      student epoch 01/60  loss 4.1304
+      student epoch 10/60  loss 2.6477
+      student epoch 20/60  loss 2.5840
+      student epoch 30/60  loss 2.5122
+      student epoch 40/60  loss 2.4297
+      student epoch 50/60  loss 2.4126
+      student epoch 60/60  loss 2.3907
+    sentinel1_sar  direct_B1              T31TFM  10.64 | T32ULU   9.33 | pooled  10.45  (284s)
+      student epoch 01/60  loss 4.6972
+      student epoch 10/60  loss 2.9213
+      student epoch 20/60  loss 2.7903
+      student epoch 30/60  loss 2.7316
+      student epoch 40/60  loss 2.6714
+      student epoch 50/60  loss 2.6565
+      student epoch 60/60  loss 2.6430
+    spot6          chain                  T31TFM   7.64 | T32ULU   4.99 | pooled   6.57  (286s)
+      student epoch 01/60  loss 2.5963
+      student epoch 10/60  loss 2.5453
+      student epoch 20/60  loss 2.4289
+      student epoch 30/60  loss 2.3910
+      student epoch 40/60  loss 2.3439
+      student epoch 50/60  loss 2.3536
+      student epoch 60/60  loss 2.3172
+    spot6          selftrain_B2           T31TFM   5.79 | T32ULU   4.44 | pooled   5.20  (288s)
+      student epoch 01/30  loss 4.9509
+      student epoch 10/30  loss 3.6109
+      student epoch 20/30  loss 3.5750
+      student epoch 30/30  loss 3.5352
+    spot6          shuffled_distill       T31TFM   2.23 | T32ULU   2.30 | pooled   2.27  (289s)
+      student epoch 01/60  loss 5.8996
+      student epoch 10/60  loss 3.7730
+      student epoch 20/60  loss 3.6839
+      student epoch 30/60  loss 3.6316
+      student epoch 40/60  loss 3.4653
+      student epoch 50/60  loss 3.3796
+      student epoch 60/60  loss 3.3482
+    spot6          chain_shuffled_hop2    T31TFM   2.91 | T32ULU   2.73 | pooled   2.81  (284s)
+      translator L1 step 0001/3000  L1 0.6196  (2.166 s/step)
+      translator L1 step 0500/3000  L1 0.1106  (0.130 s/step)
+      translator L1 step 1000/3000  L1 0.1175  (0.128 s/step)
+      translator L1 step 1500/3000  L1 0.0882  (0.127 s/step)
+      translator L1 step 2000/3000  L1 0.0983  (0.127 s/step)
+      translator L1 step 2500/3000  L1 0.1184  (0.126 s/step)
+      translator L1 step 3000/3000  L1 0.1258  (0.126 s/step)
+    spot6          translate_L1           T31TFM   5.21 | T32ULU   4.13 | pooled   4.75  (406s)
+    spot6          translate_L1_adabn     T31TFM   8.43 | T32ULU   5.98 | pooled   7.28  (436s)
+    spot6          L1   translation PSNR T31TFM 22.12 dB, T32ULU 21.54 dB
+      translator adv step 0001/3000  L1 0.6196  (3.123 s/step)
+      translator adv step 0500/3000  L1 0.1116  (0.263 s/step)
+      translator adv step 1000/3000  L1 0.1231  (0.260 s/step)
+      translator adv step 1500/3000  L1 0.1056  (0.259 s/step)
+      translator adv step 2000/3000  L1 0.1128  (0.258 s/step)
+      translator adv step 2500/3000  L1 0.1269  (0.258 s/step)
+      translator adv step 3000/3000  L1 0.1433  (0.258 s/step)
+    spot6          translate_adv          T31TFM   6.90 | T32ULU   4.44 | pooled   5.87  (800s)
+    spot6          translate_adv_adabn    T31TFM   8.11 | T32ULU   4.96 | pooled   6.66  (831s)
+    spot6          adv  translation PSNR T31TFM 20.69 dB, T32ULU 17.18 dB
+  seed 0 spot6: source_only 2.30 | meanstd 4.71 | adabn 5.59 | unpaired_selftrain 5.13 | paired_distill 7.56 | target_supervised_B 8.73 | direct_B1 7.42 | chain 6.57 | selftrain_B2 5.20 | shuffled_distill 2.27 | chain_shuffled_hop2 2.81 | translate_L1 4.75 | translate_L1_adabn 7.28 | translate_adv 5.87 | translate_adv_adabn 6.66
+      student epoch 01/60  loss 4.4048
+      student epoch 10/60  loss 2.8284
+      student epoch 20/60  loss 2.7108
+      student epoch 30/60  loss 2.6405
+      student epoch 40/60  loss 2.5818
+      student epoch 50/60  loss 2.5508
+      student epoch 60/60  loss 2.5670
+    sentinel1_sar  chain                  T31TFM   7.27 | T32ULU   5.67 | pooled   6.53  (285s)
+      student epoch 01/60  loss 2.7137
+      student epoch 10/60  loss 2.4677
+      student epoch 20/60  loss 2.4456
+      student epoch 30/60  loss 2.4282
+      student epoch 40/60  loss 2.3809
+      student epoch 50/60  loss 2.3823
+      student epoch 60/60  loss 2.3552
+    sentinel1_sar  selftrain_B2           T31TFM   3.84 | T32ULU   3.31 | pooled   3.69  (287s)
+      student epoch 01/30  loss 4.9709
+      student epoch 10/30  loss 3.6172
+      student epoch 20/30  loss 3.5835
+      student epoch 30/30  loss 3.5235
+    sentinel1_sar  shuffled_distill       T31TFM   2.35 | T32ULU   2.27 | pooled   2.25  (295s)
+      student epoch 01/60  loss 5.5625
+      student epoch 10/60  loss 3.6521
+      student epoch 20/60  loss 3.5547
+      student epoch 30/60  loss 3.4828
+      student epoch 40/60  loss 3.4216
+      student epoch 50/60  loss 3.3153
+      student epoch 60/60  loss 3.2865
+    sentinel1_sar  chain_shuffled_hop2    T31TFM   2.48 | T32ULU   2.33 | pooled   2.34  (289s)
+      translator L1 step 0001/3000  L1 0.6222  (0.615 s/step)
+      translator L1 step 0500/3000  L1 0.1346  (0.127 s/step)
+      translator L1 step 1000/3000  L1 0.1260  (0.126 s/step)
+      translator L1 step 1500/3000  L1 0.1180  (0.126 s/step)
+      translator L1 step 2000/3000  L1 0.1070  (0.126 s/step)
+      translator L1 step 2500/3000  L1 0.1345  (0.126 s/step)
+      translator L1 step 3000/3000  L1 0.1338  (0.126 s/step)
+    sentinel1_sar  translate_L1           T31TFM   5.04 | T32ULU   3.17 | pooled   4.40  (404s)
+    sentinel1_sar  translate_L1_adabn     T31TFM   7.48 | T32ULU   5.35 | pooled   6.70  (436s)
+    sentinel1_sar  L1   translation PSNR T31TFM 21.52 dB, T32ULU 19.92 dB
+      translator adv step 0001/3000  L1 0.6222  (1.256 s/step)
+      translator adv step 0500/3000  L1 0.1435  (0.260 s/step)
+      translator adv step 1000/3000  L1 0.1350  (0.258 s/step)
+      translator adv step 1500/3000  L1 0.1539  (0.258 s/step)
+      translator adv step 2000/3000  L1 0.1284  (0.257 s/step)
+      translator adv step 2500/3000  L1 0.1514  (0.257 s/step)
+      translator adv step 3000/3000  L1 0.1586  (0.257 s/step)
+    sentinel1_sar  translate_adv          T31TFM   5.27 | T32ULU   4.85 | pooled   5.17  (798s)
+    sentinel1_sar  translate_adv_adabn    T31TFM   6.88 | T32ULU   5.37 | pooled   6.22  (829s)
+    sentinel1_sar  adv  translation PSNR T31TFM 19.81 dB, T32ULU 18.18 dB
+  seed 0 sentinel1_sar: source_only 2.27 | meanstd 2.87 | adabn 3.81 | unpaired_selftrain 3.74 | paired_distill 8.13 | target_supervised_B 12.17 | direct_B1 10.45 | chain 6.53 | selftrain_B2 3.69 | shuffled_distill 2.25 | chain_shuffled_hop2 2.34 | translate_L1 4.40 | translate_L1_adabn 6.70 | translate_adv 5.17 | translate_adv_adabn 6.22
+
+===== seed 1 =====
+      epoch 01/40  loss 3.2430
+      epoch 05/40  loss 2.1646
+      epoch 10/40  loss 1.9246
+      epoch 15/40  loss 1.8089
+      epoch 20/40  loss 1.7631
+      epoch 25/40  loss 1.6684
+      epoch 30/40  loss 1.6186
+      epoch 35/40  loss 1.5530
+      epoch 40/40  loss 1.5185
+  [train] teacher done in 417s
+  teacher Sentinel-2 mIoU per test tile: T31TFM 12.87, T32ULU 11.70, pooled 12.65
+    spot6          source_only            T31TFM   2.36 | T32ULU   2.29 | pooled   2.26  (27s)
+    spot6          meanstd                T31TFM   4.64 | T32ULU   3.85 | pooled   4.36  (27s)
+    spot6          adabn                  T31TFM   5.32 | T32ULU   4.04 | pooled   4.84  (21s)
+      student epoch 01/30  loss 2.4780
+      student epoch 10/30  loss 2.3357
+      student epoch 20/30  loss 2.2574
+      student epoch 30/30  loss 2.2310
+    spot6          unpaired_selftrain     T31TFM   5.00 | T32ULU   4.22 | pooled   4.73  (303s)
+      student epoch 01/30  loss 3.7006
+      student epoch 10/30  loss 2.6498
+      student epoch 20/30  loss 2.5502
+      student epoch 30/30  loss 2.4998
+    spot6          paired_distill         T31TFM   8.81 | T32ULU   6.51 | pooled   8.02  (288s)
+      epoch 01/40  loss 3.3403
+      epoch 05/40  loss 2.3302
+      epoch 10/40  loss 2.0906
+      epoch 15/40  loss 1.9895
+      epoch 20/40  loss 1.9066
+      epoch 25/40  loss 1.8510
+      epoch 30/40  loss 1.7676
+      epoch 35/40  loss 1.7003
+      epoch 40/40  loss 1.6896
+    spot6          target_supervised_B    T31TFM  10.74 | T32ULU   6.40 | pooled   8.95  (431s)
+    sentinel1_sar  source_only            T31TFM   2.35 | T32ULU   2.24 | pooled   2.23  (24s)
+    sentinel1_sar  meanstd                T31TFM   2.47 | T32ULU   2.31 | pooled   2.33  (25s)
+    sentinel1_sar  adabn                  T31TFM   2.99 | T32ULU   2.93 | pooled   3.00  (22s)
+      student epoch 01/30  loss 2.5309
+      student epoch 10/30  loss 2.3698
+      student epoch 20/30  loss 2.3410
+      student epoch 30/30  loss 2.2757
+    sentinel1_sar  unpaired_selftrain     T31TFM   2.73 | T32ULU   2.96 | pooled   2.87  (298s)
+      student epoch 01/30  loss 3.7423
+      student epoch 10/30  loss 2.6713
+      student epoch 20/30  loss 2.5888
+      student epoch 30/30  loss 2.5431
+    sentinel1_sar  paired_distill         T31TFM   9.27 | T32ULU   8.40 | pooled   8.89  (290s)
+      epoch 01/40  loss 3.2986
+      epoch 05/40  loss 2.1447
+      epoch 10/40  loss 1.8771
+      epoch 15/40  loss 1.7719
+      epoch 20/40  loss 1.7348
+      epoch 25/40  loss 1.6803
+      epoch 30/40  loss 1.6062
+      epoch 35/40  loss 1.5455
+      epoch 40/40  loss 1.5367
+    sentinel1_sar  target_supervised_B    T31TFM  13.20 | T32ULU  11.17 | pooled  12.51  (431s)
+      student epoch 01/60  loss 4.0243
+      student epoch 10/60  loss 2.6387
+      student epoch 20/60  loss 2.5760
+      student epoch 30/60  loss 2.4998
+      student epoch 40/60  loss 2.4253
+      student epoch 50/60  loss 2.3887
+      student epoch 60/60  loss 2.3847
+    spot6          direct_B1              T31TFM   8.24 | T32ULU   5.27 | pooled   7.12  (292s)
+      student epoch 01/60  loss 4.3572
+      student epoch 10/60  loss 2.6702
+      student epoch 20/60  loss 2.6193
+      student epoch 30/60  loss 2.5577
+      student epoch 40/60  loss 2.4662
+      student epoch 50/60  loss 2.4380
+      student epoch 60/60  loss 2.4406
+    sentinel1_sar  direct_B1              T31TFM  10.84 | T32ULU   9.76 | pooled  10.48  (289s)
+      student epoch 01/60  loss 4.4621
+      student epoch 10/60  loss 2.9049
+      student epoch 20/60  loss 2.7929
+      student epoch 30/60  loss 2.7231
+      student epoch 40/60  loss 2.6728
+      student epoch 50/60  loss 2.6370
+      student epoch 60/60  loss 2.6290
+    spot6          chain                  T31TFM   6.94 | T32ULU   4.41 | pooled   6.11  (289s)
+      student epoch 01/60  loss 2.5052
+      student epoch 10/60  loss 2.4191
+      student epoch 20/60  loss 2.4111
+      student epoch 30/60  loss 2.2701
+      student epoch 40/60  loss 2.2617
+      student epoch 50/60  loss 2.2476
+      student epoch 60/60  loss 2.2704
+    spot6          selftrain_B2           T31TFM   5.02 | T32ULU   4.14 | pooled   4.72  (293s)
+      student epoch 01/30  loss 5.0927
+      student epoch 10/30  loss 3.6356
+      student epoch 20/30  loss 3.6094
+      student epoch 30/30  loss 3.5694
+    spot6          shuffled_distill       T31TFM   2.33 | T32ULU   2.34 | pooled   2.26  (290s)
+      student epoch 01/60  loss 5.7565
+      student epoch 10/60  loss 3.7291
+      student epoch 20/60  loss 3.6406
+      student epoch 30/60  loss 3.5244
+      student epoch 40/60  loss 3.4356
+      student epoch 50/60  loss 3.3873
+      student epoch 60/60  loss 3.3054
+    spot6          chain_shuffled_hop2    T31TFM   3.24 | T32ULU   2.38 | pooled   2.80  (289s)
+      translator L1 step 0001/3000  L1 0.5822  (0.381 s/step)
+      translator L1 step 0500/3000  L1 0.1321  (0.130 s/step)
+      translator L1 step 1000/3000  L1 0.1117  (0.130 s/step)
+      translator L1 step 1500/3000  L1 0.1169  (0.130 s/step)
+      translator L1 step 2000/3000  L1 0.1099  (0.130 s/step)
+      translator L1 step 2500/3000  L1 0.1361  (0.129 s/step)
+      translator L1 step 3000/3000  L1 0.1084  (0.129 s/step)
+    spot6          translate_L1           T31TFM   5.16 | T32ULU   3.65 | pooled   4.62  (419s)
+    spot6          translate_L1_adabn     T31TFM   7.86 | T32ULU   5.47 | pooled   6.82  (455s)
+    spot6          L1   translation PSNR T31TFM 22.35 dB, T32ULU 21.65 dB
+      translator adv step 0001/3000  L1 0.5822  (0.840 s/step)
+      translator adv step 0500/3000  L1 0.1483  (0.266 s/step)
+      translator adv step 1000/3000  L1 0.1226  (0.266 s/step)
+      translator adv step 1500/3000  L1 0.1248  (0.265 s/step)
+      translator adv step 2000/3000  L1 0.1256  (0.265 s/step)
+      translator adv step 2500/3000  L1 0.1530  (0.265 s/step)
+      translator adv step 3000/3000  L1 0.1233  (0.265 s/step)
+    spot6          translate_adv          T31TFM   6.45 | T32ULU   4.58 | pooled   5.59  (821s)
+    spot6          translate_adv_adabn    T31TFM   7.75 | T32ULU   5.12 | pooled   6.53  (854s)
+    spot6          adv  translation PSNR T31TFM 19.73 dB, T32ULU 17.57 dB
+  seed 1 spot6: source_only 2.26 | meanstd 4.36 | adabn 4.84 | unpaired_selftrain 4.73 | paired_distill 8.02 | target_supervised_B 8.95 | direct_B1 7.12 | chain 6.11 | selftrain_B2 4.72 | shuffled_distill 2.26 | chain_shuffled_hop2 2.80 | translate_L1 4.62 | translate_L1_adabn 6.82 | translate_adv 5.59 | translate_adv_adabn 6.53
+      student epoch 01/60  loss 4.6153
+      student epoch 10/60  loss 2.8421
+      student epoch 20/60  loss 2.7845
+      student epoch 30/60  loss 2.6534
+      student epoch 40/60  loss 2.6481
+      student epoch 50/60  loss 2.5983
+      student epoch 60/60  loss 2.6076
+    sentinel1_sar  chain                  T31TFM   6.96 | T32ULU   5.95 | pooled   6.58  (291s)
+      student epoch 01/60  loss 2.4904
+      student epoch 10/60  loss 2.4009
+      student epoch 20/60  loss 2.3717
+      student epoch 30/60  loss 2.3497
+      student epoch 40/60  loss 2.3044
+      student epoch 50/60  loss 2.2627
+      student epoch 60/60  loss 2.3276
+    sentinel1_sar  selftrain_B2           T31TFM   2.71 | T32ULU   2.99 | pooled   2.86  (291s)
+      student epoch 01/30  loss 5.0935
+      student epoch 10/30  loss 3.6436
+      student epoch 20/30  loss 3.6068
+      student epoch 30/30  loss 3.5489
+    sentinel1_sar  shuffled_distill       T31TFM   2.35 | T32ULU   2.32 | pooled   2.27  (292s)
+      student epoch 01/60  loss 5.7681
+      student epoch 10/60  loss 3.7026
+      student epoch 20/60  loss 3.5797
+      student epoch 30/60  loss 3.5281
+      student epoch 40/60  loss 3.4024
+      student epoch 50/60  loss 3.2382
+      student epoch 60/60  loss 3.2594
+    sentinel1_sar  chain_shuffled_hop2    T31TFM   2.96 | T32ULU   2.59 | pooled   2.70  (288s)
+      translator L1 step 0001/3000  L1 0.5743  (0.301 s/step)
+      translator L1 step 0500/3000  L1 0.1447  (0.130 s/step)
+      translator L1 step 1000/3000  L1 0.1277  (0.129 s/step)
+      translator L1 step 1500/3000  L1 0.1218  (0.129 s/step)
+      translator L1 step 2000/3000  L1 0.1270  (0.129 s/step)
+      translator L1 step 2500/3000  L1 0.1549  (0.129 s/step)
+      translator L1 step 3000/3000  L1 0.1211  (0.129 s/step)
+    sentinel1_sar  translate_L1           T31TFM   4.44 | T32ULU   2.47 | pooled   3.72  (417s)
+    sentinel1_sar  translate_L1_adabn     T31TFM   7.08 | T32ULU   5.10 | pooled   6.31  (450s)
+    sentinel1_sar  L1   translation PSNR T31TFM 21.54 dB, T32ULU 19.73 dB
+      translator adv step 0001/3000  L1 0.5743  (0.612 s/step)
+      translator adv step 0500/3000  L1 0.1590  (0.266 s/step)
+      translator adv step 1000/3000  L1 0.1380  (0.265 s/step)
+      translator adv step 1500/3000  L1 0.1328  (0.265 s/step)
+      translator adv step 2000/3000  L1 0.1477  (0.265 s/step)
+      translator adv step 2500/3000  L1 0.1705  (0.265 s/step)
+      translator adv step 3000/3000  L1 0.1356  (0.265 s/step)
+    sentinel1_sar  translate_adv          T31TFM   4.97 | T32ULU   4.45 | pooled   4.83  (823s)
+    sentinel1_sar  translate_adv_adabn    T31TFM   6.93 | T32ULU   5.52 | pooled   6.47  (855s)
+    sentinel1_sar  adv  translation PSNR T31TFM 19.36 dB, T32ULU 16.83 dB
+  seed 1 sentinel1_sar: source_only 2.23 | meanstd 2.33 | adabn 3.00 | unpaired_selftrain 2.87 | paired_distill 8.89 | target_supervised_B 12.51 | direct_B1 10.48 | chain 6.58 | selftrain_B2 2.86 | shuffled_distill 2.27 | chain_shuffled_hop2 2.70 | translate_L1 3.72 | translate_L1_adabn 6.31 | translate_adv 4.83 | translate_adv_adabn 6.47
+
+===== seed 2 =====
+      epoch 01/40  loss 2.9080
+      epoch 05/40  loss 2.0522
+      epoch 10/40  loss 1.9272
+      epoch 15/40  loss 1.8101
+      epoch 20/40  loss 1.7550
+      epoch 25/40  loss 1.6769
+      epoch 30/40  loss 1.6049
+      epoch 35/40  loss 1.5734
+      epoch 40/40  loss 1.5200
+  [train] teacher done in 424s
+  teacher Sentinel-2 mIoU per test tile: T31TFM 13.36, T32ULU 12.28, pooled 13.22
+    spot6          source_only            T31TFM   2.46 | T32ULU   2.40 | pooled   2.39  (24s)
+    spot6          meanstd                T31TFM   5.06 | T32ULU   4.14 | pooled   4.70  (26s)
+    spot6          adabn                  T31TFM   5.76 | T32ULU   4.66 | pooled   5.42  (22s)
+      student epoch 01/30  loss 2.6437
+      student epoch 10/30  loss 2.5447
+      student epoch 20/30  loss 2.4809
+      student epoch 30/30  loss 2.4028
+    spot6          unpaired_selftrain     T31TFM   5.56 | T32ULU   4.48 | pooled   5.23  (348s)
+      student epoch 01/30  loss 3.5347
+      student epoch 10/30  loss 2.6669
+      student epoch 20/30  loss 2.5430
+      student epoch 30/30  loss 2.4923
+    spot6          paired_distill         T31TFM   9.09 | T32ULU   5.82 | pooled   7.82  (347s)
+      epoch 01/40  loss 3.0229
+      epoch 05/40  loss 2.2591
+      epoch 10/40  loss 2.0667
+      epoch 15/40  loss 2.0004
+      epoch 20/40  loss 1.9128
+      epoch 25/40  loss 1.8646
+      epoch 30/40  loss 1.7521
+      epoch 35/40  loss 1.7057
+      epoch 40/40  loss 1.6755
+    spot6          target_supervised_B    T31TFM  10.35 | T32ULU   6.55 | pooled   8.85  (511s)
+    sentinel1_sar  source_only            T31TFM   0.97 | T32ULU   0.77 | pooled   0.85  (30s)
+    sentinel1_sar  meanstd                T31TFM   2.81 | T32ULU   3.30 | pooled   3.03  (33s)
+    sentinel1_sar  adabn                  T31TFM   3.03 | T32ULU   2.58 | pooled   2.78  (28s)
+      student epoch 01/30  loss 2.6712
+      student epoch 10/30  loss 2.5802
+      student epoch 20/30  loss 2.5144
+      student epoch 30/30  loss 2.4756
+    sentinel1_sar  unpaired_selftrain     T31TFM   2.80 | T32ULU   2.65 | pooled   2.70  (360s)
+      student epoch 01/30  loss 3.6727
+      student epoch 10/30  loss 2.6891
+      student epoch 20/30  loss 2.5899
+      student epoch 30/30  loss 2.5426
+    sentinel1_sar  paired_distill         T31TFM  10.57 | T32ULU   7.79 | pooled   9.58  (346s)
+      epoch 01/40  loss 2.9696
+      epoch 05/40  loss 2.0229
+      epoch 10/40  loss 1.9099
+      epoch 15/40  loss 1.7996
+      epoch 20/40  loss 1.7640
+      epoch 25/40  loss 1.6758
+      epoch 30/40  loss 1.6104
+      epoch 35/40  loss 1.5543
+      epoch 40/40  loss 1.5158
+    sentinel1_sar  target_supervised_B    T31TFM  13.00 | T32ULU  11.07 | pooled  12.38  (512s)
+      student epoch 01/60  loss 3.8819
+      student epoch 10/60  loss 2.6815
+      student epoch 20/60  loss 2.5997
+      student epoch 30/60  loss 2.5009
+      student epoch 40/60  loss 2.4368
+      student epoch 50/60  loss 2.4017
+      student epoch 60/60  loss 2.3784
+    spot6          direct_B1              T31TFM   7.85 | T32ULU   5.57 | pooled   7.05  (303s)
+      student epoch 01/60  loss 4.1665
+      student epoch 10/60  loss 2.6888
+      student epoch 20/60  loss 2.6182
+      student epoch 30/60  loss 2.5522
+      student epoch 40/60  loss 2.4722
+      student epoch 50/60  loss 2.4456
+      student epoch 60/60  loss 2.4285
+    sentinel1_sar  direct_B1              T31TFM  10.36 | T32ULU   8.71 | pooled   9.94  (290s)
+      student epoch 01/60  loss 4.3605
+      student epoch 10/60  loss 2.8734
+      student epoch 20/60  loss 2.7803
+      student epoch 30/60  loss 2.7464
+      student epoch 40/60  loss 2.6813
+      student epoch 50/60  loss 2.6540
+      student epoch 60/60  loss 2.6079
+    spot6          chain                  T31TFM   7.47 | T32ULU   4.48 | pooled   6.04  (288s)
+      student epoch 01/60  loss 2.6999
+      student epoch 10/60  loss 2.5717
+      student epoch 20/60  loss 2.5060
+      student epoch 30/60  loss 2.5108
+      student epoch 40/60  loss 2.4456
+      student epoch 50/60  loss 2.4110
+      student epoch 60/60  loss 2.3784
+    spot6          selftrain_B2           T31TFM   5.72 | T32ULU   4.53 | pooled   5.35  (291s)
+      student epoch 01/30  loss 4.9584
+      student epoch 10/30  loss 3.6395
+      student epoch 20/30  loss 3.6166
+      student epoch 30/30  loss 3.5678
+    spot6          shuffled_distill       T31TFM   2.35 | T32ULU   2.27 | pooled   2.25  (293s)
+      student epoch 01/60  loss 5.5433
+      student epoch 10/60  loss 3.7029
+      student epoch 20/60  loss 3.6337
+      student epoch 30/60  loss 3.5574
+      student epoch 40/60  loss 3.4601
+      student epoch 50/60  loss 3.3503
+      student epoch 60/60  loss 3.3153
+    spot6          chain_shuffled_hop2    T31TFM   2.80 | T32ULU   2.21 | pooled   2.70  (290s)
+      translator L1 step 0001/3000  L1 0.5493  (0.467 s/step)
+      translator L1 step 0500/3000  L1 0.1441  (0.130 s/step)
+      translator L1 step 1000/3000  L1 0.1067  (0.130 s/step)
+      translator L1 step 1500/3000  L1 0.1230  (0.129 s/step)
+      translator L1 step 2000/3000  L1 0.1042  (0.129 s/step)
+      translator L1 step 2500/3000  L1 0.1112  (0.129 s/step)
+      translator L1 step 3000/3000  L1 0.1064  (0.129 s/step)
+    spot6          translate_L1           T31TFM   5.73 | T32ULU   4.16 | pooled   5.01  (416s)
+    spot6          translate_L1_adabn     T31TFM   7.88 | T32ULU   5.73 | pooled   6.89  (450s)
+    spot6          L1   translation PSNR T31TFM 22.25 dB, T32ULU 21.48 dB
+      translator adv step 0001/3000  L1 0.5493  (1.930 s/step)
+      translator adv step 0500/3000  L1 0.1581  (0.269 s/step)
+      translator adv step 1000/3000  L1 0.1123  (0.267 s/step)
+      translator adv step 1500/3000  L1 0.1411  (0.267 s/step)
+      translator adv step 2000/3000  L1 0.1184  (0.266 s/step)
+      translator adv step 2500/3000  L1 0.1281  (0.266 s/step)
+      translator adv step 3000/3000  L1 0.1201  (0.266 s/step)
+    spot6          translate_adv          T31TFM   5.68 | T32ULU   4.94 | pooled   5.44  (827s)
+    spot6          translate_adv_adabn    T31TFM   6.43 | T32ULU   5.14 | pooled   5.89  (862s)
+    spot6          adv  translation PSNR T31TFM 20.17 dB, T32ULU 16.92 dB
+  seed 2 spot6: source_only 2.39 | meanstd 4.70 | adabn 5.42 | unpaired_selftrain 5.23 | paired_distill 7.82 | target_supervised_B 8.85 | direct_B1 7.05 | chain 6.04 | selftrain_B2 5.35 | shuffled_distill 2.25 | chain_shuffled_hop2 2.70 | translate_L1 5.01 | translate_L1_adabn 6.89 | translate_adv 5.44 | translate_adv_adabn 5.89
+      student epoch 01/60  loss 4.2987
+      student epoch 10/60  loss 2.8156
+      student epoch 20/60  loss 2.7343
+      student epoch 30/60  loss 2.6646
+      student epoch 40/60  loss 2.6123
+      student epoch 50/60  loss 2.5935
+      student epoch 60/60  loss 2.5527
+    sentinel1_sar  chain                  T31TFM   7.12 | T32ULU   5.00 | pooled   6.27  (305s)
+      student epoch 01/60  loss 2.6897
+      student epoch 10/60  loss 2.5780
+      student epoch 20/60  loss 2.5365
+      student epoch 30/60  loss 2.5257
+      student epoch 40/60  loss 2.4941
+      student epoch 50/60  loss 2.4630
+      student epoch 60/60  loss 2.4312
+    sentinel1_sar  selftrain_B2           T31TFM   2.81 | T32ULU   2.67 | pooled   2.72  (293s)
+      student epoch 01/30  loss 4.9538
+      student epoch 10/30  loss 3.6402
+      student epoch 20/30  loss 3.6175
+      student epoch 30/30  loss 3.5732
+    sentinel1_sar  shuffled_distill       T31TFM   2.35 | T32ULU   2.27 | pooled   2.25  (296s)
+      student epoch 01/60  loss 5.3714
+      student epoch 10/60  loss 3.6400
+      student epoch 20/60  loss 3.5566
+      student epoch 30/60  loss 3.5144
+      student epoch 40/60  loss 3.4232
+      student epoch 50/60  loss 3.2599
+      student epoch 60/60  loss 3.2013
+    sentinel1_sar  chain_shuffled_hop2    T31TFM   2.44 | T32ULU   2.57 | pooled   2.44  (292s)
+      translator L1 step 0001/3000  L1 0.5579  (0.562 s/step)
+      translator L1 step 0500/3000  L1 0.1569  (0.130 s/step)
+      translator L1 step 1000/3000  L1 0.1256  (0.130 s/step)
+      translator L1 step 1500/3000  L1 0.1373  (0.130 s/step)
+      translator L1 step 2000/3000  L1 0.1172  (0.129 s/step)
+      translator L1 step 2500/3000  L1 0.1329  (0.129 s/step)
+      translator L1 step 3000/3000  L1 0.1201  (0.129 s/step)
+    sentinel1_sar  translate_L1           T31TFM   3.47 | T32ULU   2.64 | pooled   3.18  (417s)
+    sentinel1_sar  translate_L1_adabn     T31TFM   6.97 | T32ULU   4.80 | pooled   6.10  (449s)
+    sentinel1_sar  L1   translation PSNR T31TFM 21.49 dB, T32ULU 19.92 dB
+      translator adv step 0001/3000  L1 0.5579  (3.570 s/step)
+      translator adv step 0500/3000  L1 0.1671  (0.273 s/step)
+      translator adv step 1000/3000  L1 0.1359  (0.270 s/step)
+      translator adv step 1500/3000  L1 0.1558  (0.268 s/step)
+      translator adv step 2000/3000  L1 0.1331  (0.268 s/step)
+      translator adv step 2500/3000  L1 0.1527  (0.267 s/step)
+      translator adv step 3000/3000  L1 0.1414  (0.267 s/step)
+    sentinel1_sar  translate_adv          T31TFM   5.55 | T32ULU   5.67 | pooled   5.70  (830s)
+    sentinel1_sar  translate_adv_adabn    T31TFM   6.20 | T32ULU   5.48 | pooled   5.90  (862s)
+    sentinel1_sar  adv  translation PSNR T31TFM 19.94 dB, T32ULU 18.14 dB
+  seed 2 sentinel1_sar: source_only 0.85 | meanstd 3.03 | adabn 2.78 | unpaired_selftrain 2.70 | paired_distill 9.58 | target_supervised_B 12.38 | direct_B1 9.94 | chain 6.27 | selftrain_B2 2.72 | shuffled_distill 2.25 | chain_shuffled_hop2 2.44 | translate_L1 3.18 | translate_L1_adabn 6.10 | translate_adv 5.70 | translate_adv_adabn 5.90
+
+===== seed 3 =====
+      epoch 01/40  loss 3.0725
+
+##### 2026-11-27 03:55:51 attempt 2: experiments/objective4_tiles.py
+[*] patches per tile: {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556} (expected {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556})
+[*] device=cuda seeds=[0, 1, 2, 3, 4] train 1154, A 577 / B 577 / B1 289 / B2 288; test T31TFM 723, T32ULU 556; epochs teacher 40 student 30/60, translator steps 3000; out=results/objective4_tiles
+
+===== seed 0 =====
+  [reuse] results/objective4_tiles\seed0_teacher.pth
+  teacher Sentinel-2 mIoU per test tile: T31TFM 13.26, T32ULU 10.96, pooled 12.50
+  [reuse] results/objective4_tiles\seed0_spot6_hop1.pth
+  [reuse] results/objective4_tiles\seed0_sentinel1_sar_hop1.pth
+  seed 0 spot6: source_only 2.30 | meanstd 4.71 | adabn 5.59 | unpaired_selftrain 5.13 | paired_distill 7.56 | target_supervised_B 8.73 | direct_B1 7.42 | chain 6.57 | selftrain_B2 5.20 | shuffled_distill 2.27 | chain_shuffled_hop2 2.81 | translate_L1 4.75 | translate_L1_adabn 7.28 | translate_adv 5.87 | translate_adv_adabn 6.66
+  seed 0 sentinel1_sar: source_only 2.27 | meanstd 2.87 | adabn 3.81 | unpaired_selftrain 3.74 | paired_distill 8.13 | target_supervised_B 12.17 | direct_B1 10.45 | chain 6.53 | selftrain_B2 3.69 | shuffled_distill 2.25 | chain_shuffled_hop2 2.34 | translate_L1 4.40 | translate_L1_adabn 6.70 | translate_adv 5.17 | translate_adv_adabn 6.22
+
+===== seed 1 =====
+  [reuse] results/objective4_tiles\seed1_teacher.pth
+  teacher Sentinel-2 mIoU per test tile: T31TFM 12.87, T32ULU 11.70, pooled 12.65
+
+##### 2026-11-27 03:57:17 attempt 3: experiments/objective4_tiles.py
+[*] patches per tile: {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556} (expected {'T30UXV': 531, 'T31TFJ': 623, 'T31TFM': 723, 'T32ULU': 556})
+[*] device=cuda seeds=[0, 1, 2, 3, 4] train 1154, A 577 / B 577 / B1 289 / B2 288; test T31TFM 723, T32ULU 556; epochs teacher 40 student 30/60, translator steps 3000; out=results/objective4_tiles
+
+===== seed 0 =====
+  [reuse] results/objective4_tiles\seed0_teacher.pth
+  teacher Sentinel-2 mIoU per test tile: T31TFM 13.26, T32ULU 10.96, pooled 12.50
+  [reuse] results/objective4_tiles\seed0_spot6_hop1.pth
+  [reuse] results/objective4_tiles\seed0_sentinel1_sar_hop1.pth
+  seed 0 spot6: source_only 2.30 | meanstd 4.71 | adabn 5.59 | unpaired_selftrain 5.13 | paired_distill 7.56 | target_supervised_B 8.73 | direct_B1 7.42 | chain 6.57 | selftrain_B2 5.20 | shuffled_distill 2.27 | chain_shuffled_hop2 2.81 | translate_L1 4.75 | translate_L1_adabn 7.28 | translate_adv 5.87 | translate_adv_adabn 6.66
+  seed 0 sentinel1_sar: source_only 2.27 | meanstd 2.87 | adabn 3.81 | unpaired_selftrain 3.74 | paired_distill 8.13 | target_supervised_B 12.17 | direct_B1 10.45 | chain 6.53 | selftrain_B2 3.69 | shuffled_distill 2.25 | chain_shuffled_hop2 2.34 | translate_L1 4.40 | translate_L1_adabn 6.70 | translate_adv 5.17 | translate_adv_adabn 6.22
+
+===== seed 1 =====
+  [reuse] results/objective4_tiles\seed1_teacher.pth
+  teacher Sentinel-2 mIoU per test tile: T31TFM 12.87, T32ULU 11.70, pooled 12.65
+  [reuse] results/objective4_tiles\seed1_spot6_hop1.pth
+  [reuse] results/objective4_tiles\seed1_sentinel1_sar_hop1.pth
+  seed 1 spot6: source_only 2.26 | meanstd 4.36 | adabn 4.84 | unpaired_selftrain 4.73 | paired_distill 8.02 | target_supervised_B 8.95 | direct_B1 7.12 | chain 6.11 | selftrain_B2 4.72 | shuffled_distill 2.26 | chain_shuffled_hop2 2.80 | translate_L1 4.62 | translate_L1_adabn 6.82 | translate_adv 5.59 | translate_adv_adabn 6.53
+  seed 1 sentinel1_sar: source_only 2.23 | meanstd 2.33 | adabn 3.00 | unpaired_selftrain 2.87 | paired_distill 8.89 | target_supervised_B 12.51 | direct_B1 10.48 | chain 6.58 | selftrain_B2 2.86 | shuffled_distill 2.27 | chain_shuffled_hop2 2.70 | translate_L1 3.72 | translate_L1_adabn 6.31 | translate_adv 4.83 | translate_adv_adabn 6.47
+
+===== seed 2 =====
+  [reuse] results/objective4_tiles\seed2_teacher.pth
+  teacher Sentinel-2 mIoU per test tile: T31TFM 13.36, T32ULU 12.28, pooled 13.22
+  [reuse] results/objective4_tiles\seed2_spot6_hop1.pth
+  [reuse] results/objective4_tiles\seed2_sentinel1_sar_hop1.pth
+  seed 2 spot6: source_only 2.39 | meanstd 4.70 | adabn 5.42 | unpaired_selftrain 5.23 | paired_distill 7.82 | target_supervised_B 8.85 | direct_B1 7.05 | chain 6.04 | selftrain_B2 5.35 | shuffled_distill 2.25 | chain_shuffled_hop2 2.70 | translate_L1 5.01 | translate_L1_adabn 6.89 | translate_adv 5.44 | translate_adv_adabn 5.89
+  seed 2 sentinel1_sar: source_only 0.85 | meanstd 3.03 | adabn 2.78 | unpaired_selftrain 2.70 | paired_distill 9.58 | target_supervised_B 12.38 | direct_B1 9.94 | chain 6.27 | selftrain_B2 2.72 | shuffled_distill 2.25 | chain_shuffled_hop2 2.44 | translate_L1 3.18 | translate_L1_adabn 6.10 | translate_adv 5.70 | translate_adv_adabn 5.90
+
+===== seed 3 =====
+      epoch 01/40  loss 3.0725
+      epoch 05/40  loss 2.1214
+      epoch 10/40  loss 1.8981
+      epoch 15/40  loss 1.8321
+      epoch 20/40  loss 1.7446
+      epoch 25/40  loss 1.6602
+      epoch 30/40  loss 1.5910
+      epoch 35/40  loss 1.5524
+      epoch 40/40  loss 1.5329
+  [train] teacher done in 423s
+  teacher Sentinel-2 mIoU per test tile: T31TFM 13.95, T32ULU 11.59, pooled 13.25
+    spot6          source_only            T31TFM   2.35 | T32ULU   2.27 | pooled   2.25  (25s)
+    spot6          meanstd                T31TFM   5.15 | T32ULU   3.91 | pooled   4.70  (26s)
+    spot6          adabn                  T31TFM   6.43 | T32ULU   4.77 | pooled   5.70  (22s)
+      student epoch 01/30  loss 2.5766
+      student epoch 10/30  loss 2.4615
+      student epoch 20/30  loss 2.3776
+      student epoch 30/30  loss 2.3270
+    spot6          unpaired_selftrain     T31TFM   5.53 | T32ULU   4.53 | pooled   5.16  (304s)
+      student epoch 01/30  loss 3.6400
+      student epoch 10/30  loss 2.6634
+      student epoch 20/30  loss 2.5480
+      student epoch 30/30  loss 2.4939
+    spot6          paired_distill         T31TFM   9.25 | T32ULU   6.80 | pooled   8.31  (296s)
+    sentinel1_sar  source_only            T31TFM   0.02 | T32ULU   0.04 | pooled   0.02  (24s)
+    sentinel1_sar  meanstd                T31TFM   2.23 | T32ULU   2.50 | pooled   2.35  (27s)
+    sentinel1_sar  adabn                  T31TFM   3.71 | T32ULU   3.19 | pooled   3.56  (24s)
+      student epoch 01/30  loss 2.6198
+      student epoch 10/30  loss 2.5025
+      student epoch 20/30  loss 2.4536
+      student epoch 30/30  loss 2.3988
+    sentinel1_sar  unpaired_selftrain     T31TFM   3.29 | T32ULU   3.03 | pooled   3.26  (303s)
+      student epoch 01/30  loss 3.6696
+      student epoch 10/30  loss 2.6624
+      student epoch 20/30  loss 2.5776
+      student epoch 30/30  loss 2.5293
+    sentinel1_sar  paired_distill         T31TFM   9.31 | T32ULU   8.05 | pooled   9.06  (294s)
+      student epoch 01/60  loss 3.9530
+      student epoch 10/60  loss 2.6759
+      student epoch 20/60  loss 2.5550
+      student epoch 30/60  loss 2.5116
+      student epoch 40/60  loss 2.4236
+      student epoch 50/60  loss 2.3903
+      student epoch 60/60  loss 2.3766
+    spot6          direct_B1              T31TFM   8.16 | T32ULU   5.53 | pooled   7.17  (296s)
+      student epoch 01/60  loss 4.1845
+      student epoch 10/60  loss 2.6969
+      student epoch 20/60  loss 2.5872
+      student epoch 30/60  loss 2.5433
+      student epoch 40/60  loss 2.4785
+      student epoch 50/60  loss 2.4361
+      student epoch 60/60  loss 2.4341
+    sentinel1_sar  direct_B1              T31TFM  10.50 | T32ULU   9.50 | pooled  10.34  (293s)
+      student epoch 01/60  loss 4.5201
+      student epoch 10/60  loss 2.8662
+      student epoch 20/60  loss 2.7285
+      student epoch 30/60  loss 2.6847
+      student epoch 40/60  loss 2.6297
+      student epoch 50/60  loss 2.6190
+      student epoch 60/60  loss 2.5848
+    spot6          chain                  T31TFM   6.33 | T32ULU   4.52 | pooled   5.65  (291s)
+      student epoch 01/60  loss 2.6330
+      student epoch 10/60  loss 2.5437
+      student epoch 20/60  loss 2.4547
+      student epoch 30/60  loss 2.4194
+      student epoch 40/60  loss 2.3797
+      student epoch 50/60  loss 2.3802
+      student epoch 60/60  loss 2.3350
+    spot6          selftrain_B2           T31TFM   5.33 | T32ULU   4.57 | pooled   5.07  (295s)
+      student epoch 01/30  loss 5.0760
+      student epoch 10/30  loss 3.6383
+      student epoch 20/30  loss 3.6023
+      student epoch 30/30  loss 3.5731
+    spot6          shuffled_distill       T31TFM   2.35 | T32ULU   2.27 | pooled   2.25  (299s)
+      student epoch 01/60  loss 5.9126
+      student epoch 10/60  loss 3.7035
+      student epoch 20/60  loss 3.6311
+      student epoch 30/60  loss 3.5731
+      student epoch 40/60  loss 3.4306
+      student epoch 50/60  loss 3.3625
+      student epoch 60/60  loss 3.3348
+    spot6          chain_shuffled_hop2    T31TFM   2.68 | T32ULU   2.69 | pooled   2.66  (295s)
+      translator L1 step 0001/3000  L1 0.5328  (3.459 s/step)
+      translator L1 step 0500/3000  L1 0.1279  (0.136 s/step)
+      translator L1 step 1000/3000  L1 0.1110  (0.133 s/step)
+      translator L1 step 1500/3000  L1 0.1035  (0.132 s/step)
+      translator L1 step 2000/3000  L1 0.0929  (0.131 s/step)
+      translator L1 step 2500/3000  L1 0.0940  (0.131 s/step)
+      translator L1 step 3000/3000  L1 0.1028  (0.131 s/step)
+    spot6          translate_L1           T31TFM   5.45 | T32ULU   4.24 | pooled   4.93  (424s)
+    spot6          translate_L1_adabn     T31TFM   6.99 | T32ULU   5.29 | pooled   6.14  (457s)
+    spot6          L1   translation PSNR T31TFM 22.29 dB, T32ULU 21.59 dB
+      translator adv step 0001/3000  L1 0.5328  (5.976 s/step)
+      translator adv step 0500/3000  L1 0.1380  (0.277 s/step)
+      translator adv step 1000/3000  L1 0.1300  (0.271 s/step)
+      translator adv step 1500/3000  L1 0.1110  (0.269 s/step)
+      translator adv step 2000/3000  L1 0.1047  (0.268 s/step)
+      translator adv step 2500/3000  L1 0.1130  (0.267 s/step)
+      translator adv step 3000/3000  L1 0.1248  (0.267 s/step)
+    spot6          translate_adv          T31TFM   6.76 | T32ULU   5.26 | pooled   6.14  (836s)
+    spot6          translate_adv_adabn    T31TFM   6.55 | T32ULU   5.01 | pooled   5.81  (868s)
+    spot6          adv  translation PSNR T31TFM 20.08 dB, T32ULU 17.89 dB
+  seed 3 spot6: source_only 2.25 | meanstd 4.70 | adabn 5.70 | unpaired_selftrain 5.16 | paired_distill 8.31 | direct_B1 7.17 | chain 5.65 | selftrain_B2 5.07 | shuffled_distill 2.25 | chain_shuffled_hop2 2.66 | translate_L1 4.93 | translate_L1_adabn 6.14 | translate_adv 6.14 | translate_adv_adabn 5.81
+      student epoch 01/60  loss 4.4577
+      student epoch 10/60  loss 2.8683
+      student epoch 20/60  loss 2.7673
+      student epoch 30/60  loss 2.7370
+      student epoch 40/60  loss 2.6760
+      student epoch 50/60  loss 2.6753
+      student epoch 60/60  loss 2.6481
+    sentinel1_sar  chain                  T31TFM   6.69 | T32ULU   5.99 | pooled   6.54  (300s)
+      student epoch 01/60  loss 2.6799
+      student epoch 10/60  loss 2.5279
+      student epoch 20/60  loss 2.5140
+      student epoch 30/60  loss 2.4527
+      student epoch 40/60  loss 2.4123
+      student epoch 50/60  loss 2.3925
+      student epoch 60/60  loss 2.4120
+    sentinel1_sar  selftrain_B2           T31TFM   3.25 | T32ULU   2.97 | pooled   3.21  (298s)
+      student epoch 01/30  loss 5.0303
+      student epoch 10/30  loss 3.6381
+      student epoch 20/30  loss 3.5912
+      student epoch 30/30  loss 3.5272
+    sentinel1_sar  shuffled_distill       T31TFM   2.35 | T32ULU   2.26 | pooled   2.24  (297s)
+      student epoch 01/60  loss 5.6069
+      student epoch 10/60  loss 3.7038
+      student epoch 20/60  loss 3.6021
+      student epoch 30/60  loss 3.5286
+      student epoch 40/60  loss 3.4398
+      student epoch 50/60  loss 3.3271
+      student epoch 60/60  loss 3.2956
+    sentinel1_sar  chain_shuffled_hop2    T31TFM   3.07 | T32ULU   2.44 | pooled   2.70  (290s)
+      translator L1 step 0001/3000  L1 0.5248  (2.107 s/step)
+      translator L1 step 0500/3000  L1 0.1286  (0.133 s/step)
+      translator L1 step 1000/3000  L1 0.1239  (0.131 s/step)
+      translator L1 step 1500/3000  L1 0.1245  (0.131 s/step)
+      translator L1 step 2000/3000  L1 0.1161  (0.130 s/step)
+      translator L1 step 2500/3000  L1 0.0995  (0.130 s/step)
+      translator L1 step 3000/3000  L1 0.1136  (0.130 s/step)
+    sentinel1_sar  translate_L1           T31TFM   4.37 | T32ULU   3.06 | pooled   3.80  (421s)
+    sentinel1_sar  translate_L1_adabn     T31TFM   6.98 | T32ULU   4.46 | pooled   5.88  (453s)
+    sentinel1_sar  L1   translation PSNR T31TFM 21.52 dB, T32ULU 19.73 dB
+      translator adv step 0001/3000  L1 0.5248  (3.587 s/step)
+      translator adv step 0500/3000  L1 0.1470  (0.272 s/step)
+      translator adv step 1000/3000  L1 0.1297  (0.269 s/step)
+      translator adv step 1500/3000  L1 0.1353  (0.268 s/step)
+      translator adv step 2000/3000  L1 0.1293  (0.267 s/step)
+      translator adv step 2500/3000  L1 0.1248  (0.267 s/step)
+      translator adv step 3000/3000  L1 0.1422  (0.266 s/step)
+    sentinel1_sar  translate_adv          T31TFM   5.81 | T32ULU   4.84 | pooled   5.47  (830s)
+    sentinel1_sar  translate_adv_adabn    T31TFM   7.33 | T32ULU   5.46 | pooled   6.63  (862s)
+    sentinel1_sar  adv  translation PSNR T31TFM 19.85 dB, T32ULU 17.66 dB
+  seed 3 sentinel1_sar: source_only 0.02 | meanstd 2.35 | adabn 3.56 | unpaired_selftrain 3.26 | paired_distill 9.06 | direct_B1 10.34 | chain 6.54 | selftrain_B2 3.21 | shuffled_distill 2.24 | chain_shuffled_hop2 2.70 | translate_L1 3.80 | translate_L1_adabn 5.88 | translate_adv 5.47 | translate_adv_adabn 6.63
+
+===== seed 4 =====
+      epoch 01/40  loss 3.1383
+      epoch 05/40  loss 2.1416
+      epoch 10/40  loss 1.8895
+      epoch 15/40  loss 1.8172
+      epoch 20/40  loss 1.7454
+      epoch 25/40  loss 1.6628
+      epoch 30/40  loss 1.5813
+      epoch 35/40  loss 1.5192
+      epoch 40/40  loss 1.4873
+  [train] teacher done in 417s
+  teacher Sentinel-2 mIoU per test tile: T31TFM 13.03, T32ULU 11.41, pooled 12.72
+    spot6          source_only            T31TFM   2.47 | T32ULU   2.76 | pooled   2.55  (28s)
+    spot6          meanstd                T31TFM   4.97 | T32ULU   3.86 | pooled   4.54  (32s)
+    spot6          adabn                  T31TFM   6.41 | T32ULU   4.59 | pooled   5.61  (23s)
+      student epoch 01/30  loss 2.3424
+      student epoch 10/30  loss 2.2641
+      student epoch 20/30  loss 2.1873
+      student epoch 30/30  loss 2.1603
+    spot6          unpaired_selftrain     T31TFM   6.03 | T32ULU   4.44 | pooled   5.39  (309s)
+      student epoch 01/30  loss 3.5081
+      student epoch 10/30  loss 2.6130
+      student epoch 20/30  loss 2.5171
+      student epoch 30/30  loss 2.4522
+    spot6          paired_distill         T31TFM   8.45 | T32ULU   6.05 | pooled   7.52  (302s)
+    sentinel1_sar  source_only            T31TFM   1.85 | T32ULU   1.77 | pooled   1.76  (27s)
+    sentinel1_sar  meanstd                T31TFM   2.59 | T32ULU   2.88 | pooled   2.67  (28s)
+    sentinel1_sar  adabn                  T31TFM   3.51 | T32ULU   2.41 | pooled   3.00  (24s)
+      student epoch 01/30  loss 2.4601
+      student epoch 10/30  loss 2.3648
+      student epoch 20/30  loss 2.3064
+      student epoch 30/30  loss 2.2584
+    sentinel1_sar  unpaired_selftrain     T31TFM   3.26 | T32ULU   2.28 | pooled   2.80  (305s)
+      student epoch 01/30  loss 3.6870
+      student epoch 10/30  loss 2.6470
+      student epoch 20/30  loss 2.5498
+      student epoch 30/30  loss 2.4905
+    sentinel1_sar  paired_distill         T31TFM   9.54 | T32ULU   7.59 | pooled   8.74  (299s)
+      student epoch 01/60  loss 3.8336
+      student epoch 10/60  loss 2.6286
+      student epoch 20/60  loss 2.5412
+      student epoch 30/60  loss 2.4589
+      student epoch 40/60  loss 2.3728
+      student epoch 50/60  loss 2.3438
+      student epoch 60/60  loss 2.3415
+    spot6          direct_B1              T31TFM   7.27 | T32ULU   5.75 | pooled   6.86  (295s)
+      student epoch 01/60  loss 4.2909
+      student epoch 10/60  loss 2.6787
+      student epoch 20/60  loss 2.5660
+      student epoch 30/60  loss 2.4996
+      student epoch 40/60  loss 2.4320
+      student epoch 50/60  loss 2.4040
+      student epoch 60/60  loss 2.3937
+    sentinel1_sar  direct_B1              T31TFM  10.62 | T32ULU   8.91 | pooled  10.20  (295s)
+      student epoch 01/60  loss 4.5580
+      student epoch 10/60  loss 2.8360
+      student epoch 20/60  loss 2.7421
+      student epoch 30/60  loss 2.6442
+      student epoch 40/60  loss 2.6289
+      student epoch 50/60  loss 2.5701
+      student epoch 60/60  loss 2.5680
+    spot6          chain                  T31TFM   6.76 | T32ULU   4.28 | pooled   5.69  (297s)
+      student epoch 01/60  loss 2.4113
+      student epoch 10/60  loss 2.3141
+      student epoch 20/60  loss 2.2578
+      student epoch 30/60  loss 2.2734
+      student epoch 40/60  loss 2.1945
+      student epoch 50/60  loss 2.1632
+      student epoch 60/60  loss 2.1725
+    spot6          selftrain_B2           T31TFM   6.08 | T32ULU   4.51 | pooled   5.44  (300s)
+      student epoch 01/30  loss 5.1723
+      student epoch 10/30  loss 3.6105
+      student epoch 20/30  loss 3.5695
+      student epoch 30/30  loss 3.5276
+    spot6          shuffled_distill       T31TFM   2.36 | T32ULU   2.33 | pooled   2.28  (302s)
+      student epoch 01/60  loss 6.2240
+      student epoch 10/60  loss 3.6880
+      student epoch 20/60  loss 3.5817
+      student epoch 30/60  loss 3.5075
+      student epoch 40/60  loss 3.3862
+      student epoch 50/60  loss 3.2615
+      student epoch 60/60  loss 3.2189
+    spot6          chain_shuffled_hop2    T31TFM   2.35 | T32ULU   2.41 | pooled   2.41  (294s)
+      translator L1 step 0001/3000  L1 0.5977  (2.054 s/step)
+      translator L1 step 0500/3000  L1 0.1281  (0.133 s/step)
+      translator L1 step 1000/3000  L1 0.1239  (0.131 s/step)
+      translator L1 step 1500/3000  L1 0.0935  (0.131 s/step)
+      translator L1 step 2000/3000  L1 0.1309  (0.131 s/step)
+      translator L1 step 2500/3000  L1 0.1075  (0.130 s/step)
+      translator L1 step 3000/3000  L1 0.1120  (0.130 s/step)
+    spot6          translate_L1           T31TFM   4.06 | T32ULU   3.28 | pooled   3.78  (422s)
+    spot6          translate_L1_adabn     T31TFM   7.27 | T32ULU   5.20 | pooled   6.34  (454s)
+    spot6          L1   translation PSNR T31TFM 22.32 dB, T32ULU 21.75 dB
+      translator adv step 0001/3000  L1 0.5977  (1.617 s/step)
+      translator adv step 0500/3000  L1 0.1474  (0.268 s/step)
+      translator adv step 1000/3000  L1 0.1380  (0.267 s/step)
+      translator adv step 1500/3000  L1 0.1093  (0.267 s/step)
+      translator adv step 2000/3000  L1 0.1352  (0.267 s/step)
+      translator adv step 2500/3000  L1 0.1212  (0.266 s/step)
+      translator adv step 3000/3000  L1 0.1243  (0.266 s/step)
+    spot6          translate_adv          T31TFM   5.49 | T32ULU   4.46 | pooled   5.04  (830s)
+    spot6          translate_adv_adabn    T31TFM   6.45 | T32ULU   5.06 | pooled   5.80  (865s)
+    spot6          adv  translation PSNR T31TFM 20.59 dB, T32ULU 18.38 dB
+  seed 4 spot6: source_only 2.55 | meanstd 4.54 | adabn 5.61 | unpaired_selftrain 5.39 | paired_distill 7.52 | direct_B1 6.86 | chain 5.69 | selftrain_B2 5.44 | shuffled_distill 2.28 | chain_shuffled_hop2 2.41 | translate_L1 3.78 | translate_L1_adabn 6.34 | translate_adv 5.04 | translate_adv_adabn 5.80
+      student epoch 01/60  loss 4.4068
+      student epoch 10/60  loss 2.7116
+      student epoch 20/60  loss 2.6684
+      student epoch 30/60  loss 2.5630
+      student epoch 40/60  loss 2.5468
+      student epoch 50/60  loss 2.5118
+      student epoch 60/60  loss 2.5123
+    sentinel1_sar  chain                  T31TFM   6.99 | T32ULU   5.58 | pooled   6.32  (301s)
+      student epoch 01/60  loss 2.4695
+      student epoch 10/60  loss 2.3447
+      student epoch 20/60  loss 2.3199
+      student epoch 30/60  loss 2.2635
+      student epoch 40/60  loss 2.2502
+      student epoch 50/60  loss 2.2185
+      student epoch 60/60  loss 2.2442
+    sentinel1_sar  selftrain_B2           T31TFM   3.21 | T32ULU   2.26 | pooled   2.76  (295s)
+      student epoch 01/30  loss 4.9596
+      student epoch 10/30  loss 3.6048
+      student epoch 20/30  loss 3.5695
+      student epoch 30/30  loss 3.4846
+    sentinel1_sar  shuffled_distill       T31TFM   2.36 | T32ULU   2.26 | pooled   2.24  (292s)
+      student epoch 01/60  loss 5.5405
+      student epoch 10/60  loss 3.5701
+      student epoch 20/60  loss 3.5080
+      student epoch 30/60  loss 3.4100
+      student epoch 40/60  loss 3.2974
+      student epoch 50/60  loss 3.1480
+      student epoch 60/60  loss 3.1504
+    sentinel1_sar  chain_shuffled_hop2    T31TFM   2.49 | T32ULU   2.90 | pooled   2.80  (301s)
+      translator L1 step 0001/3000  L1 0.5906  (1.871 s/step)
+      translator L1 step 0500/3000  L1 0.1328  (0.134 s/step)
+      translator L1 step 1000/3000  L1 0.1282  (0.132 s/step)
+      translator L1 step 1500/3000  L1 0.1119  (0.131 s/step)
+      translator L1 step 2000/3000  L1 0.1431  (0.131 s/step)
+      translator L1 step 2500/3000  L1 0.1228  (0.130 s/step)
+      translator L1 step 3000/3000  L1 0.1306  (0.130 s/step)
+    sentinel1_sar  translate_L1           T31TFM   3.94 | T32ULU   2.88 | pooled   3.54  (423s)
+    sentinel1_sar  translate_L1_adabn     T31TFM   7.56 | T32ULU   5.51 | pooled   6.85  (458s)
+    sentinel1_sar  L1   translation PSNR T31TFM 21.67 dB, T32ULU 19.88 dB
+      translator adv step 0001/3000  L1 0.5906  (1.499 s/step)
+      translator adv step 0500/3000  L1 0.1474  (0.267 s/step)
+      translator adv step 1000/3000  L1 0.1353  (0.266 s/step)
+      translator adv step 1500/3000  L1 0.1315  (0.266 s/step)
+      translator adv step 2000/3000  L1 0.1546  (0.265 s/step)
+      translator adv step 2500/3000  L1 0.1424  (0.265 s/step)
+      translator adv step 3000/3000  L1 0.1492  (0.265 s/step)
+    sentinel1_sar  translate_adv          T31TFM   5.73 | T32ULU   4.92 | pooled   5.57  (831s)
+    sentinel1_sar  translate_adv_adabn    T31TFM   8.47 | T32ULU   5.05 | pooled   7.22  (866s)
+    sentinel1_sar  adv  translation PSNR T31TFM 19.74 dB, T32ULU 17.68 dB
+  seed 4 sentinel1_sar: source_only 1.76 | meanstd 2.67 | adabn 3.00 | unpaired_selftrain 2.80 | paired_distill 8.74 | direct_B1 10.20 | chain 6.32 | selftrain_B2 2.76 | shuffled_distill 2.24 | chain_shuffled_hop2 2.80 | translate_L1 3.54 | translate_L1_adabn 6.85 | translate_adv 5.57 | translate_adv_adabn 7.22
+
+[*] saved results/objective4_tiles\metrics.json

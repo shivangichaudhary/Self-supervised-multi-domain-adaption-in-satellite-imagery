@@ -55,3 +55,10 @@ results/objective3_chain/smoke/
 results/objective4_controls/smoke/
 results/objective4/seed0_preds.pt
 results/queue_*.txt
+results/queue.lock
+data/france_dataset_full/
+data/france_dataset_season_full/
+results/objective4_tiles/*.pth
+results/objective4_tiles/smoke/
+results/objective4_tiles/smoke_run.log
+results/objective4_tiles/_aborted_run1/
