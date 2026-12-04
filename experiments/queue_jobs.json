@@ -172,5 +172,19 @@
    "experiments/objective4_tiles.py"
   ],
   "wait_for": "results/objective4_tiles/PREREGISTRATION.md"
+ },
+ {
+  "log": "results/objective4_teacher_ts/log.txt",
+  "argv": [
+   "experiments/objective4_teacher_ts.py"
+  ],
+  "wait_for": "C:/Users/sheen/fyp_cache/ts/READY"
+ },
+ {
+  "log": "results/objective4_ts_students/log.txt",
+  "argv": [
+   "experiments/objective4_ts_students.py"
+  ],
+  "wait_for": "results/objective4_ts_students/PREREGISTRATION.md"
  }
 ]
