@@ -62,3 +62,7 @@ results/objective4_tiles/*.pth
 results/objective4_tiles/smoke/
 results/objective4_tiles/smoke_run.log
 results/objective4_tiles/_aborted_run1/
+results/objective4_teacher_ts/smoke/
+results/objective4_teacher_ts/*.pth
+results/objective4_ts_students/smoke/
+results/objective4_ts_students/*.pth

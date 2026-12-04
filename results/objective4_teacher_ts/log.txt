@@ -1,0 +1,180 @@
+
+##### 2026-12-04 00:29:42 attempt 1: experiments/objective4_teacher_ts.py
+[*] device=cuda region A 577, dev-train 461, dev-val 116, test T31TFM 723, T32ULU 556
+  [A] r4 seed 100
+      epoch 01/40  loss 3.0201
+      epoch 10/40  loss 1.9240
+      epoch 20/40  loss 1.7689
+      epoch 30/40  loss 1.6045
+      epoch 40/40  loss 1.5126
+  [A] r4     seed 100: val mIoU 28.96  acc 67.69  (341s)
+  [A] r4 seed 101
+      epoch 01/40  loss 3.0728
+      epoch 10/40  loss 1.9225
+      epoch 20/40  loss 1.7647
+      epoch 30/40  loss 1.5891
+      epoch 40/40  loss 1.5056
+  [A] r4     seed 101: val mIoU 28.84  acc 67.62  (326s)
+  [A] r4 seed 102
+      epoch 01/40  loss 3.0267
+      epoch 10/40  loss 1.9727
+      epoch 20/40  loss 1.7698
+      epoch 30/40  loss 1.6273
+      epoch 40/40  loss 1.5455
+  [A] r4     seed 102: val mIoU 29.20  acc 67.33  (328s)
+  [A] r10 seed 100
+      epoch 01/40  loss 3.0549
+      epoch 10/40  loss 1.6605
+      epoch 20/40  loss 1.4341
+      epoch 30/40  loss 1.2538
+      epoch 40/40  loss 1.1445
+  [A] r10    seed 100: val mIoU 38.74  acc 72.06  (330s)
+  [A] r10 seed 101
+      epoch 01/40  loss 2.9635
+      epoch 10/40  loss 1.6510
+      epoch 20/40  loss 1.4278
+      epoch 30/40  loss 1.2665
+      epoch 40/40  loss 1.1436
+  [A] r10    seed 101: val mIoU 39.60  acc 72.11  (330s)
+  [A] r10 seed 102
+      epoch 01/40  loss 2.9912
+      epoch 10/40  loss 1.6295
+      epoch 20/40  loss 1.4308
+      epoch 30/40  loss 1.2552
+      epoch 40/40  loss 1.1270
+  [A] r10    seed 102: val mIoU 39.18  acc 72.26  (330s)
+  [A] t8x4 seed 100
+      epoch 01/40  loss 3.0367
+      epoch 10/40  loss 1.5207
+      epoch 20/40  loss 1.2606
+      epoch 30/40  loss 1.0492
+      epoch 40/40  loss 0.9445
+  [A] t8x4   seed 100: val mIoU 41.82  acc 73.53  (366s)
+  [A] t8x4 seed 101
+      epoch 01/40  loss 2.9940
+      epoch 10/40  loss 1.5075
+      epoch 20/40  loss 1.2810
+      epoch 30/40  loss 1.0394
+      epoch 40/40  loss 0.9160
+  [A] t8x4   seed 101: val mIoU 43.72  acc 74.08  (360s)
+  [A] t8x4 seed 102
+      epoch 01/40  loss 3.0980
+      epoch 10/40  loss 1.5351
+      epoch 20/40  loss 1.2608
+      epoch 30/40  loss 0.9857
+      epoch 40/40  loss 0.8833
+  [A] t8x4   seed 102: val mIoU 43.59  acc 74.52  (361s)
+  [A] t8x10 seed 100
+      epoch 01/40  loss 3.0136
+      epoch 10/40  loss 1.4282
+      epoch 20/40  loss 1.1291
+      epoch 30/40  loss 0.9195
+      epoch 40/40  loss 0.8088
+  [A] t8x10  seed 100: val mIoU 46.50  acc 75.63  (385s)
+  [A] t8x10 seed 101
+      epoch 01/40  loss 3.0304
+      epoch 10/40  loss 1.4274
+      epoch 20/40  loss 1.1258
+      epoch 30/40  loss 0.8992
+      epoch 40/40  loss 0.8212
+  [A] t8x10  seed 101: val mIoU 46.81  acc 75.61  (385s)
+  [A] t8x10 seed 102
+      epoch 01/40  loss 3.1279
+      epoch 10/40  loss 1.4212
+      epoch 20/40  loss 1.1328
+      epoch 30/40  loss 0.9186
+      epoch 40/40  loss 0.8078
+  [A] t8x10  seed 102: val mIoU 46.03  acc 75.18  (385s)
+  [A] t4x10 seed 100
+      epoch 01/40  loss 2.9240
+      epoch 10/40  loss 1.5006
+      epoch 20/40  loss 1.2627
+      epoch 30/40  loss 1.0370
+      epoch 40/40  loss 0.9426
+  [A] t4x10  seed 100: val mIoU 41.39  acc 74.68  (360s)
+  [A] t4x10 seed 101
+      epoch 01/40  loss 2.9925
+      epoch 10/40  loss 1.5312
+      epoch 20/40  loss 1.2374
+      epoch 30/40  loss 1.0033
+      epoch 40/40  loss 0.8832
+  [A] t4x10  seed 101: val mIoU 42.59  acc 74.46  (356s)
+  [A] t4x10 seed 102
+      epoch 01/40  loss 3.0901
+      epoch 10/40  loss 1.4928
+      epoch 20/40  loss 1.2663
+      epoch 30/40  loss 1.0397
+      epoch 40/40  loss 0.9254
+  [A] t4x10  seed 102: val mIoU 42.16  acc 74.20  (356s)
+[*] Stage A means: r4 29.00, r10 39.17, t8x4 43.04, t8x10 46.45, t4x10 42.05 -> chosen: t8x10
+  [B] r4 seed 0
+      epoch 01/40  loss 2.9671
+      epoch 10/40  loss 1.8991
+      epoch 20/40  loss 1.7144
+      epoch 30/40  loss 1.5882
+      epoch 40/40  loss 1.4938
+  [B] r4     seed 0: T31TFM 13.41 | T32ULU 11.05 | pooled 12.68  (445s)
+  [B] t8x10 seed 0
+      epoch 01/40  loss 2.9361
+      epoch 10/40  loss 1.3645
+      epoch 20/40  loss 1.1326
+      epoch 30/40  loss 0.8874
+      epoch 40/40  loss 0.7910
+  [B] t8x10  seed 0: T31TFM 24.14 | T32ULU 14.40 | pooled 21.11  (534s)
+  [B] r4 seed 1
+      epoch 01/40  loss 3.2331
+      epoch 10/40  loss 1.9415
+      epoch 20/40  loss 1.7281
+      epoch 30/40  loss 1.5788
+      epoch 40/40  loss 1.5074
+  [B] r4     seed 1: T31TFM 13.79 | T32ULU 10.93 | pooled 12.80  (450s)
+  [B] t8x10 seed 1
+      epoch 01/40  loss 3.0749
+      epoch 10/40  loss 1.4007
+      epoch 20/40  loss 1.0913
+      epoch 30/40  loss 0.9019
+      epoch 40/40  loss 0.8037
+  [B] t8x10  seed 1: T31TFM 21.97 | T32ULU 15.81 | pooled 20.31  (537s)
+  [B] r4 seed 2
+      epoch 01/40  loss 2.9177
+      epoch 10/40  loss 1.9115
+      epoch 20/40  loss 1.7084
+      epoch 30/40  loss 1.5808
+      epoch 40/40  loss 1.4872
+  [B] r4     seed 2: T31TFM 13.73 | T32ULU 11.03 | pooled 12.75  (450s)
+  [B] t8x10 seed 2
+      epoch 01/40  loss 2.9687
+      epoch 10/40  loss 1.3534
+      epoch 20/40  loss 1.0910
+      epoch 30/40  loss 0.9048
+      epoch 40/40  loss 0.7917
+  [B] t8x10  seed 2: T31TFM 23.88 | T32ULU 15.99 | pooled 21.61  (537s)
+  [B] r4 seed 3
+      epoch 01/40  loss 3.0756
+      epoch 10/40  loss 1.9007
+      epoch 20/40  loss 1.7207
+      epoch 30/40  loss 1.5673
+      epoch 40/40  loss 1.4775
+  [B] r4     seed 3: T31TFM 13.41 | T32ULU 11.13 | pooled 12.58  (449s)
+  [B] t8x10 seed 3
+      epoch 01/40  loss 2.9129
+      epoch 10/40  loss 1.3811
+      epoch 20/40  loss 1.1179
+      epoch 30/40  loss 0.8844
+      epoch 40/40  loss 0.8065
+  [B] t8x10  seed 3: T31TFM 21.16 | T32ULU 9.49 | pooled 16.16  (539s)
+  [B] r4 seed 4
+      epoch 01/40  loss 3.1635
+      epoch 10/40  loss 1.9099
+      epoch 20/40  loss 1.7280
+      epoch 30/40  loss 1.5739
+      epoch 40/40  loss 1.5114
+  [B] r4     seed 4: T31TFM 13.06 | T32ULU 12.05 | pooled 13.06  (451s)
+  [B] t8x10 seed 4
+      epoch 01/40  loss 3.0181
+      epoch 10/40  loss 1.3853
+      epoch 20/40  loss 1.0963
+      epoch 30/40  loss 0.9073
+      epoch 40/40  loss 0.7986
+  [B] t8x10  seed 4: T31TFM 22.64 | T32ULU 13.77 | pooled 19.62  (539s)
+[*] saved results/objective4_teacher_ts\metrics.json

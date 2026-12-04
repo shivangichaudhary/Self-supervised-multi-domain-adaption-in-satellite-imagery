@@ -1,0 +1,68 @@
+[*] 2433 patches, resuming at 0, writing to C:\Users\sheen\fyp_cache\ts
+  100/2433
+  200/2433
+  300/2433
+  400/2433
+  500/2433
+  600/2433
+  700/2433
+  800/2433
+  900/2433
+  1000/2433
+  1100/2433
+  1200/2433
+  1300/2433
+  1400/2433
+  1500/2433
+  1600/2433
+  1700/2433
+  1800/2433
+  1900/2433
+  2000/2433
+  2100/2433
+  2200/2433
+  2300/2433
+  2400/2433
+  2433/2433
+{
+ "patches": 2433,
+ "span": [
+  "2018-09-17",
+  "2019-10-27"
+ ],
+ "window": [
+  20190515,
+  20190715
+ ],
+ "bands": [
+  "B02",
+  "B03",
+  "B04",
+  "B05",
+  "B06",
+  "B07",
+  "B08",
+  "B8A",
+  "B11",
+  "B12"
+ ],
+ "bins8_acquisitions_per_bin_min_med_max": [
+  2,
+  6,
+  9
+ ],
+ "bins4_acquisitions_per_bin_min_med_max": [
+  5,
+  12,
+  17
+ ],
+ "window_acquisitions_min_med_max": [
+  8,
+  9,
+  10
+ ],
+ "filled_empty_bins_8": 0,
+ "filled_empty_bins_4": 0,
+ "note": "counts cover the patches converted in this process"
+}
+[OK] done
